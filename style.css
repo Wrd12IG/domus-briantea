@@ -1554,3 +1554,57 @@ p { text-wrap: pretty; }
 .cal-hint { font-size: 0.78rem; color: rgba(255,255,255,0.66); margin: -8px 0 8px; }
 .nav-cta:hover, #nav.scrolled .nav-cta:hover { color: #fff !important; background: #7E6747 !important; border-color: #7E6747 !important; }
 .blog-card:hover .blog-title { color: #6A5639; }
+
+/* ═══ PRENOTAZIONE GUIDATA: calendario → modulo che compare sotto ═══ */
+.cal-layout { grid-template-columns: 1fr !important; max-width: 960px; margin: 0 auto; }
+.cal-main { padding: var(--space-8) 0 var(--space-4) !important; }
+.cal-selection-bar { display: none !important; }
+.cal-prompt {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2);
+  margin: 0 0 var(--space-3); padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--light-border);
+}
+.cal-prompt-step { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.25; color: var(--charcoal); }
+.cal-prompt.is-done .cal-prompt-step { color: var(--charcoal); }
+.cal-prompt-reset {
+  background: none; border: 0; padding: 8px 0; cursor: pointer; white-space: nowrap;
+  font: 500 0.85rem/1 var(--font-sans); color: var(--brass); text-decoration: underline; text-underline-offset: 0.25em;
+}
+.cal-search-note { padding: 0 0 var(--space-2) !important; }
+@media (max-width: 768px) {
+  .cal-prompt { flex-direction: column; gap: 4px; }
+  .cal-prompt-step { font-size: 1.3rem; }
+}
+
+/* il modulo resta chiuso finché non ci sono le date */
+.cal-form-panel {
+  position: static !important; border-left: 0 !important; padding: 0 !important;
+  display: grid !important; grid-template-rows: 0fr; opacity: 0; transform: translateY(12px);
+  transition: grid-template-rows 0.5s var(--ease-out), opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+  margin-bottom: var(--space-12); scroll-margin-top: 96px;
+}
+.cal-form-panel.is-open { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.cal-form-inner { overflow: hidden; min-height: 0; }
+.cal-form-panel:not(.is-open) .cal-form-inner { visibility: hidden; }
+.cal-form-panel.is-open .cal-form-inner { padding: var(--space-6) var(--space-6); }
+.cal-form-head { margin-bottom: var(--space-3); }
+.cal-form-panel .form-title { font-size: 2rem; margin-bottom: 4px; }
+.cal-form-dates { font-size: 1.05rem; color: var(--brass-light); margin-bottom: 6px; }
+.cal-form-panel .form-sub { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; font-size: 0.9rem; }
+#booking-request-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
+#booking-request-form > .cal-field:first-child { grid-column: 1 / -1; }
+#booking-request-form > .cal-row { grid-column: 1 / -1; }
+#booking-request-form > .cal-field:has(textarea),
+#booking-request-form > .cal-submit,
+#booking-request-form > .cal-note { grid-column: 1 / -1; }
+#booking-request-form [hidden] { display: none !important; }
+.cal-submit { justify-self: start; min-width: 260px; }
+.cal-note { text-align: left !important; font-size: 0.8rem; color: rgba(255,255,255,0.66); margin-top: var(--space-2); }
+@media (max-width: 768px) {
+  .cal-form-panel.is-open .cal-form-inner { padding: var(--space-4) var(--space-3); }
+  #booking-request-form { grid-template-columns: 1fr; }
+  .cal-submit { justify-self: stretch; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cal-form-panel { transition: none; transform: none; } }
+.cal-custom-toolbar-title { visibility: hidden; }
+@media (max-width: 768px) { #booking-request-form .cal-row { grid-template-columns: 1fr; } }

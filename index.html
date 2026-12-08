@@ -228,6 +228,10 @@
       <div class="cal-main">
 
         <!-- Month navigation toolbar -->
+        <div class="cal-prompt" id="cal-prompt" role="status" aria-live="polite">
+            <span class="cal-prompt-step" id="cal-prompt-text">Scegli il giorno di arrivo</span>
+            <button type="button" class="cal-prompt-reset" id="cal-prompt-reset" hidden>Cambia date</button>
+          </div>
         <div class="cal-custom-wrap">
           <div class="cal-custom-toolbar">
             <button class="cal-nav-btn" onclick="calPrevMonth()" aria-label="Mese precedente">
@@ -274,9 +278,13 @@
       </div>
 
       <!-- Right: Request form -->
-      <div class="cal-form-panel">
-                <h3 class="form-title">Prenota<br><em>la tua dimora</em></h3>
-        <p class="form-sub">Nessun pagamento ora. Compila il form e ti confermiamo la disponibilità entro 2 ore.</p>
+      <div class="cal-form-panel" id="cal-form-panel" aria-hidden="true">
+       <div class="cal-form-inner">
+        <div class="cal-form-head">
+          <h3 class="form-title">Richiedi il soggiorno</h3>
+          <p class="cal-form-dates" id="cal-form-dates"></p>
+          <p class="form-sub">Nessun pagamento ora. Ti confermiamo la disponibilità entro 2 ore.</p>
+        </div>
 
         <form id="booking-request-form" onsubmit="handleBookingRequest(event)" novalidate>
           <div class="cal-field">
@@ -293,7 +301,7 @@
               <input type="tel" id="br-phone" name="telefono" placeholder="+39 333 …" autocomplete="tel" />
             </div>
           </div>
-          <div class="cal-row">
+          <div class="cal-row cal-row-dates" hidden>
             <div class="cal-field">
               <label for="br-checkin">Arrivo</label>
               <input type="date" id="br-checkin" name="arrivo" required readonly
@@ -305,9 +313,6 @@
                      style="cursor:not-allowed;opacity:0.6;" title="Seleziona dal calendario" />
             </div>
           </div>
-          <p class="cal-hint">
-            ← Seleziona le date dal calendario a sinistra
-          </p>
           <div class="cal-field">
             <label for="br-guests">Ospiti</label>
             <select id="br-guests" name="ospiti">
@@ -317,7 +322,7 @@
               <option value="4">4 ospiti</option>
             </select>
           </div>
-          <div class="cal-field">
+          <div class="cal-field" hidden>
             <label for="br-apt">Dimora</label>
             <select id="br-apt" name="dimora">
               <option value="aurelia" selected>Bilocale a Seregno — 65 mq</option>
@@ -330,8 +335,9 @@
           <button type="submit" class="cal-submit" id="booking-submit-btn">
             Invia richiesta →
           </button>
-          <p class="cal-note">Nessun pagamento richiesto ora.<br>I tuoi dati non vengono ceduti a terzi.</p>
+          <p class="cal-note">Nessun pagamento richiesto ora. I tuoi dati non vengono ceduti a terzi.</p>
         </form>
+       </div>
       </div>
 
     </div>
@@ -573,10 +579,10 @@
     if (note) {
       note.textContent = res === 'occupied'
         ? 'Le date cercate non sono disponibili: le date occupate sono segnate in rosso, scegline altre.'
-        : (res === 'ok' ? 'Date disponibili ✓ Completa la richiesta qui accanto.' : '');
+        : (res === 'ok' ? 'Date disponibili ✓' : '');
       note.className = 'cal-search-note ' + (res === 'occupied' ? 'is-ko' : 'is-ok');
     }
-    openModal();
+    if (res !== 'ok') openModal();  // con date libere il modulo si apre e ci porta lì da solo
   }
 
   // ─── INVIO RICHIESTE (via email) ───
@@ -710,6 +716,42 @@
       const co = document.getElementById('br-checkout');
       if (ci) ci.value = selStart || '';
       if (co) co.value = selEnd   || '';
+      // guida passo passo (nella lingua scelta)
+      const T = ({
+        it:{a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli il giorno di partenza', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'},
+        en:{a:'Choose your arrival day', b:'Arrival {s} · now choose your departure day', n1:'night', nn:'nights', from:'From {s} to {e}', reset:'Change dates'},
+        de:{a:'Anreisetag wählen', b:'Anreise {s} · jetzt Abreisetag wählen', n1:'Nacht', nn:'Nächte', from:'Vom {s} bis {e}', reset:'Daten ändern'},
+        fr:{a:"Choisissez le jour d'arrivée", b:'Arrivée {s} · choisissez maintenant le départ', n1:'nuit', nn:'nuits', from:'Du {s} au {e}', reset:'Modifier les dates'},
+        es:{a:'Elige el día de llegada', b:'Llegada {s} · ahora elige el día de salida', n1:'noche', nn:'noches', from:'Del {s} al {e}', reset:'Cambiar fechas'},
+        pt:{a:'Escolha o dia de chegada', b:'Chegada {s} · agora escolha o dia de partida', n1:'noite', nn:'noites', from:'De {s} a {e}', reset:'Alterar datas'}
+      })[document.documentElement.lang] || null;
+      const TT = T || {a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli il giorno di partenza', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'};
+      const nn = nights + ' ' + (nights === 1 ? TT.n1 : TT.nn);
+      const pt = document.getElementById('cal-prompt-text');
+      const rs = document.getElementById('cal-prompt-reset');
+      if (pt) {
+        if (!selStart) pt.textContent = TT.a;
+        else if (!selEnd) pt.textContent = TT.b.replace('{s}', fmt(selStart));
+        else pt.textContent = fmt(selStart) + ' → ' + fmt(selEnd) + ' · ' + nn;
+        pt.parentElement.classList.toggle('is-done', !!(selStart && selEnd));
+      }
+      if (rs) { rs.hidden = !selStart; rs.textContent = TT.reset; }
+      // il modulo compare quando ci sono entrambe le date
+      const panel = document.getElementById('cal-form-panel');
+      const fd = document.getElementById('cal-form-dates');
+      const ready = !!(selStart && selEnd);
+      if (panel) {
+        const wasOpen = panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', ready);
+        panel.setAttribute('aria-hidden', ready ? 'false' : 'true');
+        if (fd && ready) fd.textContent = TT.from.replace('{s}', fmt(selStart)).replace('{e}', fmt(selEnd)) + ' · ' + nn;
+        if (ready && !wasOpen && !window._dbSilentOpen) {
+          setTimeout(() => {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const n = document.getElementById('br-name'); if (n) n.focus({ preventScroll: true });
+          }, 260);
+        }
+      }
     }
 
     function selectDate(ds) {
@@ -797,6 +839,13 @@
       }
       selStart = ci; selEnd = co; hover = null; updateUI(); render(); return 'ok';
     };
+    document.addEventListener('click', e => {
+      if (e.target && e.target.id === 'cal-prompt-reset') {
+        selStart = null; selEnd = null; hover = null; updateUI(); render();
+        document.getElementById('luxury-calendar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    window.dbCalRefresh = function(){ updateUI(); };
     window.calPrevMonth = ()=>{ vMonth--; if(vMonth<0){vMonth=11;vYear--;} render(); };
     window.calNextMonth = ()=>{ vMonth++; if(vMonth>11){vMonth=0;vYear++;} render(); };
 

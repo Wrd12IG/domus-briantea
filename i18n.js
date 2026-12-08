@@ -34,8 +34,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Occupato','cal.available':'Disponibile','cal.selected':'Selezionato',
     'cal.step1':'Scegli le date libere','cal.step2':'Invia la richiesta','cal.step3':'Ti confermiamo entro 2 ore',
     'form.eyebrow':'Richiesta di prenotazione',
-    'form.title':'Prenota<br><em>la tua dimora</em>',
-    'form.sub':'Nessun pagamento ora. Compila il form e ti confermiamo la disponibilità entro 2 ore.',
+    'form.title':'Richiedi il soggiorno',
+    'form.sub':'Nessun pagamento ora. Ti confermiamo la disponibilità entro 2 ore.',
     'form.name':'Nome e cognome','form.phone':'Telefono (opzionale)',
     'form.checkin':'Arrivo','form.checkout':'Partenza',
     'form.dimora':'Dimora','form.dim.any':'Qualsiasi disponibile',
@@ -145,8 +145,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Occupied','cal.available':'Available','cal.selected':'Selected',
     'cal.step1':'Pick free dates','cal.step2':'Send your request','cal.step3':'We confirm within 2 hours',
     'form.eyebrow':'Booking request',
-    'form.title':'Book<br><em>your residence</em>',
-    'form.sub':'No payment now. Fill in the form and we will confirm availability within 2 hours.',
+    'form.title':'Request your stay',
+    'form.sub':'No payment now. We confirm availability within 2 hours.',
     'form.name':'Full name','form.phone':'Phone (optional)',
     'form.checkin':'Arrival','form.checkout':'Departure',
     'form.dimora':'Residence','form.dim.any':'Any available',
@@ -256,8 +256,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Belegt','cal.available':'Verfügbar','cal.selected':'Ausgewählt',
     'cal.step1':'Freie Daten wählen','cal.step2':'Anfrage senden','cal.step3':'Bestätigung innerhalb von 2 Stunden',
     'form.eyebrow':'Buchungsanfrage',
-    'form.title':'Ihre Residenz<br><em>buchen</em>',
-    'form.sub':'Keine Zahlung jetzt. Füllen Sie das Formular aus und wir bestätigen die Verfügbarkeit innerhalb von 2 Stunden.',
+    'form.title':'Aufenthalt anfragen',
+    'form.sub':'Jetzt keine Zahlung. Wir bestätigen die Verfügbarkeit innerhalb von 2 Stunden.',
     'form.name':'Vor- und Nachname','form.phone':'Telefon (optional)',
     'form.checkin':'Anreise','form.checkout':'Abreise',
     'form.dimora':'Residenz','form.dim.any':'Beliebig verfügbar',
@@ -367,8 +367,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Occupé','cal.available':'Disponible','cal.selected':'Sélectionné',
     'cal.step1':'Choisissez vos dates','cal.step2':'Envoyez la demande','cal.step3':'Confirmation sous 2 heures',
     'form.eyebrow':'Demande de réservation',
-    'form.title':'Réservez<br><em>votre résidence</em>',
-    'form.sub':'Aucun paiement maintenant. Remplissez le formulaire et nous confirmons la disponibilité sous 2 heures.',
+    'form.title':'Demander le séjour',
+    'form.sub':'Aucun paiement maintenant. Nous confirmons la disponibilité sous 2 heures.',
     'form.name':'Nom et prénom','form.phone':'Téléphone (optionnel)',
     'form.checkin':'Arrivée','form.checkout':'Départ',
     'form.dimora':'Résidence','form.dim.any':'N\'importe laquelle',
@@ -478,8 +478,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Ocupado','cal.available':'Disponible','cal.selected':'Seleccionado',
     'cal.step1':'Elige fechas libres','cal.step2':'Envía la solicitud','cal.step3':'Te confirmamos en 2 horas',
     'form.eyebrow':'Solicitud de reserva',
-    'form.title':'Reserva<br><em>tu residencia</em>',
-    'form.sub':'Sin pago ahora. Rellena el formulario y te confirmamos la disponibilidad en 2 horas.',
+    'form.title':'Solicita la estancia',
+    'form.sub':'Sin pago ahora. Confirmamos la disponibilidad en 2 horas.',
     'form.name':'Nombre y apellidos','form.phone':'Teléfono (opcional)',
     'form.checkin':'Llegada','form.checkout':'Salida',
     'form.dimora':'Residencia','form.dim.any':'Cualquier disponible',
@@ -589,8 +589,8 @@ const DB_TRANSLATIONS = {
     'cal.occupied':'Ocupado','cal.available':'Disponível','cal.selected':'Selecionado',
     'cal.step1':'Escolha datas livres','cal.step2':'Envie o pedido','cal.step3':'Confirmamos em 2 horas',
     'form.eyebrow':'Pedido de reserva',
-    'form.title':'Reserve<br><em>a sua residência</em>',
-    'form.sub':'Sem pagamento agora. Preencha o formulário e confirmamos a disponibilidade em 2 horas.',
+    'form.title':'Pedir a estadia',
+    'form.sub':'Sem pagamento agora. Confirmamos a disponibilidade em 2 horas.',
     'form.name':'Nome e apelido','form.phone':'Telefone (opcional)',
     'form.checkin':'Chegada','form.checkout':'Saída',
     'form.dimora':'Residência','form.dim.any':'Qualquer disponível',
@@ -848,7 +848,7 @@ function dbApplyLang(lang) {
   localStorage.setItem('db_lang', lang);
 }
 
-function setLang(lang) { dbApplyLang(lang); }
+function setLang(lang) { dbApplyLang(lang); if (window.dbCalRefresh) window.dbCalRefresh(); }
 
 document.addEventListener('DOMContentLoaded', function() {
   const saved = localStorage.getItem('db_lang') || 'it';
