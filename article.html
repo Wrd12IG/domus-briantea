@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Domus Briantea Magazine</title>
   <meta name="description" content="Guide, itinerari e consigli per visitare la Brianza, Milano e i Laghi." />
+  <meta name="robots" content="noindex, follow" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="articles.js"></script>
@@ -184,7 +185,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="logo-text">Domus Briantea</span>
-        <p>Boutique short stays nel cuore della Brianza. A 20 minuti da Milano, Como, Monza e Lecco.</p>
+        <p>Un bilocale per soggiorni brevi a Seregno, in Brianza. Monza a 15 minuti, Milano a 25–30, il lago di Como a 30.</p>
       </div>
       <div>
         <p class="footer-col-title">Dimore</p>
@@ -234,6 +235,9 @@
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
     const article = DB_ARTICLES.find(a => a.id === id);
+    // Articolo trovato: porta alla pagina statica (indicizzabile) dello stesso articolo
+    if (article && !location.pathname.endsWith(article.slug + '.html')) { location.replace(article.slug + '.html'); return; }
+    // fine redirect
 
     if (!article) {
       document.getElementById('error-state').style.display = 'block';
