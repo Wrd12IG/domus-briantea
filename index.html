@@ -718,14 +718,14 @@
       if (co) co.value = selEnd   || '';
       // guida passo passo (nella lingua scelta)
       const T = ({
-        it:{a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli il giorno di partenza', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'},
-        en:{a:'Choose your arrival day', b:'Arrival {s} · now choose your departure day', n1:'night', nn:'nights', from:'From {s} to {e}', reset:'Change dates'},
-        de:{a:'Anreisetag wählen', b:'Anreise {s} · jetzt Abreisetag wählen', n1:'Nacht', nn:'Nächte', from:'Vom {s} bis {e}', reset:'Daten ändern'},
-        fr:{a:"Choisissez le jour d'arrivée", b:'Arrivée {s} · choisissez maintenant le départ', n1:'nuit', nn:'nuits', from:'Du {s} au {e}', reset:'Modifier les dates'},
-        es:{a:'Elige el día de llegada', b:'Llegada {s} · ahora elige el día de salida', n1:'noche', nn:'noches', from:'Del {s} al {e}', reset:'Cambiar fechas'},
-        pt:{a:'Escolha o dia de chegada', b:'Chegada {s} · agora escolha o dia de partida', n1:'noite', nn:'noites', from:'De {s} a {e}', reset:'Alterar datas'}
+        it:{a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli la partenza (tocca di nuovo lo stesso giorno per 1 notte)', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'},
+        en:{a:'Choose your arrival day', b:'Arrival {s} · now choose departure (tap the same day again for 1 night)', n1:'night', nn:'nights', from:'From {s} to {e}', reset:'Change dates'},
+        de:{a:'Anreisetag wählen', b:'Anreise {s} · jetzt Abreise wählen (gleichen Tag erneut tippen für 1 Nacht)', n1:'Nacht', nn:'Nächte', from:'Vom {s} bis {e}', reset:'Daten ändern'},
+        fr:{a:"Choisissez le jour d'arrivée", b:'Arrivée {s} · choisissez le départ (touchez à nouveau le même jour pour 1 nuit)', n1:'nuit', nn:'nuits', from:'Du {s} au {e}', reset:'Modifier les dates'},
+        es:{a:'Elige el día de llegada', b:'Llegada {s} · elige la salida (toca de nuevo el mismo día para 1 noche)', n1:'noche', nn:'noches', from:'Del {s} al {e}', reset:'Cambiar fechas'},
+        pt:{a:'Escolha o dia de chegada', b:'Chegada {s} · escolha a partida (toque de novo no mesmo dia para 1 noite)', n1:'noite', nn:'noites', from:'De {s} a {e}', reset:'Alterar datas'}
       })[document.documentElement.lang] || null;
-      const TT = T || {a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli il giorno di partenza', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'};
+      const TT = T || {a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli la partenza (tocca di nuovo lo stesso giorno per 1 notte)', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'};
       const nn = nights + ' ' + (nights === 1 ? TT.n1 : TT.nn);
       const pt = document.getElementById('cal-prompt-text');
       const rs = document.getElementById('cal-prompt-reset');
@@ -756,7 +756,11 @@
 
     function selectDate(ds) {
       if (!selStart || (selStart && selEnd)) { selStart = ds; selEnd = null; }
-      else if (ds <= selStart)               { selStart = ds; selEnd = null; }
+      else if (ds === selStart) {
+        // stesso giorno toccato due volte = una notte (partenza il giorno dopo)
+        const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + 1); selEnd = ymd(d);
+      }
+      else if (ds < selStart)                { selStart = ds; selEnd = null; }
       else if (hasOccupied(selStart, ds))    { selStart = ds; selEnd = null; }
       else                                   { selEnd = ds; }
       hover = null;
@@ -793,8 +797,11 @@
         if (selEnd===ds)   cls.push('cal-day--end');
         if (selStart&&selEnd&&ds>selStart&&ds<selEnd) cls.push('cal-day--in-range');
         if (selStart&&!selEnd&&hover&&ds>selStart&&ds<=hover) cls.push('cal-day--hover-range');
+        // un giorno con la notte occupata può comunque essere il giorno di partenza
+        const canCheckout = isOcc && !isPast && selStart && !selEnd && ds > selStart && !hasOccupied(selStart, ds);
+        if (canCheckout) cls.push('cal-day--checkout-only');
         btn.className=cls.join(' ');
-        if (!isPast&&!isOcc) {
+        if ((!isPast&&!isOcc) || canCheckout) {
           btn.addEventListener('click', ()=>selectDate(ds));
           // l'anteprima dell'intervallo cambia solo le classi: niente ridisegno sotto il cursore
           btn.addEventListener('pointerenter', (ev)=>{ if (ev.pointerType==='mouse') { hover=ds; paintHover(); } });

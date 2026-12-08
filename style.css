@@ -1608,3 +1608,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .cal-form-panel { transition: none; transform: none; } }
 .cal-custom-toolbar-title { visibility: hidden; }
 @media (max-width: 768px) { #booking-request-form .cal-row { grid-template-columns: 1fr; } }
+/* giorno con la notte occupata ma valido come partenza */
+.cal-day--occupied.cal-day--checkout-only { color: var(--charcoal); text-decoration: none; cursor: pointer; }
+.cal-day--occupied.cal-day--end { color: #fff; text-decoration: none; }
