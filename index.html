@@ -757,45 +757,24 @@
 
   <!-- ─── CALENDARIO DISPONIBILITÀ ─── -->
   <script>
-  // ─── GOOGLE CALENDAR SYNC ──────────────────────────────────────────────────
-  // SETUP (10 minuti):
-  // 1. console.cloud.google.com → nuovo progetto → "Abilita API"
-  //    → Google Calendar API → Abilita
-  // 2. "Credenziali" → "Crea credenziali" → "Chiave API" → copia
-  // 3. Restringe la chiave a: calendar.googleapis.com
-  // 4. Google Calendar → impostazioni calendario roberto@wrdigital.it
-  //    → "Autorizzazioni accesso" → spunta "Rendi pubblico"
-  // 5. Sostituisci YOUR_API_KEY sotto
-  const GCAL_API_KEY = 'YOUR_API_KEY';
-  const GCAL_ID      = 'roberto@wrdigital.it';
+  // ─── SINCRONIZZAZIONE CALENDARIO AIRBNB ────────────────────────────────────
+  // Le date occupate arrivano da /api/availability, che legge il calendario
+  // iCal di Airbnb (link salvato nella variabile Vercel AIRBNB_ICAL_URL).
+  // Aggiornamento automatico: al massimo ogni 15 minuti.
 
-  // FALLBACK: periodi occupati hardcoded (usati se API non configurata)
+  // FALLBACK: periodi occupati inseriti a mano (usati se il calendario non risponde)
   const OCCUPIED_RANGES = [
     // ['2025-06-01', '2025-06-07'],
   ];
   // ──────────────────────────────────────────────────────────────────────────
 
-  async function fetchGCalEvents() {
-    if (GCAL_API_KEY === 'YOUR_API_KEY') return null;
-    const now  = new Date();
-    const tMin = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-    const tMax = new Date(now.getFullYear() + 1, now.getMonth() + 1, 1).toISOString();
-    const url  = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(GCAL_ID)}/events?key=${GCAL_API_KEY}&timeMin=${tMin}&timeMax=${tMax}&singleEvents=true&orderBy=startTime&maxResults=250`;
+  async function fetchAvailability() {
     try {
-      const r = await fetch(url);
+      const r = await fetch('/api/availability');
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
-      return (d.items || [])
-        .filter(e => e.status !== 'cancelled')
-        .map(e => {
-          if (e.start?.date) {
-            const end = new Date(e.end.date);
-            end.setDate(end.getDate() - 1);
-            return [e.start.date, end.toISOString().slice(0,10)];
-          }
-          return [e.start.dateTime.slice(0,10), e.end.dateTime.slice(0,10)];
-        });
-    } catch(err) { console.warn('GCal fetch failed:', err); return null; }
+      return Array.isArray(d.ranges) ? d.ranges : null;
+    } catch(err) { console.warn('Calendario Airbnb non disponibile:', err); return null; }
   }
 
   (function() {
@@ -920,8 +899,8 @@
 
     window.addEventListener('DOMContentLoaded', async function() {
       setLoading(true);
-      const gcalRanges = await fetchGCalEvents();
-      if (gcalRanges !== null) occupied = expandRanges(gcalRanges);
+      const icalRanges = await fetchAvailability();
+      if (icalRanges !== null) occupied = expandRanges(icalRanges.concat(OCCUPIED_RANGES));
       render(); updateUI();
     });
   })();
