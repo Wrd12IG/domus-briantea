@@ -85,7 +85,9 @@
 
 <!-- ─── HERO ─── -->
 <section id="hero" aria-label="Hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="video/hero-poster.jpg"></video>
+  </div>
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-content">
@@ -879,5 +881,18 @@
   </script>
 <script src="gallery.js"></script>
 <script src="hero-dates.js"></script>
+<script>
+// Video nell'header: solo su schermi larghi e se l'utente non ha chiesto meno animazioni
+(function () {
+  var v = document.getElementById('hero-video');
+  if (!v || window.innerWidth <= 768 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [['video/hero.webm', 'video/webm'], ['video/hero.mp4', 'video/mp4']].forEach(function (x) {
+    var s = document.createElement('source'); s.src = x[0]; s.type = x[1]; v.appendChild(s);
+  });
+  v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+  v.load();
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+</script>
 </body>
 </html>
