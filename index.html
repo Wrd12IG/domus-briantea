@@ -103,8 +103,9 @@
         <option value="4">4 ospiti</option>
         <option value="5">5+ ospiti</option>
       </select>
-      <button class="hero-search-btn" id="search-btn" onclick="openModal()">Cerca →</button>
+      <button class="hero-search-btn" id="search-btn" onclick="heroSearch()">Cerca →</button>
     </div>
+    <p class="hero-search-msg" id="hero-search-msg" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -249,6 +250,7 @@
           </div>
 
           <!-- Two-month grid rendered by JS -->
+          <p class="cal-search-note" id="cal-search-note" role="status" aria-live="polite"></p>
           <div class="cal-months-grid" id="luxury-calendar" role="application" aria-label="Seleziona date soggiorno"></div>
 
           <!-- Legend -->
@@ -318,10 +320,18 @@
             ← Seleziona le date dal calendario a sinistra
           </p>
           <div class="cal-field">
+            <label for="br-guests">Ospiti</label>
+            <select id="br-guests" name="ospiti">
+              <option value="1">1 ospite</option>
+              <option value="2" selected>2 ospiti</option>
+              <option value="3">3 ospiti</option>
+              <option value="4">4 ospiti</option>
+            </select>
+          </div>
+          <div class="cal-field">
             <label for="br-apt">Dimora</label>
             <select id="br-apt" name="dimora">
-              <option value="">Qualsiasi disponibile</option>
-              <option value="aurelia">Dimora Aurelia — Bilocale 65mq</option>
+              <option value="aurelia" selected>Dimora Aurelia — Bilocale 65mq</option>
             </select>
           </div>
           <div class="cal-field">
@@ -589,34 +599,6 @@
   </div>
 </footer>
 
-<!-- ─── BOOKING MODAL ─── -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalOutside(event)">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()" aria-label="Chiudi">✕</button>
-    <h2 class="modal-title" id="modal-title">Verifica disponibilità</h2>
-    <p class="modal-sub">Prenota direttamente con noi e risparmia il 10%</p>
-    <form class="modal-form" id="modal-form" onsubmit="handleModal(event)">
-      <div class="modal-row">
-        <input type="date" id="m-checkin" aria-label="Check-in" required />
-        <input type="date" id="m-checkout" aria-label="Check-out" required />
-      </div>
-      <select id="m-apt" aria-label="Appartamento" required>
-        <option value="">Scegli la dimora</option>
-        <option value="aurelia">Dimora Aurelia — Bilocale</option>
-      </select>
-      <select id="m-guests" aria-label="Ospiti">
-        <option value="1">1 ospite</option>
-        <option value="2">2 ospiti</option>
-        <option value="3">3 ospiti</option>
-        <option value="4">4+ ospiti</option>
-      </select>
-      <input type="email" id="m-email" placeholder="La tua email" required aria-label="Email" />
-      <button type="submit" class="modal-btn" id="modal-submit-btn">Richiedi disponibilità →</button>
-      <p class="modal-note">Risposta garantita entro <strong>2 ore</strong>. Nessun pagamento ora.</p>
-    </form>
-  </div>
-</div>
-
 <script>
   // ─── NAV SCROLL ───
   const nav = document.getElementById('nav');
@@ -642,53 +624,77 @@
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // ─── MODAL ───
+  // ─── PRENOTA: porta al calendario + modulo ───
   function openModal() {
-    document.getElementById('modal-overlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    // Pre-fill dates if entered in hero
+    document.getElementById('disponibilita').scrollIntoView({behavior:'smooth'});
+  }
+  function closeModal() {}
+
+  // ─── RICERCA IN HERO ───
+  function heroSearch() {
     const ci = document.getElementById('checkin').value;
     const co = document.getElementById('checkout').value;
-    if (ci) document.getElementById('m-checkin').value = ci;
-    if (co) document.getElementById('m-checkout').value = co;
+    const g  = document.getElementById('guests').value;
+    const msg = document.getElementById('hero-search-msg');
+    msg.textContent = '';
+    if (g && document.getElementById('br-guests')) document.getElementById('br-guests').value = Math.min(+g, 4);
+    if (!ci || !co) { openModal(); return; }
+    if (co <= ci) { msg.textContent = 'La data di partenza deve essere successiva all\'arrivo.'; return; }
+    if (+g >= 5) { msg.textContent = 'La dimora ospita fino a 4 persone: scrivici per gruppi più numerosi.'; }
+    const res = window.dbSelectRange ? window.dbSelectRange(ci, co) : 'ok';
+    const note = document.getElementById('cal-search-note');
+    if (note) {
+      note.textContent = res === 'occupied'
+        ? 'Le date cercate non sono disponibili: le date occupate sono segnate in rosso, scegline altre.'
+        : (res === 'ok' ? 'Date disponibili ✓ Completa la richiesta qui accanto.' : '');
+      note.className = 'cal-search-note ' + (res === 'occupied' ? 'is-ko' : 'is-ok');
+    }
+    openModal();
   }
-  function closeModal() {
-    document.getElementById('modal-overlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function closeModalOutside(e) {
-    if (e.target === document.getElementById('modal-overlay')) closeModal();
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-  function handleModal(e){e.preventDefault();const btn=document.getElementById('modal-submit-btn');btn.textContent='Richiesta inviata ✓';btn.style.background='var(--sage)';setTimeout(()=>{closeModal();btn.textContent='Richiedi disponibilità →';btn.style.background='';},2200);}
+  // ─── INVIO RICHIESTE (via email) ───
+  function sendMail(subject, lines) {
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = 'mailto:info@domusbriantea.it?subject=' + encodeURIComponent(subject) + '&body=' + body;
+  }
   function handleBookingRequest(e){
     e.preventDefault();
-    const nome=document.getElementById('br-name').value;
-    const email=document.getElementById('br-email').value;
-    const tel=document.getElementById('br-phone').value||'—';
-    const arrivo=document.getElementById('br-checkin').value;
-    const partenza=document.getElementById('br-checkout').value;
-    const dimora=document.getElementById('br-apt').selectedOptions[0].text;
-    const note=document.getElementById('br-note').value||'—';
-    const body=`Nuova richiesta di disponibilità Domus Briantea%0A%0ANome: ${nome}%0AEmail: ${email}%0ATelefono: ${tel}%0A%0ACheck-in: ${arrivo}%0ACheck-out: ${partenza}%0ADimora: ${dimora}%0A%0ANote: ${note}`;
-    const mailtoLink=`mailto:info@domusbriantea.it?subject=Richiesta disponibilità — ${arrivo} / ${partenza}&body=${body}`;
-    window.location.href=mailtoLink;
-    const btn=document.getElementById('booking-submit-btn');
+    const f = id => (document.getElementById(id).value || '').trim();
+    const arrivo = f('br-checkin'), partenza = f('br-checkout');
+    const btn = document.getElementById('booking-submit-btn');
+    if (!f('br-name') || !f('br-email')) { btn.textContent = 'Inserisci nome ed email'; setTimeout(()=>{btn.textContent='Invia richiesta →';},2500); return; }
+    if (!arrivo || !partenza) { btn.textContent = 'Seleziona le date nel calendario'; setTimeout(()=>{btn.textContent='Invia richiesta →';},2500); return; }
+    sendMail('Richiesta disponibilità — ' + arrivo + ' / ' + partenza, [
+      'Nuova richiesta di disponibilità Domus Briantea', '',
+      'Nome: ' + f('br-name'), 'Email: ' + f('br-email'), 'Telefono: ' + (f('br-phone') || '—'), '',
+      'Check-in: ' + arrivo, 'Check-out: ' + partenza,
+      'Ospiti: ' + f('br-guests'),
+      'Dimora: ' + document.getElementById('br-apt').selectedOptions[0].text, '',
+      'Note: ' + (f('br-note') || '—')
+    ]);
     btn.textContent='Richiesta preparata ✓';btn.style.background='#2e7d4f';
     setTimeout(()=>{btn.textContent='Invia richiesta →';btn.style.background='';},3000);
   }
-
   function handleForm(e) {
     e.preventDefault();
+    const f = id => (document.getElementById(id).value || '').trim();
     const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Messaggio inviato ✓';
+    if (!f('form-name') || !f('form-email')) { btn.textContent = 'Inserisci nome ed email'; setTimeout(()=>{btn.textContent='Invia la richiesta';},2500); return; }
+    const motivo = document.getElementById('form-reason').selectedOptions[0];
+    sendMail('Richiesta informazioni — ' + f('form-name'), [
+      'Nuova richiesta di informazioni Domus Briantea', '',
+      'Nome: ' + f('form-name'), 'Email: ' + f('form-email'),
+      'Motivo: ' + (motivo && motivo.value ? motivo.text : '—'),
+      'Arrivo: ' + (f('form-checkin') || '—'), 'Partenza: ' + (f('form-checkout') || '—'), '',
+      f('form-message') || '—'
+    ]);
+    btn.textContent = 'Richiesta preparata ✓';
     btn.style.background = 'var(--sage)';
     setTimeout(() => { btn.textContent = 'Invia la richiesta'; btn.style.background = ''; }, 3000);
   }
 
   // ─── SET MIN DATES ───
-  const today = new Date().toISOString().split('T')[0];
+  const _t = new Date(); const today = _t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0');
   document.querySelectorAll('input[type="date"]').forEach(input => { input.min = today; });
 </script>
   <script>
@@ -733,12 +739,13 @@
     const MONTHS = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno',
                     'Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
     const DAYS   = ['Lu','Ma','Me','Gi','Ve','Sa','Do'];
+    function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
     function expandRanges(ranges) {
       const s = new Set();
       (ranges || []).forEach(([a,b]) => {
         let d = new Date(a + 'T00:00:00'), e = new Date(b + 'T00:00:00');
-        while (d <= e) { s.add(d.toISOString().slice(0,10)); d.setDate(d.getDate()+1); }
+        while (d <= e) { s.add(ymd(d)); d.setDate(d.getDate()+1); }
       });
       return s;
     }
@@ -757,7 +764,7 @@
     function hasOccupied(a, b) {
       let d = new Date(a + 'T00:00:00'); d.setDate(d.getDate()+1);
       const e = new Date(b + 'T00:00:00');
-      while (d < e) { if (occupied.has(d.toISOString().slice(0,10))) return true; d.setDate(d.getDate()+1); }
+      while (d < e) { if (occupied.has(ymd(d))) return true; d.setDate(d.getDate()+1); }
       return false;
     }
 
@@ -803,7 +810,7 @@
       for (let i=0; i<off; i++) { const e=document.createElement('div'); e.className='cal-day cal-day--empty'; grid.appendChild(e); }
       for (let d=1; d<=total; d++) {
         const date = new Date(year, month, d);
-        const ds   = date.toISOString().slice(0,10);
+        const ds   = ymd(date);
         const isPast= date < today;
         const isOcc = occupied.has(ds);
         const isToday = date.getTime() === today.getTime();
@@ -846,6 +853,16 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
+    // Seleziona un intervallo dall'esterno (ricerca in hero). Ritorna 'ok' | 'occupied' | 'invalid'
+    window.dbSelectRange = function(ci, co) {
+      if (!ci || !co || co <= ci || ci < ymd(today)) return 'invalid';
+      const [y, m] = ci.split('-').map(Number);
+      vYear = y; vMonth = m - 1;
+      if (occupied.has(ci) || hasOccupied(ci, co)) {
+        selStart = null; selEnd = null; updateUI(); render(); return 'occupied';
+      }
+      selStart = ci; selEnd = co; hover = null; updateUI(); render(); return 'ok';
+    };
     window.calPrevMonth = ()=>{ vMonth--; if(vMonth<0){vMonth=11;vYear--;} render(); };
     window.calNextMonth = ()=>{ vMonth++; if(vMonth>11){vMonth=0;vYear++;} render(); };
 

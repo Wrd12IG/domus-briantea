@@ -142,7 +142,7 @@
   const reveals=document.querySelectorAll('.reveal');
   const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*100);obs.unobserve(e.target);}});},{threshold:0.1});
   reveals.forEach(el=>obs.observe(el));
-  function openModal(){document.getElementById('modal-overlay').classList.add('open');document.body.style.overflow='hidden';}
+  function openModal(){window.location.href='index.html#disponibilita';}
   function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
   function closeModalOutside(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});

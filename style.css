@@ -1408,3 +1408,14 @@ input[type="date"], input[type="search"], select, textarea {
 .lb-prev { left: 6px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 6px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 600px) { .lb-nav { font-size: 2rem; padding: 8px 10px; } }
+
+/* ─── RICERCA HERO / ESITO DISPONIBILITÀ ─── */
+.hero-search-msg { min-height: 1.2em; margin-top: 12px; font-size: 0.8rem; color: #f3d9a8; letter-spacing: 0.02em; }
+.cal-search-note { margin: 0 0 14px; font-size: 0.8rem; line-height: 1.5; min-height: 0; }
+.cal-search-note:empty { display: none; }
+.cal-search-note.is-ok { color: #2e7d4f; }
+.cal-search-note.is-ko { color: #c0392b; }
+#disponibilita { scroll-margin-top: 80px; }
+.cal-search-note { padding: 12px 28px 0; margin: 0; }
+.cal-row > .cal-field { min-width: 0; }
+.cal-row input[type="date"] { width: 100%; min-width: 0; box-sizing: border-box; }
