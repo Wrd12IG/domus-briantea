@@ -1419,3 +1419,22 @@ input[type="date"], input[type="search"], select, textarea {
 .cal-search-note { padding: 12px 28px 0; margin: 0; }
 .cal-row > .cal-field { min-width: 0; }
 .cal-row input[type="date"] { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* ─── HERO: leggibilità su foto chiara ─── */
+.hero-overlay {
+  background:
+    linear-gradient(to top, rgba(12,16,18,0.86) 0%, rgba(12,16,18,0.62) 38%, rgba(12,16,18,0.38) 68%, rgba(12,16,18,0.42) 100%);
+}
+.hero-eyebrow { color: rgba(255,255,255,0.88); }
+.hero-title { text-shadow: 0 1px 18px rgba(0,0,0,0.25); }
+.hero-title em { color: #EADDC6; }
+.hero-sub { color: rgba(255,255,255,0.92); text-shadow: 0 1px 10px rgba(0,0,0,0.3); }
+.hero-search { background: rgba(12,16,18,0.38); border-color: rgba(255,255,255,0.28); }
+.hero-search input::placeholder { color: rgba(255,255,255,0.75); }
+.hero-search-btn { background: #9C8462; }
+.hero-search-btn:hover { background: #87704F; }
+@media (max-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(to top, rgba(12,16,18,0.9) 0%, rgba(12,16,18,0.7) 45%, rgba(12,16,18,0.5) 100%);
+  }
+}
