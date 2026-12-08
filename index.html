@@ -91,9 +91,9 @@
   <div class="hero-content">
     <h1 class="hero-title">Casa tua in Brianza,<br><em>tra Milano e i laghi</em></h1>
     <p class="hero-sub">Un bilocale appena rinnovato a Seregno, per un massimo di 4 ospiti. Monza a 15 minuti, Milano a 25–30, il lago di Como a 30.</p>
+    <input type="hidden" id="checkin" /><input type="hidden" id="checkout" />
     <div class="hero-search" role="search" aria-label="Ricerca disponibilità">
-      <label class="hero-field"><span>Arrivo</span><input type="date" id="checkin" aria-label="Data di arrivo" /></label>
-      <label class="hero-field"><span>Partenza</span><input type="date" id="checkout" aria-label="Data di partenza" /></label>
+      <button type="button" class="hero-field hero-dates" id="hero-dates" aria-haspopup="dialog" aria-expanded="false" aria-controls="hero-pop"><span>Date del soggiorno</span><strong id="hero-dates-val">Scegli arrivo e partenza</strong></button>
       <label class="hero-field"><span>Ospiti</span><select id="guests" aria-label="Numero ospiti">
         <option value="1">1 ospite</option>
         <option value="2" selected>2 ospiti</option>
@@ -101,8 +101,22 @@
         <option value="4">4 ospiti</option>
         <option value="5">5 o più</option>
       </select></label>
-      <button class="hero-search-btn" id="search-btn" onclick="heroSearch()">Cerca →</button>
+      <button class="hero-search-btn" id="search-btn" onclick="heroSearch()">Verifica →</button>
+      <div class="hero-pop" id="hero-pop" role="dialog" aria-label="Scegli le date" hidden>
+        <div class="hp-head">
+          <button type="button" class="hp-nav" id="hp-prev" aria-label="Mese precedente">‹</button>
+          <div class="hp-months" id="hp-months"></div>
+          <button type="button" class="hp-nav" id="hp-next" aria-label="Mese successivo">›</button>
+        </div>
+        <div class="hp-foot">
+          <span class="hp-legend"><i class="hp-dot"></i><span id="hp-legend-txt">Occupato</span></span>
+          <span class="hp-hint" id="hp-hint"></span>
+          <button type="button" class="hp-clear" id="hp-clear">Cancella</button>
+          <button type="button" class="hp-done" id="hp-done">Fatto</button>
+        </div>
+      </div>
     </div>
+    <a href="#disponibilita" class="hero-mobile-cta" id="hero-mobile-cta">Scegli le date →</a>
     <p class="hero-search-msg" id="hero-search-msg" role="status" aria-live="polite"></p>
   </div>
 </section>
@@ -571,7 +585,7 @@
     const msg = document.getElementById('hero-search-msg');
     msg.textContent = '';
     if (g && document.getElementById('br-guests')) document.getElementById('br-guests').value = Math.min(+g, 4);
-    if (!ci || !co) { openModal(); return; }
+    if (!ci || !co) { if (window.hpOpen && window.innerWidth > 768) { window.hpOpen(); return; } openModal(); return; }
     if (co <= ci) { msg.textContent = 'La data di partenza deve essere successiva all\'arrivo.'; return; }
     if (+g >= 5) { msg.textContent = 'La dimora ospita fino a 4 persone: scrivici per gruppi più numerosi.'; }
     const res = window.dbSelectRange ? window.dbSelectRange(ci, co) : 'ok';
@@ -853,6 +867,7 @@
       }
     });
     window.dbCalRefresh = function(){ updateUI(); };
+    window.dbCal = { isOcc: ds => occupied.has(ds), hasOcc: (a,b) => hasOccupied(a,b), ymd: ymd };
     window.calPrevMonth = ()=>{ vMonth--; if(vMonth<0){vMonth=11;vYear--;} render(); };
     window.calNextMonth = ()=>{ vMonth++; if(vMonth>11){vMonth=0;vYear++;} render(); };
 
@@ -865,5 +880,6 @@
   })();
   </script>
 <script src="gallery.js"></script>
+<script src="hero-dates.js"></script>
 </body>
 </html>

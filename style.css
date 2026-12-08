@@ -1648,3 +1648,48 @@ p { text-wrap: pretty; }
   .ev-month-name { position: static; font-size: 1.7rem; }
   .ev-item { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ─── HERO: campo date unico + calendario a tendina (desktop), CTA su telefono ─── */
+.hero-search { position: relative; max-width: 720px; }
+.hero-search-btn { border: 0 !important; margin: 0; letter-spacing: 0.08em; }
+.hero-dates { flex: 1.6; background: transparent; border: 0; border-right: 1px solid rgba(255,255,255,0.18); text-align: left; cursor: pointer; font: inherit; color: #fff; padding: 0; }
+.hero-dates > strong { display: block; padding: 6px 20px 14px; font-size: 0.95rem; font-weight: 400; color: rgba(255,255,255,0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-dates.has-value > strong { color: #fff; font-weight: 500; }
+.hero-dates:hover, .hero-dates[aria-expanded="true"] { background: rgba(255,255,255,0.07); }
+.hero-dates:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -2px; }
+
+.hero-pop { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 30; width: 640px; max-width: calc(100vw - 48px); background: var(--ivory); color: var(--charcoal); border: 1px solid var(--light-border); box-shadow: 0 24px 60px -20px rgba(0,0,0,0.45); padding: 20px 22px 16px; animation: hpIn .18s var(--ease-out, ease-out); }
+.hero-pop[hidden] { display: none; }
+@keyframes hpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hp-head { display: flex; align-items: flex-start; gap: 8px; }
+.hp-months { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.hp-nav { width: 32px; height: 32px; margin-top: -4px; border: 1px solid var(--light-border); background: #fff; color: var(--charcoal); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.hp-nav:hover:not(:disabled) { border-color: var(--brass); color: var(--brass); }
+.hp-nav:disabled { opacity: .35; cursor: default; }
+.hp-title { text-align: center; font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: 12px; text-transform: capitalize; }
+.hp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; }
+.hp-dow { text-align: center; font-size: 0.75rem; color: var(--mid); padding-bottom: 6px; text-transform: uppercase; }
+.hp-day { height: 36px; border: 0; background: transparent; font: inherit; font-size: 0.88rem; color: var(--charcoal); cursor: pointer; position: relative; }
+.hp-day:hover:not(:disabled) { background: #EFE7DA; }
+.hp-day:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.hp-day.is-past { color: #B9B3AA; cursor: default; }
+.hp-day.is-occ { color: #A0544A; text-decoration: line-through; text-decoration-color: rgba(160,84,74,.55); cursor: not-allowed; }
+.hp-day.is-co { cursor: pointer; text-decoration: none; }
+.hp-day.is-in, .hp-day.is-hover { background: #EDE4D5; }
+.hp-day.is-start, .hp-day.is-end { background: var(--brass) !important; color: #fff; text-decoration: none; }
+.hp-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--light-border); font-size: 0.8rem; color: var(--mid); }
+.hp-legend { display: inline-flex; align-items: center; gap: 6px; }
+.hp-dot { width: 10px; height: 10px; background: #A0544A; opacity: .75; display: inline-block; }
+.hp-hint { flex: 1; color: var(--charcoal); }
+.hp-clear, .hp-done { font: inherit; font-size: 0.8rem; padding: 8px 14px; cursor: pointer; }
+.hp-clear { background: transparent; border: 0; color: var(--mid); text-decoration: underline; text-underline-offset: 3px; }
+.hp-done { background: var(--charcoal); color: #fff; border: 0; }
+.hp-done:hover { background: #000; }
+
+.hero-mobile-cta { display: none; }
+@media (max-width: 768px) {
+  .hero-search { display: none; }
+  .hero-mobile-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 17px 24px; background: #7E6747; color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .hero-mobile-cta:active { background: #6A5639; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-pop { animation: none; } }
