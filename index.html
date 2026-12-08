@@ -99,7 +99,6 @@
         <option value="2" selected>2 ospiti</option>
         <option value="3">3 ospiti</option>
         <option value="4">4 ospiti</option>
-        <option value="5">5 o più</option>
       </select></label>
       <button class="hero-search-btn" id="search-btn" onclick="heroSearch()">Verifica →</button>
       <div class="hero-pop" id="hero-pop" role="dialog" aria-label="Scegli le date" hidden>
@@ -587,7 +586,6 @@
     if (g && document.getElementById('br-guests')) document.getElementById('br-guests').value = Math.min(+g, 4);
     if (!ci || !co) { if (window.hpOpen && window.innerWidth > 768) { window.hpOpen(); return; } openModal(); return; }
     if (co <= ci) { msg.textContent = 'La data di partenza deve essere successiva all\'arrivo.'; return; }
-    if (+g >= 5) { msg.textContent = 'La dimora ospita fino a 4 persone: scrivici per gruppi più numerosi.'; }
     const res = window.dbSelectRange ? window.dbSelectRange(ci, co) : 'ok';
     const note = document.getElementById('cal-search-note');
     if (note) {
