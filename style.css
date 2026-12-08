@@ -1611,3 +1611,40 @@ p { text-wrap: pretty; }
 /* giorno con la notte occupata ma valido come partenza */
 .cal-day--occupied.cal-day--checkout-only { color: var(--charcoal); text-decoration: none; cursor: pointer; }
 .cal-day--occupied.cal-day--end { color: #fff; text-decoration: none; }
+
+/* ─── SERVIZI ─── */
+.svc { margin-top: var(--space-12); padding-top: var(--space-12); border-top: 1px solid var(--light-border); scroll-margin-top: 96px; }
+.svc-lead { color: var(--mid); max-width: 60ch; margin-bottom: var(--space-6); }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6) var(--space-8); }
+.svc-group h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; color: var(--charcoal); margin-bottom: var(--space-2); padding-bottom: var(--space-1); border-bottom: 1px solid var(--light-border); }
+.svc-group ul { list-style: none; }
+.svc-group li { font-size: 0.95rem; color: var(--charcoal); line-height: 1.55; padding: 6px 0; }
+.svc-no li { color: var(--mid); text-decoration: line-through; text-decoration-color: rgba(0,0,0,0.25); }
+.svc-cin { margin-top: var(--space-6); font-size: 0.8rem; color: var(--mid); letter-spacing: 0.02em; }
+@media (max-width: 960px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr; } }
+
+/* ─── CALENDARIO EVENTI ─── */
+.ev-section { background: var(--ivory); }
+.ev-intro { max-width: 68ch; margin-bottom: var(--space-8); color: var(--charcoal); font-size: 1.02rem; line-height: 1.7; }
+.ev-intro a { color: var(--brass); }
+.ev-month { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-6); padding: var(--space-6) 0; border-top: 1px solid var(--light-border); }
+.ev-month-name { font-family: var(--font-serif); font-weight: 400; font-size: 2rem; color: var(--charcoal); line-height: 1.1; position: sticky; top: 100px; align-self: start; }
+.ev-list { list-style: none; display: grid; gap: var(--space-4); }
+.ev-item { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-3); }
+.ev-date { font-size: 0.95rem; font-weight: 600; color: var(--brass); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.ev-name { font-family: var(--font-serif); font-weight: 400; font-size: 1.5rem; color: var(--charcoal); line-height: 1.2; margin-bottom: 2px; }
+.ev-place { font-size: 0.85rem; color: var(--mid); margin-bottom: 6px; }
+.ev-desc { font-size: 0.95rem; color: var(--charcoal); line-height: 1.6; max-width: 60ch; }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.ev-tag { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; padding: 3px 10px; border: 1px solid var(--light-border); color: var(--mid); background: #fff; }
+.ev-tag.ev-hot { border-color: #E3D3B8; background: #F3EADB; color: #5E4C32; }
+.ev-link { font-size: 0.85rem; color: var(--brass); text-decoration: none; }
+.ev-link:hover { text-decoration: underline; }
+.ev-note { margin-top: var(--space-6); font-size: 0.85rem; color: var(--mid); max-width: 70ch; }
+.ev-cta { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--light-border); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .ev-month { grid-template-columns: 1fr; gap: var(--space-3); }
+  .ev-month-name { position: static; font-size: 1.7rem; }
+  .ev-item { grid-template-columns: 1fr; gap: 4px; }
+}
