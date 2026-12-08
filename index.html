@@ -141,20 +141,20 @@
 <section id="apartments">
   <div class="container">
     <div class="section-header reveal">
-      <h2 class="section-title">Dimora Aurelia, a Seregno</h2>
+      <h2 class="section-title">Domus Briantea, a Seregno</h2>
       <div class="divider center"></div>
       <p class="section-sub">Soggiorno con zona pranzo e divano letto, camera matrimoniale, cucina completa, bagno con doccia. Le foto sono della casa com'è oggi.</p>
     </div>
     <div class="apt-grid reveal">
 
       <!-- FEATURED: Dimora Aurelia -->
-      <div class="apt-card apt-card-featured" id="apt-aurelia" tabindex="0" aria-label="Dimora Aurelia">
+      <div class="apt-card apt-card-featured" id="apt-aurelia" tabindex="0" aria-label="Il bilocale">
         <div class="apt-photo">
-          <img class="apt-img" src="foto/soggiorno-pranzo.jpg" alt="Dimora Aurelia — soggiorno con zona pranzo e divano letto" loading="lazy" data-gallery="0" style="cursor:zoom-in" />
+          <img class="apt-img" src="foto/soggiorno-pranzo.jpg" alt="Domus Briantea — soggiorno con zona pranzo e divano letto" loading="lazy" data-gallery="0" style="cursor:zoom-in" />
         </div>
         <div class="apt-body">
           <p class="apt-type">Bilocale · 65 mq · Seregno</p>
-          <h3 class="apt-name">Dimora Aurelia</h3>
+          <h3 class="apt-name">Il bilocale</h3>
           <p class="apt-desc">Bilocale appena rinnovato: soggiorno luminoso con zona pranzo e divano letto, cucina completa con forno, microonde, piano a induzione e macchina del caffè. Camera matrimoniale silenziosa e bagno con ampia doccia in cristallo.</p>
           <div class="apt-chips">
             <span class="apt-chip"><i data-lucide="users"></i> 4 ospiti</span>
@@ -175,7 +175,7 @@
       </div>
 
       <!-- GALLERIA FOTO -->
-      <div class="apt-gallery" aria-label="Foto della Dimora Aurelia">
+      <div class="apt-gallery" aria-label="Foto di Domus Briantea">
         <button class="apt-gallery-item" data-gallery="1"><img src="foto/camera.jpg" alt="Camera matrimoniale" loading="lazy" /><span class="apt-gallery-label">Camera</span></button>
         <button class="apt-gallery-item" data-gallery="2"><img src="foto/cucina.jpg" alt="Cucina attrezzata" loading="lazy" /><span class="apt-gallery-label">Cucina</span></button>
         <button class="apt-gallery-item" data-gallery="3"><img src="foto/bagno-doccia.jpg" alt="Bagno con doccia in cristallo" loading="lazy" /><span class="apt-gallery-label">Bagno</span></button>
@@ -320,7 +320,7 @@
           <div class="cal-field">
             <label for="br-apt">Dimora</label>
             <select id="br-apt" name="dimora">
-              <option value="aurelia" selected>Dimora Aurelia — Bilocale 65mq</option>
+              <option value="aurelia" selected>Bilocale a Seregno — 65 mq</option>
             </select>
           </div>
           <div class="cal-field">
@@ -375,7 +375,7 @@
   <div class="container">
     <div class="pillars-layout">
       <div class="pillars-img reveal">
-        <img src="foto/soggiorno-cucina.jpg" alt="Soggiorno e cucina a vista della Dimora Aurelia" loading="lazy" />
+        <img src="foto/soggiorno-cucina.jpg" alt="Soggiorno e cucina a vista di Domus Briantea" loading="lazy" />
       </div>
       <div class="reveal">
         <h2 class="section-title" style="text-align:left;">Cosa trovi quando arrivi</h2>
@@ -489,7 +489,7 @@
       <div>
         <p class="footer-col-title">Dimore</p>
         <ul class="footer-links">
-          <li><a href="dimore.html" id="f-aurelia">Dimora Aurelia</a></li>
+          <li><a href="dimore.html" id="f-aurelia">L'appartamento</a></li>
           <li><a href="#" onclick="openGallery(0);return false;" id="f-foto">Foto</a></li>
         </ul>
       </div>
@@ -753,9 +753,10 @@
         if (selStart&&!selEnd&&hover&&ds>selStart&&ds<=hover) cls.push('cal-day--hover-range');
         btn.className=cls.join(' ');
         if (!isPast&&!isOcc) {
-          btn.addEventListener('click',      ()=>selectDate(ds));
-          btn.addEventListener('mouseenter', ()=>{hover=ds;render();});
-          btn.addEventListener('mouseleave', ()=>{hover=null;render();});
+          btn.addEventListener('click', ()=>selectDate(ds));
+          // l'anteprima dell'intervallo cambia solo le classi: niente ridisegno sotto il cursore
+          btn.addEventListener('pointerenter', (ev)=>{ if (ev.pointerType==='mouse') { hover=ds; paintHover(); } });
+          btn.addEventListener('pointerleave', (ev)=>{ if (ev.pointerType==='mouse') { hover=null; paintHover(); } });
           btn.setAttribute('aria-label', ds);
         } else btn.disabled=true;
         grid.appendChild(btn);
@@ -769,6 +770,12 @@
       if (on) c.innerHTML = '<div class="cal-loading"><span>Aggiornamento disponibilità…</span></div>';
     }
 
+    function paintHover() {
+      document.querySelectorAll('#luxury-calendar .cal-day[data-date]').forEach(b => {
+        const d = b.dataset.date;
+        b.classList.toggle('cal-day--hover-range', !!(selStart && !selEnd && hover && d > selStart && d <= hover));
+      });
+    }
     function render() {
       const c = document.getElementById('luxury-calendar');
       if (!c) return;
