@@ -1,0 +1,31 @@
+# Domus Briantea — tutti i motori di ricerca e gli assistenti AI possono leggere il sito
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /article.html
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://domusbriantea.com/sitemap.xml
