@@ -24,7 +24,7 @@ const MAX_LINE_LEN = 2000;
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^(1\d|2[0-2]):00$|^dopo le 22:00$/;
-const SITE = 'https://www.domusbriantea.com';
+const SITE = 'https://domusbriantea.com';
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 
 function clean(s, max) {
