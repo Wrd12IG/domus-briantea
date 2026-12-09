@@ -1,7 +1,380 @@
 const DB_ARTICLES = [
   {
+    "id": "mercatini-natale-seregno-brianza",
+    "slug": "mercatini-natale-seregno-brianza",
+    "date": "2026-12-09",
+    "seoTitle": "Mercatini di Natale a Seregno e in Brianza | Domus Briantea",
+    "category": {
+      "it": "Turismo",
+      "en": "Tourism",
+      "de": "Tourismus",
+      "fr": "Tourisme",
+      "es": "Turismo",
+      "pt": "Turismo"
+    },
+    "image": "foto/soggiorno-divano.jpg",
+    "imageAlt": {
+      "it": "Il soggiorno di Domus Briantea a Seregno",
+      "en": "The living room at Domus Briantea in Seregno"
+    },
+    "title": {
+      "it": "Natale a Seregno e in Brianza 2026: mercatini, luci ed eventi",
+      "en": "Christmas in Seregno and Brianza 2026: markets, lights and events"
+    },
+    "excerpt": {
+      "it": "Il Polar Express per le vie di Seregno, il Villaggio di Natale a Monza, la pista di Vimercate: gli appuntamenti delle feste a pochi minuti dal bilocale.",
+      "en": "The Polar Express through Seregno, the Christmas Village in Monza, the Vimercate ice rink: holiday events a few minutes from the apartment."
+    },
+    "body": {
+      "it": "<p>In Brianza il Natale non sta in un solo posto: ogni città accende le sue luci, apre le casette di legno e organizza qualcosa per i bambini. Da Seregno si raggiunge quasi tutto in un quarto d'ora, così in un weekend si possono mettere insieme un mercatino, una pista sul ghiaccio e una cena in centro.</p><h2>Seregno: il trenino Polar Express e il Christmas Theatre</h2><p>Fino al 10 gennaio 2027 il centro di Seregno partecipa a <strong>Vivi il Natale a Seregno</strong>, il programma della rete ViviSeregno con 130 attività aderenti e ingresso libero.</p><ul><li><strong>Polar Express, il trenino di Natale</strong>: attraversa le vie illuminate del centro con partenza da via Umberto I (davanti all'ex Cinema Roma), ogni 30 minuti dalle 10 alle 12 e dalle 15.30 alle 18.30. È gratuito, ma va prenotato su SeregnoStore e non si può cancellare. Le ultime date: 12, 22, 23 e 24 dicembre, 2, 3 e 6 gennaio.</li><li><strong>Christmas Theatre</strong>: spettacoli e laboratori per famiglie all'Auditorium di piazza Risorgimento, gratuiti con prenotazione.</li><li><strong>Magico Villaggio di Babbo Natale</strong>: domenica 20 dicembre l'area di via Cagnola diventa un piccolo parco natalizio per i bambini, a cura dell'Associazione Madonna della Campagna.</li></ul><h2>Monza: il Villaggio di Natale in centro</h2><p>Monza è a 15 minuti e ha il mercatino più grande della zona. Con <strong>Insieme a Natale</strong>, dal 21 novembre al 6 gennaio, il centro tra piazza Carducci, largo IV Novembre e piazza San Paolo ospita casette con prodotti artigianali e gastronomici (anche da Francia e Scozia), giostre, una pista di pattinaggio e l'Albero Magico alto 10 metri, con sfere in cui si può entrare. Il villaggio è aperto tutti i giorni dalle 9.30 alle 19.30; a Natale e Capodanno dalle 15.</p><p>Sopra le vie del centro c'è il \"tetto stellato\" di luci a led, acceso dalle 17 a mezzanotte. Il 12, 13, 19 e 20 dicembre Babbo Natale riceve i bambini nella sua casa in piazza Carducci e, dalle 17, i <strong>Cortili incantati</strong> ospitano brevi concerti di cori e gospel. Domenica 13 dicembre c'è anche la <strong>Monza Christmas Run</strong>, corsa non competitiva di 5 e 10 km nel Parco.</p><h2>Gli altri appuntamenti in Brianza</h2><ul><li><strong>Lissone</strong>: il 12 e 13 dicembre mercatino di Natale con hobbisti, artigianato e la Casetta di Babbo Natale.</li><li><strong>Desio</strong>: proiezioni luminose in centro, trenino e mercatini nel parco di Villa Tittoni.</li><li><strong>Vimercate</strong>: fino al 17 gennaio 2027 pista di pattinaggio sul ghiaccio nella Galleria di piazza Marconi, con spettacoli nel fine settimana.</li></ul><p>Programmi e orari possono cambiare: prima di partire controlla i siti dei comuni e degli organizzatori.</p><h2>Un consiglio per chi viene da fuori</h2><p>Per vedere le luci conviene uscire dopo le 17, quando si accendono, e muoversi in treno o parcheggiare un po' fuori dal centro: nei weekend di dicembre Monza è molto frequentata. Se volete abbinare un'altra serata, le luci di Como sono a mezz'ora: le raccontiamo in <a href=\"como-natale-citta-dei-balocchi.html\">Como a Natale</a>.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Fino a quando dura il Natale a Seregno 2026?</strong><br>Il programma Vivi il Natale a Seregno va dal 13 novembre 2026 al 10 gennaio 2027, con ingresso libero agli eventi.</p><p><strong>Il trenino Polar Express di Seregno è gratuito?</strong><br>Sì, il viaggio è gratuito ma la prenotazione su SeregnoStore è obbligatoria e non si può cancellare. Parte da via Umberto I ogni 30 minuti, dalle 10 alle 12 e dalle 15.30 alle 18.30.</p><p><strong>Quando apre il Villaggio di Natale di Monza?</strong><br>Dal 21 novembre 2026 al 6 gennaio 2027 tra piazza Carducci, largo IV Novembre e piazza San Paolo, tutti i giorni dalle 9.30 alle 19.30 (Natale e Capodanno dalle 15).</p><p><strong>Quanto dista Monza da Seregno?</strong><br>Circa 15 minuti in auto; anche in treno il collegamento è diretto.</p>"
+    },
+    "faq": [
+      [
+        "Fino a quando dura il Natale a Seregno 2026?",
+        "Il programma Vivi il Natale a Seregno va dal 13 novembre 2026 al 10 gennaio 2027, con ingresso libero agli eventi."
+      ],
+      [
+        "Il trenino Polar Express di Seregno è gratuito?",
+        "Sì, il viaggio è gratuito ma la prenotazione su SeregnoStore è obbligatoria e non si può cancellare. Parte da via Umberto I ogni 30 minuti, dalle 10 alle 12 e dalle 15.30 alle 18.30."
+      ],
+      [
+        "Quando apre il Villaggio di Natale di Monza?",
+        "Dal 21 novembre 2026 al 6 gennaio 2027 tra piazza Carducci, largo IV Novembre e piazza San Paolo, tutti i giorni dalle 9.30 alle 19.30 (Natale e Capodanno dalle 15)."
+      ],
+      [
+        "Quanto dista Monza da Seregno?",
+        "Circa 15 minuti in auto; anche in treno il collegamento è diretto."
+      ]
+    ]
+  },
+  {
+    "id": "como-natale-citta-dei-balocchi",
+    "slug": "como-natale-citta-dei-balocchi",
+    "date": "2026-12-09",
+    "seoTitle": "Como a Natale: Città dei Balocchi e luci | Domus Briantea",
+    "category": {
+      "it": "Turismo",
+      "en": "Tourism",
+      "de": "Tourismus",
+      "fr": "Tourisme",
+      "es": "Turismo",
+      "pt": "Turismo"
+    },
+    "image": "foto/luoghi/lake_como_view.jpg",
+    "imageAlt": {
+      "it": "Vista sul lago di Como",
+      "en": "View over Lake Como"
+    },
+    "title": {
+      "it": "Como a Natale: luci, Città dei Balocchi e mercatino sul lago",
+      "en": "Como at Christmas: lights, Città dei Balocchi and the lakeside market"
+    },
+    "excerpt": {
+      "it": "Fino all'Epifania Como si accende: proiezioni sulle facciate del Duomo e del Broletto, il mercatino in piazza Perretta, il grande albero. Come organizzare la serata.",
+      "en": "Until Epiphany Como lights up: projections on the Cathedral and Broletto, the market in Piazza Perretta, the big tree. How to plan your evening."
+    },
+    "body": {
+      "it": "<p>Ogni inverno, da fine novembre al 6 gennaio, Como diventa la <strong>Città dei Balocchi</strong>: una manifestazione che va avanti da oltre trent'anni, organizzata dal Consorzio Como Turistica dentro il programma natalizio della città, \"Como che Incanto\". Il centro storico, già bello di giorno, la sera si trasforma.</p><h2>Le luci sulle facciate</h2><p>Il cuore della festa sono le <strong>proiezioni architetturali</strong>: giochi di luce e colore sulle facciate di Porta Torre, piazza San Fedele, Museo Giovio, Pinacoteca Civica, Broletto, Cattedrale e Palazzo Terragni. Il percorso si fa a piedi in un'ora, ed è più suggestivo dopo il tramonto. In piazza Duomo c'è il grande albero di Natale.</p><h2>Il mercatino di piazza Perretta</h2><p>Le casette di legno del mercatino propongono artigianato, idee regalo, prodotti enogastronomici e street food. In piazza Grimoldi, a rotazione, ci sono le associazioni comasche. È il posto giusto per un vin brulé prima di tornare verso il lago.</p><h2>Brunate e il lago di sera</h2><p>Per vedere Como illuminata dall'alto si sale a <strong>Brunate</strong> con la funicolare, che parte dal lungolago: dal paese lo sguardo arriva sulla città e sul primo bacino del lago. Al ritorno, una passeggiata sul lungolago fino a Villa Olmo chiude bene la serata.</p><h2>Come arrivare da Seregno</h2><ul><li><strong>In auto</strong>: circa 30 minuti. Nei weekend di dicembre i parcheggi del centro si riempiono presto: meglio arrivare nel primo pomeriggio.</li><li><strong>In treno</strong>: la linea S11 collega Seregno a Como San Giovanni; dalla stazione si scende a piedi in centro in un quarto d'ora. Controlla l'orario dell'ultimo treno se resti a cena.</li></ul><p>Le date e gli orari del mercatino e degli spettacoli di luce sono pubblicati su cittadeibalocchi.it: conviene controllarli prima di partire. Per la stagione calda, trovi idee nella nostra <a href=\"lago-di-como-guida-completa.html\">guida al lago di Como</a>; per i mercatini più vicini, <a href=\"mercatini-natale-seregno-brianza.html\">il Natale a Seregno e in Brianza</a>.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Fino a quando c'è la Città dei Balocchi a Como?</strong><br>La manifestazione accompagna il periodo natalizio da fine novembre fino all'Epifania, il 6 gennaio. Le date esatte di ogni edizione sono su cittadeibalocchi.it.</p><p><strong>Le luci di Como sono gratuite?</strong><br>Sì, le proiezioni sulle facciate e il mercatino sono in spazi pubblici con accesso libero.</p><p><strong>Come si arriva a Como da Seregno?</strong><br>In auto in circa 30 minuti, oppure in treno con la linea S11 fino a Como San Giovanni e poi a piedi in centro.</p><p><strong>Qual è il momento migliore per vedere le luci?</strong><br>Dopo il tramonto, possibilmente in un giorno feriale: nei weekend di dicembre il centro è molto affollato.</p>"
+    },
+    "faq": [
+      [
+        "Fino a quando c'è la Città dei Balocchi a Como?",
+        "La manifestazione accompagna il periodo natalizio da fine novembre fino all'Epifania, il 6 gennaio. Le date esatte di ogni edizione sono su cittadeibalocchi.it."
+      ],
+      [
+        "Le luci di Como sono gratuite?",
+        "Sì, le proiezioni sulle facciate e il mercatino sono in spazi pubblici con accesso libero."
+      ],
+      [
+        "Come si arriva a Como da Seregno?",
+        "In auto in circa 30 minuti, oppure in treno con la linea S11 fino a Como San Giovanni e poi a piedi in centro."
+      ],
+      [
+        "Qual è il momento migliore per vedere le luci?",
+        "Dopo il tramonto, possibilmente in un giorno feriale: nei weekend di dicembre il centro è molto affollato."
+      ]
+    ]
+  },
+  {
+    "id": "montevecchia-formaggini-tradizione",
+    "slug": "montevecchia-formaggini-tradizione",
+    "date": "2026-12-09",
+    "seoTitle": "Montevecchia e i formaggini: gita in Brianza | Domus Briantea",
+    "category": {
+      "it": "Destinazioni",
+      "en": "Destinations",
+      "de": "Reiseziele",
+      "fr": "Destinations",
+      "es": "Destinos",
+      "pt": "Destinos"
+    },
+    "image": "foto/zona-pranzo.jpg",
+    "imageAlt": {
+      "it": "La zona pranzo di Domus Briantea",
+      "en": "The dining area at Domus Briantea"
+    },
+    "title": {
+      "it": "Montevecchia: i formaggini, il santuario e le colline della Brianza",
+      "en": "Montevecchia: fresh cheeses, the sanctuary and the Brianza hills"
+    },
+    "excerpt": {
+      "it": "Una mezza giornata a mezz'ora da Seregno: la scalinata del santuario, i vigneti sulle terrazze e i furmagétt, i formaggini freschi della tradizione.",
+      "en": "Half a day, half an hour from Seregno: the sanctuary stairway, terraced vineyards and the furmagétt, the traditional fresh cheeses."
+    },
+    "body": {
+      "it": "<p>Montevecchia è il colle che chiude a est l'orizzonte della Brianza: un borgo in cima, vigneti sui terrazzamenti e boschi tutt'intorno, dentro il <strong>Parco Regionale di Montevecchia e della Valle del Curone</strong>. Da Seregno ci si arriva in circa mezz'ora di auto, e basta una mattina per conoscerlo. Ma il motivo per cui molti tornano sta in un piccolo cilindro bianco: il formaggino.</p><h2>I formaggini di Montevecchia</h2><p>I <strong>furmagétt de Muntavégia</strong> sono formaggi freschi di piccola taglia, di forma cilindrica, cremosi, dal gusto delicato con una punta acidula. La lavorazione è antica e semplice: si aggiunge il caglio al latte e lo si lascia riposare circa 24 ore a temperatura ambiente; la cagliata viene poi fatta sgocciolare nelle fuscelle, che in dialetto si chiamano <em>faciröl</em>. Un tempo erano di legno di tiglio o di faggio, oggi per ragioni igieniche sono di materiale plastico. Niente conservanti né coloranti.</p><p>Se ne trovano di latte vaccino, di capra o misti, freschi oppure lasciati maturare. Il <em>Formaggino caprino di Montevecchia de facirola</em> è tra i prodotti dell'Arca del Gusto di Slow Food, che raccoglie i cibi tradizionali da salvare. Si comprano nelle aziende agricole e nei negozi del paese e del parco: la cosa migliore è chiedere a chi li fa.</p><h2>Come mangiarli</h2><ul><li><strong>Freschi</strong>, con un filo d'olio, sale e pepe, sul pane o sulla polenta.</li><li><strong>Più stagionati</strong>, con miele o confetture, a fine pasto.</li><li>Con un bicchiere di vino delle colline: a Montevecchia la vite si coltiva da secoli sui terrazzamenti che si vedono salendo.</li></ul><h2>Il santuario e il belvedere</h2><p>In cima al colle c'è il <strong>Santuario della Beata Vergine del Carmelo</strong>. Ci si arriva con una lunga scalinata che parte dal borgo, accanto a Villa Agnesi Albertoni, e lungo la salita si incontrano le edicole della Via Crucis. Dal sagrato, nelle giornate limpide, si vede la pianura fino a Milano e l'arco delle Alpi.</p><h2>Passeggiate nel parco</h2><p>Dal paese partono sentieri segnati che scendono nella Valle del Curone, tra boschi, cascine e piccoli corsi d'acqua: percorsi facili, adatti anche alle famiglie. Scarpe comode e mezza giornata bastano per un giro ad anello con sosta per il pranzo.</p><h2>Come arrivare da Seregno</h2><p>In auto circa mezz'ora. Si parcheggia in basso e si sale a piedi verso il borgo e il santuario. Nei weekend di bel tempo il colle è frequentato: arrivare in mattinata è la scelta migliore. Se ti piacciono le gite fuori porta, prova anche il <a href=\"lago-di-lecco-weekend.html\">lago di Lecco</a>, poco più a nord.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Cosa sono i formaggini di Montevecchia?</strong><br>Sono piccoli formaggi freschi a forma di cilindro, cremosi e dal gusto delicato leggermente acidulo, prodotti a Montevecchia con latte vaccino, di capra o misto e fatti sgocciolare nelle fuscelle chiamate faciröl.</p><p><strong>Dove si comprano i formaggini di Montevecchia?</strong><br>Nelle aziende agricole e nei negozi di Montevecchia e del Parco della Valle del Curone, spesso direttamente da chi li produce.</p><p><strong>Quanto dista Montevecchia da Seregno?</strong><br>Circa mezz'ora in auto.</p><p><strong>Come si sale al santuario di Montevecchia?</strong><br>A piedi, con la lunga scalinata che parte dal borgo vicino a Villa Agnesi Albertoni, lungo le edicole della Via Crucis.</p>"
+    },
+    "faq": [
+      [
+        "Cosa sono i formaggini di Montevecchia?",
+        "Sono piccoli formaggi freschi a forma di cilindro, cremosi e dal gusto delicato leggermente acidulo, prodotti a Montevecchia con latte vaccino, di capra o misto e fatti sgocciolare nelle fuscelle chiamate faciröl."
+      ],
+      [
+        "Dove si comprano i formaggini di Montevecchia?",
+        "Nelle aziende agricole e nei negozi di Montevecchia e del Parco della Valle del Curone, spesso direttamente da chi li produce."
+      ],
+      [
+        "Quanto dista Montevecchia da Seregno?",
+        "Circa mezz'ora in auto."
+      ],
+      [
+        "Come si sale al santuario di Montevecchia?",
+        "A piedi, con la lunga scalinata che parte dal borgo vicino a Villa Agnesi Albertoni, lungo le edicole della Via Crucis."
+      ]
+    ]
+  },
+  {
+    "id": "salone-del-mobile-2027",
+    "slug": "salone-del-mobile-2027-dove-dormire",
+    "date": "2026-12-09",
+    "seoTitle": "Salone del Mobile 2027: dove dormire | Domus Briantea",
+    "category": {
+      "it": "Per Lavoro",
+      "en": "Business",
+      "de": "Geschäftlich",
+      "fr": "Affaires",
+      "es": "Negocios",
+      "pt": "Negócios"
+    },
+    "image": "foto/soggiorno-pranzo.jpg",
+    "imageAlt": {
+      "it": "Il soggiorno con zona pranzo di Domus Briantea",
+      "en": "The living and dining room at Domus Briantea"
+    },
+    "title": {
+      "it": "Salone del Mobile 2027: date, consigli e dove dormire in Brianza",
+      "en": "Salone del Mobile 2027: dates, tips and where to stay in Brianza"
+    },
+    "excerpt": {
+      "it": "Dal 13 al 18 aprile 2027 a Fiera Milano Rho. Come organizzarsi, quando prenotare e perché la Brianza del mobile è la base giusta.",
+      "en": "From 13 to 18 April 2027 at Fiera Milano Rho. How to plan, when to book and why Brianza, the home of furniture, is the right base."
+    },
+    "body": {
+      "it": "<p>Il <strong>Salone del Mobile.Milano</strong> torna a Fiera Milano Rho <strong>dal 13 al 18 aprile 2027</strong>: è la 65ª edizione della fiera di riferimento mondiale per l'arredo e il design. In quella settimana Milano accoglie centinaia di migliaia di visitatori e gli alberghi della città e dei dintorni si riempiono con mesi di anticipo.</p><h2>Le date e chi può entrare</h2><ul><li><strong>Operatori</strong>: tutti i giorni, dal 13 al 18 aprile.</li><li><strong>Studenti</strong>: dal 16 al 18 aprile.</li><li><strong>Pubblico</strong>: nel weekend del 17 e 18 aprile.</li></ul><p>L'indirizzo è Strada Statale del Sempione 28, Rho. Biglietti e regole di accesso sono sul sito ufficiale salonemilano.it. Nella stessa settimana in città c'è il Fuorisalone: ne parliamo nella <a href=\"fuorisalone-2027-milano-design-week.html\">guida al Fuorisalone 2027</a>.</p><h2>Perché dormire in Brianza</h2><p>La Brianza è la terra del mobile italiano: tra Lissone, Meda, Seregno e Cantù sono nate e lavorano molte delle aziende che espongono al Salone, con showroom e laboratori aperti anche durante la settimana della fiera. Per chi arriva per lavoro, dormire qui significa stare vicino ai fornitori e lontano dalla ressa di Milano.</p><p>Un appartamento ha poi vantaggi pratici in una settimana intensa: una cucina per la colazione all'ora che vuoi, il Wi-Fi gratuito per rispondere alle mail la sera, un posto auto gratuito in zona e un letto vero dopo giornate di dieci ore tra i padiglioni.</p><h2>Come arrivare in Fiera da Seregno</h2><ul><li><strong>In auto</strong>: circa 30 minuti con la Tangenziale Nord. Al mattino conviene partire presto: le code verso Rho iniziano già prima delle 8.</li><li><strong>In treno</strong>: con la S11 fino a Milano Porta Garibaldi e poi un treno del Passante fino a Rho Fiera, che si ferma davanti all'ingresso.</li></ul><h2>Quando prenotare</h2><p>Per la settimana del Salone conviene bloccare l'alloggio appena si sa che si parte: già a gennaio la disponibilità vicino a Milano si riduce e i prezzi salgono. Il bilocale ospita fino a 4 persone, comodo anche per un piccolo team.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Quando si tiene il Salone del Mobile 2027?</strong><br>Dal 13 al 18 aprile 2027 a Fiera Milano Rho. Gli operatori possono entrare tutti i giorni, gli studenti dal 16 al 18 aprile e il pubblico nel weekend del 17 e 18 aprile.</p><p><strong>Quanto dista Seregno da Fiera Milano Rho?</strong><br>Circa 30 minuti in auto con la Tangenziale Nord. In treno si va con la S11 fino a Milano Porta Garibaldi e poi con il Passante fino a Rho Fiera.</p><p><strong>Quando conviene prenotare l'alloggio per il Salone del Mobile?</strong><br>Il prima possibile: già da gennaio la disponibilità vicino a Milano si riduce e i prezzi aumentano.</p>"
+    },
+    "faq": [
+      [
+        "Quando si tiene il Salone del Mobile 2027?",
+        "Dal 13 al 18 aprile 2027 a Fiera Milano Rho. Gli operatori possono entrare tutti i giorni, gli studenti dal 16 al 18 aprile e il pubblico nel weekend del 17 e 18 aprile."
+      ],
+      [
+        "Quanto dista Seregno da Fiera Milano Rho?",
+        "Circa 30 minuti in auto con la Tangenziale Nord. In treno si va con la S11 fino a Milano Porta Garibaldi e poi con il Passante fino a Rho Fiera."
+      ],
+      [
+        "Quando conviene prenotare l'alloggio per il Salone del Mobile?",
+        "Il prima possibile: già da gennaio la disponibilità vicino a Milano si riduce e i prezzi aumentano."
+      ]
+    ]
+  },
+  {
+    "id": "fuorisalone-2027",
+    "slug": "fuorisalone-2027-milano-design-week",
+    "date": "2026-12-09",
+    "seoTitle": "Fuorisalone 2027: guida alla Design Week | Domus Briantea",
+    "category": {
+      "it": "Sport & Eventi",
+      "en": "Sport & Events",
+      "de": "Sport & Events",
+      "fr": "Sport & Événements",
+      "es": "Deporte & Eventos",
+      "pt": "Desporto & Eventos"
+    },
+    "image": "foto/luoghi/milan_skyline.jpg",
+    "imageAlt": {
+      "it": "Lo skyline di Milano",
+      "en": "The Milan skyline"
+    },
+    "title": {
+      "it": "Fuorisalone 2027: guida alla Milano Design Week dalla Brianza",
+      "en": "Fuorisalone 2027: a guide to Milan Design Week from Brianza"
+    },
+    "excerpt": {
+      "it": "Dal 12 al 18 aprile 2027 Milano si riempie di installazioni, mostre e feste del design. I distretti, i consigli pratici e come muoversi.",
+      "en": "From 12 to 18 April 2027 Milan fills with design installations, exhibitions and parties. Districts, practical tips and getting around."
+    },
+    "body": {
+      "it": "<p>Mentre il Salone del Mobile si svolge in fiera, il <strong>Fuorisalone</strong> porta il design in tutta Milano: cortili, palazzi, negozi e spazi industriali ospitano mostre, installazioni e presentazioni. Nel 2027 la <strong>Milano Design Week</strong> va <strong>dal 12 al 18 aprile</strong>, con il Salone in fiera dal 13 al 18.</p><h2>Salone e Fuorisalone: la differenza</h2><p>Il <a href=\"salone-del-mobile-2027-dove-dormire.html\">Salone del Mobile</a> è la fiera a Rho, con biglietto e giorni riservati agli operatori. Il Fuorisalone è l'insieme degli eventi in città: la maggior parte è gratuita e aperta a tutti, alcuni richiedono la registrazione online. Il calendario completo esce sul sito fuorisalone.it nelle settimane prima.</p><h2>I distretti da non perdere</h2><ul><li><strong>Brera</strong>: il distretto più centrale, tra showroom, gallerie e cortili.</li><li><strong>Tortona</strong>: grandi spazi ex industriali e installazioni dei marchi internazionali.</li><li><strong>Isola</strong> e <strong>Porta Venezia</strong>: progetti indipendenti, giovani designer e la sera i locali pieni.</li><li><strong>5Vie</strong>: nelle strade del centro storico, ricerca e collezionismo.</li><li><strong>Università Statale</strong>: tradizionale sede di grandi installazioni nei cortili.</li></ul><h2>Consigli pratici</h2><ul><li>Scegli due o tre distretti al giorno: muoversi a piedi tra uno e l'altro richiede tempo.</li><li>Registrati in anticipo agli eventi che ti interessano davvero: le code nel pomeriggio possono essere lunghe.</li><li>Scarpe comode e una batteria per il telefono: si cammina tantissimo.</li><li>La sera molti spazi ospitano inaugurazioni e feste: tieni libero il dopocena.</li></ul><h2>Dormire in Brianza e arrivare in centro</h2><p>Da Seregno la linea S11 porta a <strong>Milano Porta Garibaldi</strong> in meno di mezz'ora: da lì Isola è a pochi passi e Brera è a un quarto d'ora a piedi. Per la settimana della Design Week gli alloggi a Milano costano molto e si esauriscono presto; la Brianza permette di tornare la sera in un posto tranquillo. Se rientri tardi, controlla l'orario dell'ultimo treno o muoviti in auto.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Quando è il Fuorisalone 2027?</strong><br>La Milano Design Week 2027 si svolge dal 12 al 18 aprile 2027; il Salone del Mobile in fiera va dal 13 al 18 aprile.</p><p><strong>Il Fuorisalone è gratuito?</strong><br>La maggior parte degli eventi è gratuita e aperta a tutti; alcuni richiedono la registrazione online. Il calendario è su fuorisalone.it.</p><p><strong>Qual è la differenza tra Salone del Mobile e Fuorisalone?</strong><br>Il Salone è la fiera a Fiera Milano Rho, a pagamento e con giorni per operatori. Il Fuorisalone è l'insieme degli eventi diffusi nei quartieri di Milano.</p><p><strong>Come si arriva al Fuorisalone dalla Brianza?</strong><br>Da Seregno con la linea S11 fino a Milano Porta Garibaldi in meno di mezz'ora, poi a piedi o in metropolitana verso i distretti.</p>"
+    },
+    "faq": [
+      [
+        "Quando è il Fuorisalone 2027?",
+        "La Milano Design Week 2027 si svolge dal 12 al 18 aprile 2027; il Salone del Mobile in fiera va dal 13 al 18 aprile."
+      ],
+      [
+        "Il Fuorisalone è gratuito?",
+        "La maggior parte degli eventi è gratuita e aperta a tutti; alcuni richiedono la registrazione online. Il calendario è su fuorisalone.it."
+      ],
+      [
+        "Qual è la differenza tra Salone del Mobile e Fuorisalone?",
+        "Il Salone è la fiera a Fiera Milano Rho, a pagamento e con giorni per operatori. Il Fuorisalone è l'insieme degli eventi diffusi nei quartieri di Milano."
+      ],
+      [
+        "Come si arriva al Fuorisalone dalla Brianza?",
+        "Da Seregno con la linea S11 fino a Milano Porta Garibaldi in meno di mezz'ora, poi a piedi o in metropolitana verso i distretti."
+      ]
+    ]
+  },
+  {
+    "id": "eicma-2027",
+    "slug": "eicma-2027-dove-dormire",
+    "date": "2026-12-09",
+    "seoTitle": "EICMA 2027: date e dove dormire | Domus Briantea",
+    "category": {
+      "it": "Sport & Eventi",
+      "en": "Sport & Events",
+      "de": "Sport & Events",
+      "fr": "Sport & Événements",
+      "es": "Deporte & Eventos",
+      "pt": "Desporto & Eventos"
+    },
+    "image": "foto/luoghi/monza_autodromo.jpg",
+    "imageAlt": {
+      "it": "L'Autodromo Nazionale di Monza",
+      "en": "The Monza National Racetrack"
+    },
+    "title": {
+      "it": "EICMA 2027: il salone della moto e dove dormire in Brianza",
+      "en": "EICMA 2027: the motorcycle show and where to stay in Brianza"
+    },
+    "excerpt": {
+      "it": "A novembre Fiera Milano Rho ospita il più importante salone mondiale delle due ruote. Date, consigli per la visita e una base tranquilla a mezz'ora.",
+      "en": "In November Fiera Milano Rho hosts the world's leading two-wheeler show. Dates, visiting tips and a quiet base half an hour away."
+    },
+    "body": {
+      "it": "<p><strong>EICMA</strong>, l'Esposizione Internazionale Ciclo Motociclo e Accessori, è il salone di riferimento mondiale per moto, scooter e bici: case costruttrici, anteprime, accessori e abbigliamento riempiono i padiglioni di Fiera Milano Rho. L'edizione 2026 si è tenuta dal 3 all'8 novembre; per il <strong>2027</strong> i calendari fieristici indicano le date <strong>dal 9 al 14 novembre</strong>. Conferma sempre sul sito ufficiale eicma.it prima di prenotare viaggio e biglietti.</p><h2>Come organizzare la visita</h2><ul><li><strong>Scegli un giorno feriale</strong> se puoi: il sabato e la domenica sono le giornate più affollate.</li><li><strong>Compra il biglietto online</strong> in anticipo, per evitare la coda alle casse.</li><li>I padiglioni sono enormi: segna prima le case e gli stand che vuoi vedere.</li><li>Fuori dalla fiera, l'area esterna ospita prove ed esibizioni: tieni un po' di tempo anche per quella.</li></ul><h2>Come arrivare da Seregno</h2><ul><li><strong>In auto o in moto</strong>: circa 30 minuti con la Tangenziale Nord fino a Rho. Nei giorni di punta parti presto.</li><li><strong>In treno</strong>: S11 fino a Milano Porta Garibaldi e poi un treno del Passante fino alla stazione di Rho Fiera Milano, a circa 500 metri dall'ingresso.</li></ul><h2>Perché la Brianza piace ai motociclisti</h2><p>Dormire in Brianza durante EICMA vuol dire evitare i prezzi degli alberghi di Milano e avere strade da moto a pochi chilometri. Il lago di Como e il Triangolo Lariano sono a mezz'ora, con la salita alla Madonna del Ghisallo e le curve verso Bellagio. E a 15 minuti c'è l'<a href=\"monza-villa-reale-parco.html\">Autodromo di Monza</a>, il tempio della velocità.</p><p>Il parcheggio nelle vie vicino al bilocale è gratuito, e in casa trovi una cucina completa, la lavatrice e l'asciugatrice per l'abbigliamento tecnico e il Wi-Fi gratuito. Ospita fino a 4 persone: perfetto per un gruppo di amici che arriva insieme.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Quando si tiene EICMA 2027?</strong><br>I calendari fieristici indicano EICMA 2027 dal 9 al 14 novembre 2027 a Fiera Milano Rho. Conviene sempre verificare le date sul sito ufficiale eicma.it.</p><p><strong>Qual è la stazione per EICMA?</strong><br>La stazione Rho Fiera Milano, a circa 500 metri dall'ingresso della fiera.</p><p><strong>Quali sono i giorni più affollati a EICMA?</strong><br>Il sabato e la domenica. Se puoi, visita la fiera in un giorno feriale.</p><p><strong>Quanto dista Seregno da EICMA?</strong><br>Circa 30 minuti in auto o in moto con la Tangenziale Nord.</p>"
+    },
+    "faq": [
+      [
+        "Quando si tiene EICMA 2027?",
+        "I calendari fieristici indicano EICMA 2027 dal 9 al 14 novembre 2027 a Fiera Milano Rho. Conviene sempre verificare le date sul sito ufficiale eicma.it."
+      ],
+      [
+        "Qual è la stazione per EICMA?",
+        "La stazione Rho Fiera Milano, a circa 500 metri dall'ingresso della fiera."
+      ],
+      [
+        "Quali sono i giorni più affollati a EICMA?",
+        "Il sabato e la domenica. Se puoi, visita la fiera in un giorno feriale."
+      ],
+      [
+        "Quanto dista Seregno da EICMA?",
+        "Circa 30 minuti in auto o in moto con la Tangenziale Nord."
+      ]
+    ]
+  },
+  {
+    "id": "milano-fashion-week-uomo-2027",
+    "slug": "milano-fashion-week-uomo-2027",
+    "date": "2026-12-09",
+    "seoTitle": "Milano Fashion Week Uomo 2027 | Domus Briantea",
+    "category": {
+      "it": "Sport & Eventi",
+      "en": "Sport & Events",
+      "de": "Sport & Events",
+      "fr": "Sport & Événements",
+      "es": "Deporte & Eventos",
+      "pt": "Desporto & Eventos"
+    },
+    "image": "foto/luoghi/milan_duomo.jpg",
+    "imageAlt": {
+      "it": "Il Duomo di Milano",
+      "en": "Milan Cathedral"
+    },
+    "title": {
+      "it": "Milano Fashion Week Uomo 2027: date e consigli per chi arriva",
+      "en": "Milano Fashion Week Men 2027: dates and tips for visitors"
+    },
+    "excerpt": {
+      "it": "Dal 15 al 19 gennaio 2027 sfilano le collezioni uomo autunno-inverno; a giugno torna la primavera-estate. Cosa sapere e dove dormire.",
+      "en": "From 15 to 19 January 2027 the men's autumn-winter collections hit the runway; in June it's spring-summer. What to know and where to stay."
+    },
+    "body": {
+      "it": "<p>La <strong>Milano Fashion Week Uomo</strong>, organizzata dalla Camera Nazionale della Moda Italiana, si svolge due volte l'anno. A <strong>gennaio 2027, dal 15 al 19</strong>, si presentano le collezioni autunno-inverno 2027/28; a <strong>giugno</strong> torna l'edizione dedicata alla primavera-estate (nel 2026 si è tenuta dal 19 al 23 giugno). Il calendario ufficiale con sfilate e presentazioni esce su cameramoda.it qualche settimana prima.</p><h2>Si può assistere alle sfilate?</h2><p>Le sfilate sono quasi tutte su invito, riservate a stampa, buyer e ospiti dei marchi. Chi non ha un invito può comunque vivere la settimana: molte sfilate sono trasmesse in streaming sul sito della Fashion Week, i negozi del centro organizzano eventi e il <strong>Quadrilatero della Moda</strong> (via Montenapoleone, via della Spiga, via Sant'Andrea) è il posto migliore per respirare l'atmosfera. Anche Brera e la zona Tortona ospitano presentazioni e feste.</p><h2>Consigli per chi arriva a gennaio</h2><ul><li>Fa freddo: tra una location e l'altra si cammina parecchio, meglio vestirsi a strati.</li><li>Le sedi sono sparse per la città: la metropolitana è il modo più rapido per spostarsi.</li><li>Ristoranti e locali alla moda sono pieni: prenota cene e aperitivi in anticipo.</li></ul><h2>Dormire in Brianza durante la Fashion Week</h2><p>Nelle settimane della moda gli alberghi del centro di Milano sono prenotati con mesi di anticipo e i prezzi salgono molto. Da Seregno la linea S11 arriva a Milano Porta Garibaldi in meno di mezz'ora, e da lì il Quadrilatero e Brera si raggiungono in pochi minuti. La sera si torna in un appartamento silenzioso, con cucina, Wi-Fi gratuito e parcheggio gratuito in zona: utile per chi lavora nella moda e ha giornate lunghe.</p><p>Ad appena un mese di distanza c'è la settimana della moda donna: le date sono nella nostra guida alla <a href=\"milano-fashion-week-donna-2027.html\">Milano Fashion Week Donna 2027</a>.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Quando è la Milano Fashion Week Uomo 2027?</strong><br>L'edizione di gennaio va dal 15 al 19 gennaio 2027, con le collezioni autunno-inverno 2027/28. La seconda edizione dell'anno si tiene a giugno.</p><p><strong>Si può andare alle sfilate della Milano Fashion Week senza invito?</strong><br>Le sfilate sono quasi tutte su invito, ma molte vengono trasmesse in streaming e in città ci sono eventi e presentazioni aperti, soprattutto nel Quadrilatero della Moda.</p><p><strong>Quanto ci vuole da Seregno al centro di Milano?</strong><br>Meno di mezz'ora con la linea S11 fino a Milano Porta Garibaldi.</p>"
+    },
+    "faq": [
+      [
+        "Quando è la Milano Fashion Week Uomo 2027?",
+        "L'edizione di gennaio va dal 15 al 19 gennaio 2027, con le collezioni autunno-inverno 2027/28. La seconda edizione dell'anno si tiene a giugno."
+      ],
+      [
+        "Si può andare alle sfilate della Milano Fashion Week senza invito?",
+        "Le sfilate sono quasi tutte su invito, ma molte vengono trasmesse in streaming e in città ci sono eventi e presentazioni aperti, soprattutto nel Quadrilatero della Moda."
+      ],
+      [
+        "Quanto ci vuole da Seregno al centro di Milano?",
+        "Meno di mezz'ora con la linea S11 fino a Milano Porta Garibaldi."
+      ]
+    ]
+  },
+  {
+    "id": "milano-fashion-week-donna-2027",
+    "slug": "milano-fashion-week-donna-2027",
+    "date": "2026-12-09",
+    "seoTitle": "Milano Fashion Week Donna 2027 | Domus Briantea",
+    "category": {
+      "it": "Sport & Eventi",
+      "en": "Sport & Events",
+      "de": "Sport & Events",
+      "fr": "Sport & Événements",
+      "es": "Deporte & Eventos",
+      "pt": "Desporto & Eventos"
+    },
+    "image": "foto/luoghi/milan_skyline.jpg",
+    "imageAlt": {
+      "it": "Lo skyline di Milano",
+      "en": "The Milan skyline"
+    },
+    "title": {
+      "it": "Milano Fashion Week Donna 2027: febbraio e settembre a Milano",
+      "en": "Milano Fashion Week Women 2027: February and September in Milan"
+    },
+    "excerpt": {
+      "it": "Dal 23 febbraio al 1° marzo 2027 le collezioni autunno-inverno, a fine settembre la primavera-estate 2028. Date, atmosfera e logistica.",
+      "en": "From 23 February to 1 March 2027 the autumn-winter collections, at the end of September spring-summer 2028. Dates, atmosphere and logistics."
+    },
+    "body": {
+      "it": "<p>La <strong>Milano Fashion Week Donna</strong> è la settimana più seguita del calendario della moda milanese. Nel 2027 ci sono due edizioni: <strong>dal 23 febbraio al 1° marzo</strong> per le collezioni autunno-inverno 2027/28 e a <strong>fine settembre</strong> per la primavera-estate 2028 (nel 2026 si è tenuta dal 22 al 28 settembre). Le organizza la Camera Nazionale della Moda Italiana, che pubblica il calendario ufficiale su cameramoda.it.</p><h2>Cosa succede in città</h2><p>Per una settimana Milano ospita decine di sfilate e presentazioni, sparse tra palazzi storici, spazi industriali e showroom. Le sfilate sono su invito, ma molte si possono seguire in streaming, e la città si riempie di eventi, mostre e vetrine allestite per l'occasione. Il <strong>Quadrilatero della Moda</strong>, Brera e Porta Nuova sono i quartieri dove si sente di più.</p><h2>Chi viene e perché gli alloggi finiscono</h2><p>Oltre a stampa e ospiti, arrivano buyer, modelle, fotografi, truccatori, staff tecnico degli allestimenti: migliaia di professionisti che lavorano per giorni. Per questo gli alberghi del centro sono pieni mesi prima e i prezzi raddoppiano facilmente. Se lavori nella moda, conviene prenotare appena escono le date.</p><h2>Consigli pratici</h2><ul><li>A febbraio fa ancora freddo, a settembre può essere caldo: controlla il meteo e vestiti a strati.</li><li>Le sedi cambiano ogni giorno: tieni d'occhio il calendario ufficiale e calcola i tempi di spostamento.</li><li>Per chi lavora dietro le quinte, avere una lavatrice e un ferro a disposizione fa la differenza.</li></ul><h2>Dormire in Brianza, a mezz'ora dalle sfilate</h2><p>Da Seregno la linea S11 arriva a Milano Porta Garibaldi in meno di mezz'ora; da lì Porta Nuova è a due passi e il centro si raggiunge in metropolitana. Il bilocale ospita fino a 4 persone, con cucina completa, lavatrice e asciugatrice, Wi-Fi gratuito e parcheggio gratuito in zona: una base pratica per un team o per chi resta tutta la settimana.</p><p>Un mese prima, a gennaio, c'è la settimana dell'uomo: trovi tutto nella guida alla <a href=\"milano-fashion-week-uomo-2027.html\">Milano Fashion Week Uomo 2027</a>.</p><p><strong>Hai già le date?</strong> <a href=\"index.html#disponibilita\">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Le altre date dell'anno sono nel <a href=\"eventi.html\">calendario eventi 2027</a>.</p><h2>Domande frequenti</h2><p><strong>Quando è la Milano Fashion Week Donna 2027?</strong><br>Dal 23 febbraio al 1° marzo 2027 per le collezioni autunno-inverno; la seconda edizione si tiene a fine settembre 2027 con le collezioni primavera-estate 2028.</p><p><strong>Chi organizza la Milano Fashion Week?</strong><br>La Camera Nazionale della Moda Italiana, che pubblica il calendario ufficiale su cameramoda.it.</p><p><strong>Conviene dormire fuori Milano durante la Fashion Week?</strong><br>Sì, se vuoi spendere meno: in Brianza i prezzi restano normali e Seregno è a meno di mezz'ora di treno da Milano Porta Garibaldi.</p>"
+    },
+    "faq": [
+      [
+        "Quando è la Milano Fashion Week Donna 2027?",
+        "Dal 23 febbraio al 1° marzo 2027 per le collezioni autunno-inverno; la seconda edizione si tiene a fine settembre 2027 con le collezioni primavera-estate 2028."
+      ],
+      [
+        "Chi organizza la Milano Fashion Week?",
+        "La Camera Nazionale della Moda Italiana, che pubblica il calendario ufficiale su cameramoda.it."
+      ],
+      [
+        "Conviene dormire fuori Milano durante la Fashion Week?",
+        "Sì, se vuoi spendere meno: in Brianza i prezzi restano normali e Seregno è a meno di mezz'ora di treno da Milano Porta Garibaldi."
+      ]
+    ]
+  },
+  {
     id: 'gp-monza-dormire',
     slug: 'gp-monza-dove-dormire',
+    seoTitle: "GP di Monza: dormire vicino all'Autodromo | Domus Briantea",
     date: '2025-09-01',
     category: { it:'Sport & Eventi', en:'Sport & Events', de:'Sport & Events', fr:'Sport & Événements', es:'Deporte & Eventos', pt:'Desporto & Eventos' },
     image: 'foto/luoghi/monza_circuit.jpg',
@@ -13,6 +386,7 @@ const DB_ARTICLES = [
   {
     id: 'como-lago-guida',
     slug: 'lago-di-como-guida-completa',
+    seoTitle: "Lago di Como: guida completa dalla Brianza | Domus Briantea",
     date: '2025-07-15',
     category: { it:'Turismo', en:'Tourism', de:'Tourismus', fr:'Tourisme', es:'Turismo', pt:'Turismo' },
     image: 'foto/luoghi/como_lake.jpg',
@@ -24,6 +398,7 @@ const DB_ARTICLES = [
   {
     id: 'milano-duomo-day-trip',
     slug: 'milano-day-trip-dalla-brianza',
+    seoTitle: "Milano in un giorno dalla Brianza | Domus Briantea",
     date: '2025-06-10',
     category: { it:'Destinazioni', en:'Destinations', de:'Reiseziele', fr:'Destinations', es:'Destinos', pt:'Destinos' },
     image: 'foto/luoghi/milan_duomo.jpg',
@@ -35,6 +410,7 @@ const DB_ARTICLES = [
   {
     id: 'lecco-lago-weekend',
     slug: 'lago-di-lecco-weekend',
+    seoTitle: "Lago di Lecco: un weekend autentico | Domus Briantea",
     date: '2025-05-20',
     category: { it:'Turismo', en:'Tourism', de:'Tourismus', fr:'Tourisme', es:'Turismo', pt:'Turismo' },
     image: 'foto/luoghi/lecco_lake.jpg',
@@ -46,6 +422,7 @@ const DB_ARTICLES = [
   {
     id: 'monza-villa-reale',
     slug: 'monza-villa-reale-parco',
+    seoTitle: "Monza: Villa Reale, Parco e Autodromo | Domus Briantea",
     date: '2025-04-15',
     category: { it:'Destinazioni', en:'Destinations', de:'Reiseziele', fr:'Destinations', es:'Destinos', pt:'Destinos' },
     image: 'foto/luoghi/monza_circuit.jpg',
@@ -57,6 +434,7 @@ const DB_ARTICLES = [
   {
     id: 'monza-ospedale-san-gerardo',
     slug: 'ospedale-san-gerardo-monza-dove-dormire',
+    seoTitle: "Dormire vicino all'Ospedale San Gerardo | Domus Briantea",
     date: '2025-05-15',
     category: { it:'Cure Mediche', en:'Medical', de:'Medizinisch', fr:'Médical', es:'Médico', pt:'Médico' },
     image: 'foto/camera.jpg',
@@ -68,6 +446,7 @@ const DB_ARTICLES = [
   {
     id: 'fiera-milano-rho-dormire',
     slug: 'fiera-milano-rho-dormire-in-brianza',
+    seoTitle: "Fiera Milano Rho: dormire in Brianza | Domus Briantea",
     date: '2025-05-10',
     category: { it:'Per Lavoro', en:'Business', de:'Geschäftlich', fr:'Affaires', es:'Negocios', pt:'Negócios' },
     image: 'foto/soggiorno-pranzo.jpg',
