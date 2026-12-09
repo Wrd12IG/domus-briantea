@@ -4,7 +4,7 @@
 // Variabili d'ambiente su Vercel:
 //   SMTP_PASS  (obbligatoria) password della casella info@domusbriantea.com
 //   SMTP_USER  (facoltativa)  default info@domusbriantea.com
-//   SMTP_HOST  (facoltativa)  default smtps.register.it
+//   SMTP_HOST  (facoltativa)  default authsmtp.securemail.pro
 //   SMTP_PORT  (facoltativa)  default 465 (SSL)
 //   MAIL_TO    (facoltativa)  destinatario, default info@domusbriantea.com
 //
@@ -142,7 +142,7 @@ async function handler(req, res) {
   const text = lines.join('\n') + '\n\n—\nInviato dal sito domusbriantea.com. Rispondi a questa mail per scrivere direttamente all\'ospite.';
   try {
     await smtpSend({
-      host: process.env.SMTP_HOST || 'smtps.register.it',
+      host: process.env.SMTP_HOST || 'authsmtp.securemail.pro',
       port: Number(process.env.SMTP_PORT || 465),
       user, pass, from: user, to,
       message: buildMessage({ from: user, to, replyTo, subject, text }),
