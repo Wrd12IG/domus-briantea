@@ -465,14 +465,36 @@
                      style="cursor:not-allowed;opacity:0.6;" title="Seleziona dal calendario" />
             </div>
           </div>
-          <div class="cal-field">
-            <label for="br-guests">Ospiti</label>
-            <select id="br-guests" name="ospiti">
-              <option value="1">1 ospite</option>
-              <option value="2" selected>2 ospiti</option>
-              <option value="3">3 ospiti</option>
-              <option value="4">4 ospiti</option>
-            </select>
+          <div class="cal-row">
+            <div class="cal-field">
+              <label for="br-guests">Ospiti</label>
+              <select id="br-guests" name="ospiti">
+                <option value="1">1 ospite</option>
+                <option value="2" selected>2 ospiti</option>
+                <option value="3">3 ospiti</option>
+                <option value="4">4 ospiti</option>
+              </select>
+            </div>
+            <div class="cal-field">
+              <label for="br-time">Orario di check-in</label>
+              <select id="br-time" name="orario_checkin" required>
+                <option value="" selected disabled>Dalle 10:00 in poi</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+                <option value="dopo le 22:00">Dopo le 22:00</option>
+              </select>
+            </div>
           </div>
           <div class="cal-field" hidden>
             <label for="br-apt">Dimora</label>
@@ -796,10 +818,11 @@
     const btn = document.getElementById('booking-submit-btn');
     if (!f('br-name') || !f('br-email')) { btn.textContent = 'Inserisci nome ed email'; setTimeout(()=>{btn.textContent='Invia richiesta →';},2500); return; }
     if (!arrivo || !partenza) { btn.textContent = 'Seleziona le date nel calendario'; setTimeout(()=>{btn.textContent='Invia richiesta →';},2500); return; }
+    if (!f('br-time')) { btn.textContent = 'Scegli l\'orario di check-in'; setTimeout(()=>{btn.textContent='Invia richiesta →';},2500); return; }
     sendMail('Richiesta disponibilità — ' + arrivo + ' / ' + partenza, [
       'Nuova richiesta di disponibilità Domus Briantea', '',
       'Nome: ' + f('br-name'), 'Email: ' + f('br-email'), 'Telefono: ' + (f('br-phone') || '—'), '',
-      'Check-in: ' + arrivo, 'Check-out: ' + partenza,
+      'Check-in: ' + arrivo + ' (orario richiesto: ' + f('br-time') + ')', 'Check-out: ' + partenza,
       'Ospiti: ' + f('br-guests'),
       'Dimora: ' + document.getElementById('br-apt').selectedOptions[0].text, '',
       'Note: ' + (f('br-note') || '—')
