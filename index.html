@@ -802,10 +802,10 @@
   }
 
   // ─── INVIO RICHIESTE (via email) ───
-  function sendMail(subject, lines, btn, ui) {
+  function sendMail(subject, lines, btn, ui, confirm) {
     const em = ((lines.find(l => l.indexOf('Email: ') === 0) || '').slice(7)).trim();
     btn.disabled = true; btn.textContent = 'Invio in corso…';
-    fetch('/api/richiesta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject: subject, lines: lines, replyTo: em }) })
+    fetch('/api/richiesta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject: subject, lines: lines, replyTo: em, confirm: confirm || null }) })
       .then(r => r.json())
       .then(j => { if (!j.ok) throw new Error(j.error || 'errore'); btn.textContent = ui.ok; btn.style.background = ui.bg; })
       .catch(() => { btn.textContent = 'Invio non riuscito: scrivici a info@domusbriantea.com'; })
@@ -826,7 +826,8 @@
       'Ospiti: ' + f('br-guests'),
       'Dimora: ' + document.getElementById('br-apt').selectedOptions[0].text, '',
       'Note: ' + (f('br-note') || '—')
-    ], btn, { ok: 'Richiesta inviata ✓', bg: '#2e7d4f', reset: 'Invia richiesta →' });
+    ], btn, { ok: 'Richiesta inviata ✓', bg: '#2e7d4f', reset: 'Invia richiesta →' },
+      { kind: 'booking', name: f('br-name'), checkin: arrivo, checkout: partenza, guests: f('br-guests'), time: f('br-time') });
   }
   function handleForm(e) {
     e.preventDefault();
@@ -840,7 +841,8 @@
       'Motivo: ' + (motivo && motivo.value ? motivo.text : '—'),
       'Arrivo: ' + (f('form-checkin') || '—'), 'Partenza: ' + (f('form-checkout') || '—'), '',
       f('form-message') || '—'
-    ], btn, { ok: 'Richiesta inviata ✓', bg: 'var(--sage)', reset: 'Invia la richiesta' });
+    ], btn, { ok: 'Richiesta inviata ✓', bg: 'var(--sage)', reset: 'Invia la richiesta' },
+      { kind: 'info', name: f('form-name') });
   }
 
   // ─── SET MIN DATES ───
