@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3CS2Q9J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Magazine: guide su Brianza, Milano e laghi | Domus Briantea</title>
@@ -76,8 +84,8 @@
       gap: 32px;
     }
     .mag-card {
-      background: rgba(248,242,230,0.03);
-      border: 1px solid rgba(248,242,230,0.08);
+      background: var(--white-warm);
+      border: 1px solid var(--light-border);
       border-radius: 16px;
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
@@ -87,7 +95,7 @@
     }
     .mag-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      box-shadow: 0 24px 60px rgba(9,33,44,0.12);
     }
     .mag-card-img {
       width: 100%;
@@ -113,13 +121,13 @@
     .mag-card-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--cream);
+      color: var(--charcoal);
       margin: 0 0 10px;
       line-height: 1.4;
     }
     .mag-card-excerpt {
       font-size: 0.85rem;
-      color: rgba(248,242,230,0.55);
+      color: var(--mid);
       line-height: 1.6;
       margin: 0 0 16px;
     }
@@ -130,14 +138,14 @@
     }
     .mag-card-date {
       font-size: 0.72rem;
-      color: rgba(248,242,230,0.35);
+      color: var(--mid);
       letter-spacing: 0.05em;
     }
     .mag-card-arrow {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid rgba(248,242,230,0.2);
+      border: 1px solid var(--light-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -146,14 +154,14 @@
     }
     .mag-card:hover .mag-card-arrow {
       background: var(--brass);
-      color: var(--navy);
+      color: var(--white-warm);
       border-color: var(--brass);
     }
     .mag-card-arrow svg { width: 14px; height: 14px; }
     .mag-empty {
       text-align: center;
       padding: 60px 0;
-      color: rgba(248,242,230,0.4);
+      color: var(--mid);
       display: none;
     }
     @media (max-width: 600px) {
