@@ -12,10 +12,10 @@ const DB_ARTICLES = [
       "es": "Turismo",
       "pt": "Turismo"
     },
-    "image": "foto/soggiorno-divano.jpg",
+    "image": "https://images.pexels.com/photos/15244973/pexels-photo-15244973.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "imageAlt": {
-      "it": "Il soggiorno di Domus Briantea a Seregno",
-      "en": "The living room at Domus Briantea in Seregno"
+      "it": "Luci e giostre di Natale in piazza",
+      "en": "Christmas lights and carousel in a town square"
     },
     "title": {
       "it": "Natale a Seregno e in Brianza 2026: mercatini, luci ed eventi",
@@ -60,10 +60,10 @@ const DB_ARTICLES = [
       "es": "Turismo",
       "pt": "Turismo"
     },
-    "image": "foto/luoghi/lake_como_view.jpg",
+    "image": "https://images.pexels.com/photos/36805818/pexels-photo-36805818.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "imageAlt": {
-      "it": "Vista sul lago di Como",
-      "en": "View over Lake Como"
+      "it": "Como illuminata di sera, riflessa nel lago",
+      "en": "Como lit up at night, reflected in the lake"
     },
     "title": {
       "it": "Como a Natale: luci, Città dei Balocchi e mercatino sul lago",
@@ -108,10 +108,10 @@ const DB_ARTICLES = [
       "es": "Destinos",
       "pt": "Destinos"
     },
-    "image": "foto/zona-pranzo.jpg",
+    "image": "https://images.unsplash.com/photo-1593810123432-0b39a157450d?w=1200&q=80&auto=format&fit=crop",
     "imageAlt": {
-      "it": "La zona pranzo di Domus Briantea",
-      "en": "The dining area at Domus Briantea"
+      "it": "Le colline terrazzate di Montevecchia con il santuario",
+      "en": "The terraced hills of Montevecchia with the sanctuary"
     },
     "title": {
       "it": "Montevecchia: i formaggini, il santuario e le colline della Brianza",
@@ -156,10 +156,10 @@ const DB_ARTICLES = [
       "es": "Negocios",
       "pt": "Negócios"
     },
-    "image": "foto/soggiorno-pranzo.jpg",
+    "image": "https://images.pexels.com/photos/112474/pexels-photo-112474.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "imageAlt": {
-      "it": "Il soggiorno con zona pranzo di Domus Briantea",
-      "en": "The living and dining room at Domus Briantea"
+      "it": "Sedute e lampade di design in uno spazio espositivo",
+      "en": "Design chairs and lamps in an exhibition space"
     },
     "title": {
       "it": "Salone del Mobile 2027: date, consigli e dove dormire in Brianza",
@@ -248,10 +248,10 @@ const DB_ARTICLES = [
       "es": "Deporte & Eventos",
       "pt": "Desporto & Eventos"
     },
-    "image": "foto/luoghi/monza_autodromo.jpg",
+    "image": "https://images.pexels.com/photos/39169439/pexels-photo-39169439.jpeg?auto=compress&cs=tinysrgb&w=1200",
     "imageAlt": {
-      "it": "L'Autodromo Nazionale di Monza",
-      "en": "The Monza National Racetrack"
+      "it": "Moto d'epoca in esposizione a una fiera",
+      "en": "Vintage motorcycles on display at a show"
     },
     "title": {
       "it": "EICMA 2027: il salone della moto e dove dormire in Brianza",
@@ -425,8 +425,8 @@ const DB_ARTICLES = [
     seoTitle: "Monza: Villa Reale, Parco e Autodromo | Domus Briantea",
     date: '2025-04-15',
     category: { it:'Destinazioni', en:'Destinations', de:'Reiseziele', fr:'Destinations', es:'Destinos', pt:'Destinos' },
-    image: 'foto/luoghi/monza_circuit.jpg',
-    imageAlt: { it:'Parco di Monza e Villa Reale', en:'Monza Park and Royal Villa', de:'Monza Park und Königliche Villa', fr:'Parc de Monza et Villa Royale', es:'Parque de Monza y Villa Real', pt:'Parque de Monza e Villa Real' },
+    image: 'https://images.unsplash.com/photo-1714714043071-d342d2f75521?w=1200&q=80&auto=format&fit=crop',
+    imageAlt: { it:'La Villa Reale di Monza vista dal parco', en:'The Royal Villa of Monza seen from the park', de:'Die Königliche Villa von Monza vom Park aus', fr:'La Villa Royale de Monza vue du parc', es:'La Villa Real de Monza vista desde el parque', pt:'A Villa Real de Monza vista do parque' },
     title: { it:'Monza: Villa Reale, Parco e Autodromo — una città inaspettata', en:'Monza: Royal Villa, Park and Circuit — an unexpected city', de:'Monza: Königliche Villa, Park und Rennstrecke — eine unerwartete Stadt', fr:'Monza : Villa Royale, Parc et Circuit — une ville inattendue', es:'Monza: Villa Real, Parque y Circuito — una ciudad inesperada', pt:'Monza: Villa Real, Parque e Circuito — uma cidade inesperada' },
     excerpt: { it:'Monza non è solo l\'Autodromo. La Villa Reale è tra le più grandi d\'Europa, il Parco è un polmone verde immenso. Una guida per scoprirla davvero.', en:'Monza is not just the Circuit. The Royal Villa is among the largest in Europe, the Park is an immense green lung. A guide to truly discover it.', de:'Monza ist nicht nur die Rennstrecke. Die Königliche Villa gehört zu den größten Europas.', fr:'Monza n\'est pas seulement le Circuit. La Villa Royale est parmi les plus grandes d\'Europe.', es:'Monza no es solo el Circuito. La Villa Real es una de las más grandes de Europa.', pt:'Monza não é apenas o Circuito. A Villa Real é uma das maiores da Europa.' },
     body: { it:'<p>Monza è a 15 minuti da Domus Briantea ed è spesso sottovalutata dai turisti. Eppure nasconde alcune delle attrazioni più sorprendenti della Lombardia.</p><h2>Villa Reale di Monza</h2><p>Costruita alla fine del 1700 su commissione degli Asburgo, la Villa Reale è una delle residenze neoclassiche più grandi d\'Europa. Il percorso museale include gli appartamenti reali, la cappella e i giardini all\'italiana.</p><h2>Il Parco di Monza</h2><p>Con i suoi 685 ettari è il parco recintato più grande d\'Europa. Ideale per jogging, bici, picnic o semplicemente passeggiate nel verde. All\'interno si trovano anche l\'Autodromo e il Golf Club.</p><h2>Il centro storico</h2><p>Il Duomo di Monza custodisce la Corona Ferrea, uno dei simboli della storia longobarda. Il centro pedonale è vivace, con mercati e caffè di qualità.</p>', en:'<p>Monza is 15 minutes from Domus Briantea and is often underestimated by tourists. Yet it hides some of Lombardy\'s most surprising attractions.</p><h2>Royal Villa of Monza</h2><p>Built in the late 1700s, the Royal Villa is one of the largest neoclassical residences in Europe.</p><h2>Monza Park</h2><p>At 685 hectares it is the largest enclosed park in Europe. Perfect for jogging, cycling, picnics.</p>', de:'<p>Monza liegt 15 Minuten von Domus Briantea entfernt und beherbergt einige der überraschendsten Attraktionen der Lombardei.</p>', fr:'<p>Monza est à 15 minutes de Domus Briantea et cache certaines des attractions les plus surprenantes de Lombardie.</p>', es:'<p>Monza está a 15 minutos de Domus Briantea y esconde algunas de las atracciones más sorprendentes de Lombardía.</p>', pt:'<p>Monza fica a 15 minutos da Domus Briantea e esconde algumas das atrações mais surpreendentes da Lombardia.</p>' }
