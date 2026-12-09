@@ -14,7 +14,7 @@ const fmtDate = ds => new Date(ds + 'T00:00:00').toLocaleDateString('it-IT', { d
 const out = [];
 for (const a of ctx.A) {
   const file = a.slug + '.html', url = SITE + '/' + file;
-  const title = a.title.it, desc = strip(a.excerpt.it).slice(0, 160), img = SITE + '/' + a.image;
+  const title = a.title.it, desc = strip(a.excerpt.it).slice(0, 160), img = /^https?:/.test(a.image) ? a.image : SITE + '/' + a.image;
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc,
     image: img, datePublished: a.date, dateModified: a.date, inLanguage: 'it-IT',
