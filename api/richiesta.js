@@ -12,7 +12,8 @@
 // Richiesta: POST JSON { subject, lines: [..], replyTo, website, confirm }
 // "website" è un campo trappola per i bot: se è pieno la richiesta viene ignorata.
 // "confirm" (facoltativo) contiene i dati per la conferma all'ospite:
-//   { kind: 'booking', name, checkin, checkout, guests, time } oppure { kind: 'info', name }
+//   { kind: 'booking', name, lang, checkin, checkout, guests, time } oppure { kind: 'info', name, lang }
+// "lang" è la lingua del sito scelta dall'ospite (it, en, de, fr, es, pt; default it).
 // Nella conferma finiscono solo dati controllati (date, numeri, orari da elenco,
 // nome accorciato): il testo libero dei moduli non viene mai rimandato all'ospite.
 
@@ -70,9 +71,141 @@ function buildMessage({ from, to, replyTo, subject, text, html, auto }) {
 
 // ─── Conferma all'ospite ───
 
-function fmtDate(iso) {
+const LOCALES = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT' };
+const DIST = {
+  it: 'Monza 15 min · Milano 25–30 min · Lago di Como 30 min',
+  en: 'Monza 15 min · Milan 25–30 min · Lake Como 30 min',
+  de: 'Monza 15 Min. · Mailand 25–30 Min. · Comer See 30 Min.',
+  fr: 'Monza 15 min · Milan 25–30 min · Lac de Côme 30 min',
+  es: 'Monza 15 min · Milán 25–30 min · Lago de Como 30 min',
+  pt: 'Monza 15 min · Milão 25–30 min · Lago de Como 30 min',
+};
+// Testi dell'email di conferma nelle lingue del sito
+const T = {
+  it: {
+    subjB: 'Abbiamo ricevuto la tua richiesta di soggiorno — Domus Briantea',
+    subjI: 'Abbiamo ricevuto il tuo messaggio — Domus Briantea',
+    titleB: 'Richiesta ricevuta', titleI: 'Messaggio ricevuto',
+    hello: (n) => n ? 'Ciao ' + n + ',' : 'Ciao,',
+    introB: 'grazie per aver scelto Domus Briantea. Abbiamo ricevuto la tua richiesta di soggiorno: controlliamo il calendario e ti confermiamo la disponibilità entro 2 ore.',
+    introI: 'grazie per averci scritto. Abbiamo ricevuto il tuo messaggio e ti rispondiamo al più presto.',
+    arrival: 'Arrivo', departure: 'Partenza', nights: 'Notti', guests: 'Ospiti', apt: 'Dimora',
+    aptName: 'Bilocale a Seregno (MB)',
+    from: (t) => 'dalle ' + t, after22: 'dopo le 22:00',
+    note: 'Nessun pagamento è richiesto ora.',
+    summary: 'Riepilogo della richiesta', box: 'Il tuo soggiorno', button: 'Scopri la dimora',
+    contact: 'Per qualsiasi domanda rispondi a questa email o scrivi a ',
+    bye: 'A presto,',
+    foot: 'Bilocale per soggiorni brevi a Seregno (MB)',
+    why: 'Hai ricevuto questa email perché hai inviato una richiesta dal sito domusbriantea.com.',
+    preB: 'Ti confermiamo la disponibilità entro 2 ore.', preI: 'Ti rispondiamo al più presto.',
+    alt: 'Il soggiorno di Domus Briantea',
+  },
+  en: {
+    subjB: 'We have received your stay request — Domus Briantea',
+    subjI: 'We have received your message — Domus Briantea',
+    titleB: 'Request received', titleI: 'Message received',
+    hello: (n) => n ? 'Hi ' + n + ',' : 'Hi,',
+    introB: 'thank you for choosing Domus Briantea. We have received your stay request: we are checking the calendar and will confirm availability within 2 hours.',
+    introI: 'thank you for writing to us. We have received your message and will get back to you as soon as possible.',
+    arrival: 'Arrival', departure: 'Departure', nights: 'Nights', guests: 'Guests', apt: 'Apartment',
+    aptName: 'One-bedroom apartment in Seregno (MB)',
+    from: (t) => 'from ' + t, after22: 'after 22:00',
+    note: 'No payment is required now.',
+    summary: 'Your request', box: 'Your stay', button: 'Discover the apartment',
+    contact: 'If you have any questions, just reply to this email or write to ',
+    bye: 'See you soon,',
+    foot: 'One-bedroom apartment for short stays in Seregno (MB)',
+    why: 'You are receiving this email because you sent a request from domusbriantea.com.',
+    preB: 'We will confirm availability within 2 hours.', preI: 'We will get back to you as soon as possible.',
+    alt: 'The living room at Domus Briantea',
+  },
+  de: {
+    subjB: 'Wir haben Ihre Aufenthaltsanfrage erhalten — Domus Briantea',
+    subjI: 'Wir haben Ihre Nachricht erhalten — Domus Briantea',
+    titleB: 'Anfrage erhalten', titleI: 'Nachricht erhalten',
+    hello: (n) => n ? 'Hallo ' + n + ',' : 'Hallo,',
+    introB: 'vielen Dank, dass Sie sich für Domus Briantea entschieden haben. Wir haben Ihre Anfrage erhalten, prüfen den Kalender und bestätigen Ihnen die Verfügbarkeit innerhalb von 2 Stunden.',
+    introI: 'vielen Dank für Ihre Nachricht. Wir haben sie erhalten und antworten Ihnen so schnell wie möglich.',
+    arrival: 'Anreise', departure: 'Abreise', nights: 'Nächte', guests: 'Gäste', apt: 'Unterkunft',
+    aptName: 'Zweizimmerwohnung in Seregno (MB)',
+    from: (t) => 'ab ' + t + ' Uhr', after22: 'nach 22:00 Uhr',
+    note: 'Eine Zahlung ist jetzt nicht erforderlich.',
+    summary: 'Ihre Anfrage', box: 'Ihr Aufenthalt', button: 'Die Wohnung entdecken',
+    contact: 'Bei Fragen antworten Sie einfach auf diese E-Mail oder schreiben Sie an ',
+    bye: 'Bis bald,',
+    foot: 'Zweizimmerwohnung für Kurzaufenthalte in Seregno (MB)',
+    why: 'Sie erhalten diese E-Mail, weil Sie über domusbriantea.com eine Anfrage gesendet haben.',
+    preB: 'Wir bestätigen die Verfügbarkeit innerhalb von 2 Stunden.', preI: 'Wir antworten Ihnen so schnell wie möglich.',
+    alt: 'Das Wohnzimmer von Domus Briantea',
+  },
+  fr: {
+    subjB: 'Nous avons bien reçu votre demande de séjour — Domus Briantea',
+    subjI: 'Nous avons bien reçu votre message — Domus Briantea',
+    titleB: 'Demande reçue', titleI: 'Message reçu',
+    hello: (n) => n ? 'Bonjour ' + n + ',' : 'Bonjour,',
+    introB: 'merci d’avoir choisi Domus Briantea. Nous avons bien reçu votre demande de séjour : nous vérifions le calendrier et vous confirmons la disponibilité sous 2 heures.',
+    introI: 'merci de nous avoir écrit. Nous avons bien reçu votre message et vous répondrons dans les meilleurs délais.',
+    arrival: 'Arrivée', departure: 'Départ', nights: 'Nuits', guests: 'Voyageurs', apt: 'Logement',
+    aptName: 'Appartement deux pièces à Seregno (MB)',
+    from: (t) => 'à partir de ' + t, after22: 'après 22:00',
+    note: 'Aucun paiement n’est demandé pour le moment.',
+    summary: 'Votre demande', box: 'Votre séjour', button: 'Découvrir le logement',
+    contact: 'Pour toute question, répondez simplement à cet e-mail ou écrivez à ',
+    bye: 'À bientôt,',
+    foot: 'Appartement deux pièces pour courts séjours à Seregno (MB)',
+    why: 'Vous recevez cet e-mail car vous avez envoyé une demande depuis domusbriantea.com.',
+    preB: 'Nous vous confirmons la disponibilité sous 2 heures.', preI: 'Nous vous répondrons dans les meilleurs délais.',
+    alt: 'Le séjour de Domus Briantea',
+  },
+  es: {
+    subjB: 'Hemos recibido tu solicitud de estancia — Domus Briantea',
+    subjI: 'Hemos recibido tu mensaje — Domus Briantea',
+    titleB: 'Solicitud recibida', titleI: 'Mensaje recibido',
+    hello: (n) => n ? 'Hola ' + n + ',' : 'Hola,',
+    introB: 'gracias por elegir Domus Briantea. Hemos recibido tu solicitud de estancia: estamos revisando el calendario y te confirmaremos la disponibilidad en un plazo de 2 horas.',
+    introI: 'gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible.',
+    arrival: 'Llegada', departure: 'Salida', nights: 'Noches', guests: 'Huéspedes', apt: 'Alojamiento',
+    aptName: 'Apartamento de un dormitorio en Seregno (MB)',
+    from: (t) => 'desde las ' + t, after22: 'después de las 22:00',
+    note: 'No es necesario realizar ningún pago ahora.',
+    summary: 'Tu solicitud', box: 'Tu estancia', button: 'Descubre el alojamiento',
+    contact: 'Si tienes alguna pregunta, responde a este correo o escribe a ',
+    bye: 'Hasta pronto,',
+    foot: 'Apartamento de un dormitorio para estancias cortas en Seregno (MB)',
+    why: 'Recibes este correo porque enviaste una solicitud desde domusbriantea.com.',
+    preB: 'Te confirmaremos la disponibilidad en un plazo de 2 horas.', preI: 'Te responderemos lo antes posible.',
+    alt: 'El salón de Domus Briantea',
+  },
+  pt: {
+    subjB: 'Recebemos o seu pedido de estadia — Domus Briantea',
+    subjI: 'Recebemos a sua mensagem — Domus Briantea',
+    titleB: 'Pedido recebido', titleI: 'Mensagem recebida',
+    hello: (n) => n ? 'Olá ' + n + ',' : 'Olá,',
+    introB: 'obrigado por escolher a Domus Briantea. Recebemos o seu pedido de estadia: vamos verificar o calendário e confirmar a disponibilidade em até 2 horas.',
+    introI: 'obrigado por nos escrever. Recebemos a sua mensagem e responderemos o mais rápido possível.',
+    arrival: 'Chegada', departure: 'Partida', nights: 'Noites', guests: 'Hóspedes', apt: 'Alojamento',
+    aptName: 'Apartamento de um quarto em Seregno (MB)',
+    from: (t) => 'a partir das ' + t, after22: 'depois das 22:00',
+    note: 'Não é necessário nenhum pagamento agora.',
+    summary: 'O seu pedido', box: 'A sua estadia', button: 'Conheça o alojamento',
+    contact: 'Para qualquer dúvida, responda a este e-mail ou escreva para ',
+    bye: 'Até breve,',
+    foot: 'Apartamento de um quarto para estadias curtas em Seregno (MB)',
+    why: 'Recebeu este e-mail porque enviou um pedido a partir de domusbriantea.com.',
+    preB: 'Confirmamos a disponibilidade em até 2 horas.', preI: 'Responderemos o mais rápido possível.',
+    alt: 'A sala da Domus Briantea',
+  },
+};
+
+function fmtDate(iso, lang) {
   const [y, m, d] = iso.split('-').map(Number);
-  return d + ' ' + MESI[m - 1] + ' ' + y;
+  try {
+    return new Intl.DateTimeFormat(LOCALES[lang] || 'it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(y, m - 1, d)));
+  } catch (_) {
+    return d + ' ' + MESI[m - 1] + ' ' + y;
+  }
 }
 
 function readConfirm(c) {
@@ -80,7 +213,8 @@ function readConfirm(c) {
   const kind = c.kind === 'booking' ? 'booking' : c.kind === 'info' ? 'info' : null;
   if (!kind) return null;
   const name = oneLine(c.name, 60).replace(/(https?:\/\/|www\.)\S*/gi, '').replace(/[<>]/g, '').trim();
-  const out = { kind, name };
+  const lang = oneLine(c.lang, 10).toLowerCase().slice(0, 2);
+  const out = { kind, name, lang: T[lang] ? lang : 'it' };
   if (kind === 'booking') {
     const checkin = oneLine(c.checkin, 10);
     const checkout = oneLine(c.checkout, 10);
@@ -99,29 +233,28 @@ function readConfirm(c) {
 }
 
 function confirmEmail(c) {
+  const lang = T[c.lang] ? c.lang : 'it';
+  const L = T[lang];
   const booking = c.kind === 'booking';
-  const hello = c.name ? 'Ciao ' + c.name + ',' : 'Ciao,';
-  const subject = booking
-    ? 'Abbiamo ricevuto la tua richiesta di soggiorno — Domus Briantea'
-    : 'Abbiamo ricevuto il tuo messaggio — Domus Briantea';
-  const intro = booking
-    ? 'grazie per aver scelto Domus Briantea. Abbiamo ricevuto la tua richiesta di soggiorno: controlliamo il calendario e ti confermiamo la disponibilità entro 2 ore.'
-    : 'grazie per averci scritto. Abbiamo ricevuto il tuo messaggio e ti rispondiamo al più presto.';
+  const hello = L.hello(c.name);
+  const subject = booking ? L.subjB : L.subjI;
+  const intro = booking ? L.introB : L.introI;
+  const timeTxt = c.time ? (c.time.startsWith('dopo') ? L.after22 : L.from(c.time)) : '';
   const rows = booking ? [
-    ['Arrivo', fmtDate(c.checkin) + (c.time ? (c.time.startsWith('dopo') ? ', ' + c.time : ', dalle ' + c.time) : '')],
-    ['Partenza', fmtDate(c.checkout)],
-    ['Notti', String(c.nights)],
-    c.guests ? ['Ospiti', String(c.guests)] : null,
-    ['Dimora', 'Bilocale a Seregno (MB)'],
+    [L.arrival, fmtDate(c.checkin, lang) + (timeTxt ? ', ' + timeTxt : '')],
+    [L.departure, fmtDate(c.checkout, lang)],
+    [L.nights, String(c.nights)],
+    c.guests ? [L.guests, String(c.guests)] : null,
+    [L.apt, L.aptName],
   ].filter(Boolean) : [];
-  const note = booking ? 'Nessun pagamento è richiesto ora.' : '';
+  const note = booking ? L.note : '';
 
   const text = [
     hello, '', intro, '',
-    ...(rows.length ? ['Riepilogo della richiesta', ...rows.map(([k, v]) => k + ': ' + v), ''] : []),
+    ...(rows.length ? [L.summary, ...rows.map(([k, v]) => k + ': ' + v), ''] : []),
     note ? note + '\n' : null,
-    'Per qualsiasi domanda rispondi a questa email o scrivi a info@domusbriantea.com.',
-    '', 'A presto,', 'Domus Briantea', SITE,
+    L.contact + 'info@domusbriantea.com.',
+    '', L.bye, 'Domus Briantea', SITE,
   ].filter((l) => l !== null).join('\n');
 
   const serif = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
@@ -131,10 +264,10 @@ function confirmEmail(c) {
     '<td style="padding:12px 0;' + (i ? 'border-top:1px solid #e7dfd2;' : '') + 'font-family:' + sans + ';font-size:15px;color:#13212b;text-align:right;">' + esc(v) + '</td></tr>'
   ).join('');
 
-  const html = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+  const html = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + esc(subject) + '</title></head>' +
     '<body style="margin:0;padding:0;background:#f3eee6;">' +
-    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + esc(booking ? 'Ti confermiamo la disponibilità entro 2 ore.' : 'Ti rispondiamo al più presto.') + '</div>' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + esc(booking ? L.preB : L.preI) + '</div>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3eee6;"><tr><td align="center" style="padding:32px 12px;">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;">' +
     // Intestazione
@@ -143,10 +276,10 @@ function confirmEmail(c) {
     '<div style="font-family:' + sans + ';font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b89b6a;padding-top:8px;">Seregno · Brianza</div>' +
     '</td></tr>' +
     // Foto
-    '<tr><td style="padding:0;line-height:0;"><a href="' + SITE + '/"><img src="' + SITE + '/foto/hero-soggiorno.jpg" width="600" alt="Il soggiorno di Domus Briantea" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>' +
+    '<tr><td style="padding:0;line-height:0;"><a href="' + SITE + '/"><img src="' + SITE + '/foto/hero-soggiorno.jpg" width="600" alt="' + esc(L.alt) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>' +
     // Testo
     '<tr><td style="padding:40px 40px 8px 40px;">' +
-    '<div style="font-family:' + serif + ';font-size:30px;line-height:1.2;color:#13212b;">' + (booking ? 'Richiesta ricevuta' : 'Messaggio ricevuto') + '</div>' +
+    '<div style="font-family:' + serif + ';font-size:30px;line-height:1.2;color:#13212b;">' + esc(booking ? L.titleB : L.titleI) + '</div>' +
     '<div style="width:48px;height:2px;background:#b89b6a;margin:18px 0 22px 0;font-size:0;line-height:0;">&nbsp;</div>' +
     '<p style="margin:0 0 14px 0;font-family:' + sans + ';font-size:16px;line-height:1.6;color:#13212b;">' + esc(hello) + '</p>' +
     '<p style="margin:0;font-family:' + sans + ';font-size:16px;line-height:1.6;color:#3c4a54;">' + esc(intro) + '</p>' +
@@ -154,7 +287,7 @@ function confirmEmail(c) {
     // Riepilogo
     (rows.length ? '<tr><td style="padding:28px 40px 0 40px;">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#faf7f2;border:1px solid #e7dfd2;">' +
-      '<tr><td style="padding:22px 24px 10px 24px;font-family:' + serif + ';font-size:21px;color:#13212b;">Il tuo soggiorno</td></tr>' +
+      '<tr><td style="padding:22px 24px 10px 24px;font-family:' + serif + ';font-size:21px;color:#13212b;">' + esc(L.box) + '</td></tr>' +
       '<tr><td style="padding:0 24px 12px 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rowsHtml + '</table></td></tr>' +
       '</table>' +
       (note ? '<p style="margin:14px 0 0 0;font-family:' + sans + ';font-size:13px;color:#8a7a62;">' + esc(note) + '</p>' : '') +
@@ -162,19 +295,19 @@ function confirmEmail(c) {
     // Pulsante
     '<tr><td align="center" style="padding:36px 40px 8px 40px;">' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#8b6f47;">' +
-    '<a href="' + SITE + '/" style="display:inline-block;padding:15px 34px;font-family:' + sans + ';font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;text-decoration:none;">Scopri la dimora</a>' +
+    '<a href="' + SITE + '/" style="display:inline-block;padding:15px 34px;font-family:' + sans + ';font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;text-decoration:none;">' + esc(L.button) + '</a>' +
     '</td></tr></table></td></tr>' +
     '<tr><td style="padding:28px 40px 40px 40px;">' +
-    '<p style="margin:0;font-family:' + sans + ';font-size:14px;line-height:1.6;color:#3c4a54;">Per qualsiasi domanda rispondi a questa email o scrivi a <a href="mailto:info@domusbriantea.com" style="color:#8b6f47;">info@domusbriantea.com</a>.</p>' +
-    '<p style="margin:18px 0 0 0;font-family:' + serif + ';font-size:20px;color:#13212b;">A presto,<br>Domus Briantea</p>' +
+    '<p style="margin:0;font-family:' + sans + ';font-size:14px;line-height:1.6;color:#3c4a54;">' + esc(L.contact) + '<a href="mailto:info@domusbriantea.com" style="color:#8b6f47;">info@domusbriantea.com</a>.</p>' +
+    '<p style="margin:18px 0 0 0;font-family:' + serif + ';font-size:20px;color:#13212b;">' + esc(L.bye) + '<br>Domus Briantea</p>' +
     '</td></tr>' +
     // Piè di pagina
     '<tr><td align="center" style="background:#13212b;padding:22px 24px;">' +
-    '<div style="font-family:' + sans + ';font-size:12px;line-height:1.7;color:#a9b2b8;">Bilocale per soggiorni brevi a Seregno (MB)<br>Monza 15 min · Milano 25–30 min · Lago di Como 30 min</div>' +
+    '<div style="font-family:' + sans + ';font-size:12px;line-height:1.7;color:#a9b2b8;">' + esc(L.foot) + '<br>' + esc(DIST[lang]) + '</div>' +
     '<div style="padding-top:10px;"><a href="' + SITE + '/" style="font-family:' + sans + ';font-size:12px;color:#b89b6a;text-decoration:none;">www.domusbriantea.com</a></div>' +
     '</td></tr>' +
     '</table>' +
-    '<div style="font-family:' + sans + ';font-size:11px;color:#8a7a62;padding-top:16px;">Hai ricevuto questa email perché hai inviato una richiesta dal sito domusbriantea.com.</div>' +
+    '<div style="font-family:' + sans + ';font-size:11px;color:#8a7a62;padding-top:16px;">' + esc(L.why) + '</div>' +
     '</td></tr></table></body></html>';
 
   return { subject, text, html };
