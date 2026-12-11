@@ -41,6 +41,12 @@
     .rv-note { max-width: 720px; margin: 40px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--mid); }
     .rv-help { max-width: 720px; margin: 16px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--charcoal); }
     .rv-help a { color: var(--brass); }
+    .rv-social { max-width: 720px; margin: 56px auto 0; padding-top: 40px; border-top: 1px solid rgba(0,0,0,0.08); text-align: center; }
+    .rv-social-title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; color: var(--charcoal); margin-bottom: 20px; }
+    .rv-social-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .rv-social-links a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1px solid var(--brass); color: var(--charcoal); text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
+    .rv-social-links a:hover { background: var(--brass); color: white; }
+    .rv-social-links svg { width: 16px; height: 16px; }
     @media (max-width: 860px) { .rv-grid { grid-template-columns: 1fr; max-width: 480px; } }
   </style>
 </head>
@@ -86,6 +92,15 @@
     </div>
     <p class="rv-note" id="rv-note">Su Booking.com e su Airbnb può recensire solo chi ha prenotato tramite quel sito. Se hai prenotato direttamente con noi, usa Google.</p>
     <p class="rv-help"><span id="rv-thanks">Qualcosa non è andato come doveva? Scrivici prima: vogliamo saperlo e rimediare.</span> <a href="mailto:info@domusbriantea.com">info@domusbriantea.com</a></p>
+    <div class="rv-social">
+      <h2 class="rv-social-title" id="rv-social">Seguici sui social</h2>
+      <!-- SEGNAPOSTO: sostituire href="#" con gli indirizzi dei profili social di Domus Briantea -->
+      <div class="rv-social-links">
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram di Domus Briantea"><i data-lucide="camera"></i>Instagram</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook di Domus Briantea"><i data-lucide="thumbs-up"></i>Facebook</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="TikTok di Domus Briantea"><i data-lucide="music-2"></i>TikTok</a>
+      </div>
+    </div>
   </div>
 </main>
 
