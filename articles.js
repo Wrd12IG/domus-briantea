@@ -70,7 +70,7 @@ const DB_ARTICLES = [
       "en": "Como at Christmas: lights, Città dei Balocchi and the lakeside market"
     },
     "excerpt": {
-      "it": "Fino all'Epifania Como si accende: proiezioni sulle facciate del Duomo e del Broletto, il mercatino in piazza Perretta, il grande albero. Come organizzare la serata.",
+      "it": "Fino all'Epifania Como si accende: luci sulle facciate del Duomo e del Broletto, il mercatino in piazza Perretta, il grande albero. Come vivere la serata.",
       "en": "Until Epiphany Como lights up: projections on the Cathedral and Broletto, the market in Piazza Perretta, the big tree. How to plan your evening."
     },
     "body": {
