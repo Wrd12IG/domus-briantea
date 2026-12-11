@@ -253,7 +253,8 @@
       
       const lang = localStorage.getItem('db_lang') || 'it';
       
-      document.title = (article.title[lang] || article.title.it) + ' — Domus Briantea';
+      // In italiano resta il <title> breve della pagina statica; nelle altre lingue si traduce
+      if (lang !== 'it') document.title = (article.title[lang] || article.title.it) + ' — Domus Briantea';
       
       document.getElementById('art-cat').textContent = article.category[lang] || article.category.it;
       document.getElementById('art-title').textContent = article.title[lang] || article.title.it;
