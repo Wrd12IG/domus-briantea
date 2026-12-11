@@ -21,107 +21,234 @@
   <meta property="og:description" content="Lascia una recensione su Google, Booking.com o Airbnb: bastano due minuti." />
   <meta property="og:url" content="https://domusbriantea.com/recensioni.html" />
   <meta property="og:image" content="https://domusbriantea.com/foto/hero-soggiorno.jpg" />
+  <script>
+    /* Lingua: ?lang=xx (link da QR/email) ha la precedenza, poi la lingua del browser alla prima visita. */
+    (function () {
+      var L = ['it', 'en', 'de', 'fr', 'es', 'pt'];
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q && L.indexOf(q) > -1) { localStorage.setItem('db_lang', q); }
+        else if (!localStorage.getItem('db_lang')) {
+          var n = navigator.languages || [navigator.language || 'it'];
+          for (var i = 0; i < n.length; i++) {
+            var c = String(n[i] || '').slice(0, 2).toLowerCase();
+            if (L.indexOf(c) > -1) { if (c !== 'it') localStorage.setItem('db_lang', c); break; }
+          }
+        }
+        var cur = localStorage.getItem('db_lang');
+        if (cur && L.indexOf(cur) > -1) document.documentElement.lang = cur;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="i18n.js" defer></script>
   <style>
-    .rv-wrap { background: var(--ivory); padding: 72px 0 96px; }
-    .rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1040px; margin: 0 auto; }
-    .rv-card { background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; padding: 36px 30px; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0,0,0,0.05); }
-    .rv-card:first-child { border-top: 3px solid var(--brass); }
-    .rv-logo { height: 48px; display: flex; align-items: center; margin-bottom: 16px; }
-    .rv-logo img { height: 32px; width: auto; display: block; }
-    .rv-card-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
-    .rv-card-text { font-size: 0.92rem; line-height: 1.7; color: var(--mid); margin-bottom: 28px; flex: 1; }
-    .rv-btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 20px; background: var(--sage); color: white; text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.3s; }
-    .rv-btn:hover { background: var(--brass); }
-    .rv-card:first-child .rv-btn { background: var(--brass); }
-    .rv-card:first-child .rv-btn:hover { background: var(--sage); }
-    .rv-stars { color: var(--brass); letter-spacing: 0.3em; font-size: 1.1rem; margin-bottom: 18px; }
-    .rv-note { max-width: 720px; margin: 40px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--mid); }
-    .rv-help { max-width: 720px; margin: 16px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--charcoal); }
-    .rv-help a { color: var(--brass); }
-    .rv-social { max-width: 720px; margin: 56px auto 0; padding-top: 40px; border-top: 1px solid rgba(0,0,0,0.08); text-align: center; }
-    .rv-social-title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; color: var(--charcoal); margin-bottom: 20px; }
-    .rv-social-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .rv-social-links a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1px solid var(--brass); color: var(--charcoal); text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
-    .rv-social-links a:hover { background: var(--brass); color: white; }
-    .rv-social-links img { width: 20px; height: 20px; display: block; }
-    @media (max-width: 860px) { .rv-grid { grid-template-columns: 1fr; max-width: 480px; } }
+    .rv-skip { position: absolute; left: 16px; top: -64px; z-index: 1100; padding: 12px 18px; background: var(--ivory); color: var(--charcoal); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .rv-skip:focus { top: 16px; }
+
+    /* Header minimo: logo + lingua */
+    #nav .rv-lang { display: flex; }
+    .rv-lang-select { display: none; }
+    @media (max-width: 640px) {
+      #nav { padding: 0 20px; height: 64px; }
+      #nav .rv-lang { display: none; }
+      .rv-lang-select { display: block; appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 30px 0 14px; border: 1px solid rgba(255,255,255,0.35); border-radius: 2px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23F7F4EF' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--ivory); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; }
+      #nav.scrolled .rv-lang-select { border-color: var(--light-border); color: var(--charcoal); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%231E2225' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); }
+      .rv-lang-select option { color: var(--charcoal); background: var(--ivory); }
+    }
+
+    /* Hero: la richiesta principale (Google) sta qui, nel primo schermo */
+    .rv-hero { padding: 152px 0 88px; }
+    .rv-hero .page-hero-inner { max-width: 640px; }
+    .rv-hero .page-hero-title { text-wrap: balance; }
+    .rv-hero :focus-visible { outline-color: var(--brass-light); }
+    .rv-ask { margin-top: 36px; }
+    .rv-ask-text { font-size: 0.95rem; line-height: 1.65; color: rgba(255,255,255,0.86); max-width: 520px; margin-bottom: 20px; }
+    .rv-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 32px; background: var(--ivory); color: var(--navy); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
+    .rv-primary:hover { background: #fff; transform: translateY(-1px); }
+    .rv-primary svg, .rv-secondary svg { flex: none; }
+    .rv-hint { margin-top: 12px; font-size: 0.8rem; line-height: 1.6; color: rgba(255,255,255,0.72); }
+    .rv-done { margin-top: 28px; padding: 18px 20px; border: 1px solid rgba(212,198,174,0.45); border-radius: 2px; color: var(--ivory); max-width: 520px; }
+    .rv-done[hidden] { display: none; }
+    .rv-done-title { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.2; margin-bottom: 4px; }
+    .rv-done-text { font-size: 0.88rem; line-height: 1.6; color: rgba(255,255,255,0.8); }
+
+    /* Alternative: Booking.com e Airbnb */
+    .rv-wrap { background: var(--ivory); padding: 88px 0 104px; }
+    .rv-section { max-width: 880px; padding: 0; }
+    .rv-h2 { font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 400; line-height: 1.15; color: var(--charcoal); margin-bottom: 12px; text-wrap: balance; }
+    .rv-lead { font-size: 0.95rem; line-height: 1.7; color: var(--mid); max-width: 62ch; margin-bottom: 32px; }
+    .rv-list { list-style: none; border-top: 1px solid var(--light-border); }
+    .rv-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 16px 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--light-border); }
+    .rv-row img { height: 28px; width: auto; display: block; }
+    .rv-row-text { font-size: 0.92rem; line-height: 1.7; color: var(--charcoal); max-width: 52ch; }
+    .rv-row-hint { display: block; margin-top: 6px; font-size: 0.8rem; color: var(--mid); }
+    .rv-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--navy); border-radius: 2px; color: var(--navy); text-decoration: none; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out); }
+    .rv-secondary:hover { background: var(--navy); color: var(--ivory); }
+    .rv-fallback { margin-top: 20px; font-size: 0.85rem; line-height: 1.7; color: var(--mid); max-width: 62ch; }
+
+    /* Qualcosa non è andato */
+    .rv-help { max-width: 880px; margin-top: 80px; padding-top: 48px; padding-bottom: 0; border-top: 1px solid var(--light-border); display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: center; }
+    .rv-help .rv-h2 { margin-bottom: 8px; }
+    .rv-help-text { font-size: 0.95rem; line-height: 1.7; color: var(--mid); max-width: 52ch; }
+    .rv-help-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .rv-help-mail { font-size: 0.85rem; color: var(--brass); user-select: all; }
+
+    @media (max-width: 760px) {
+      .rv-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+      .rv-secondary { width: 100%; }
+      .rv-help { grid-template-columns: 1fr; margin-top: 64px; }
+      .rv-help-actions { align-items: stretch; }
+      .rv-help .rv-secondary { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .rv-hero { padding: 104px 0 56px; }
+      .rv-hero .page-hero-title { font-size: 2.25rem; margin-bottom: 0.9rem; }
+      .rv-hero .page-hero-sub { font-size: 0.95rem; line-height: 1.6; }
+      .rv-ask { margin-top: 24px; }
+      .rv-ask-text { margin-bottom: 16px; }
+      .rv-primary { width: 100%; padding: 0 20px; }
+      .rv-wrap { padding: 64px 0 80px; }
+    }
+
+    /* Footer compatto */
+    .rv-footer { background: var(--navy); padding: 36px 0 28px; }
+    .rv-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+    .rv-footer-brand { font-family: var(--font-serif); font-size: 1.4rem; color: #fff; text-decoration: none; }
+    .rv-footer .footer-legal { flex-wrap: wrap; gap: 8px 24px; }
+    .rv-footer .footer-legal a, .rv-footer-meta, .rv-footer-meta a { font-size: 0.8rem; color: rgba(255,255,255,0.72); }
+    .rv-footer-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .rv-footer-meta a { text-decoration: none; }
+    .rv-footer a:hover { color: var(--brass-light); }
+
+    @media (prefers-reduced-motion: reduce) { .rv-primary, .rv-secondary { transition: none; } .rv-primary:hover { transform: none; } }
   </style>
 </head>
 <body>
-<nav id="nav" role="navigation">
+<a class="rv-skip" href="#rv-main" id="rv-skip">Salta al contenuto</a>
+<nav id="nav" aria-label="Domus Briantea">
   <a href="index.html" class="nav-logo">Domus Briantea</a>
-  <ul class="nav-links" id="nav-links"><li><a href="dimore.html">Le Dimore</a></li><li><a href="destinazioni.html">Destinazioni</a></li><li><a href="per-lavoro.html">Per chi viaggia</a></li><li><a href="magazine.html">Magazine</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="index.html#disponibilita" class="nav-cta">Prenota</a></li></ul>
-  <div class="hamburger" id="hamburger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+  <div class="nav-lang rv-lang" role="group" aria-label="Lingua / Language">
+    <button type="button" class="lang-btn active" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+    <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" class="lang-btn" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+    <button type="button" class="lang-btn" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    <button type="button" class="lang-btn" data-lang="es" lang="es" aria-label="Español">ES</button>
+    <button type="button" class="lang-btn" data-lang="pt" lang="pt" aria-label="Português">PT</button>
+  </div>
+  <select class="rv-lang-select" id="rv-lang-select" aria-label="Lingua / Language">
+    <option value="it" lang="it">Italiano</option>
+    <option value="en" lang="en">English</option>
+    <option value="de" lang="de">Deutsch</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="es" lang="es">Español</option>
+    <option value="pt" lang="pt">Português</option>
+  </select>
 </nav>
 
-<div class="page-hero">
-  <div class="container">
-    <div class="page-hero-inner">
-      <div class="rv-stars" aria-hidden="true">★★★★★</div>
-      <span class="tag" id="rv-tag">Recensioni</span>
-      <h1 class="page-hero-title" id="rv-title">Com'è andato il tuo soggiorno?</h1>
-      <p class="page-hero-sub" id="rv-sub">Grazie per aver scelto Domus Briantea. Bastano due minuti: la tua recensione aiuta altri viaggiatori a scegliere e aiuta noi a migliorare.</p>
-    </div>
-  </div>
-</div>
-
-<main class="rv-wrap">
-  <div class="container">
-    <div class="rv-grid">
-      <article class="rv-card">
-        <div class="rv-logo"><img src="data:image/png;base64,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" alt="Google" height="32" /></div>
-        <h2 class="rv-card-title" id="rv-g-title">Google</h2>
-        <p class="rv-card-text" id="rv-g-text">Chiunque abbia soggiornato da noi può lasciare una recensione su Google, comunque abbia prenotato.</p>
-        <a class="rv-btn" id="rv-g-btn" href="https://search.google.com/local/writereview?placeid=ChIJg1NQTUe9hkcRYsDZ_rNUolM" target="_blank" rel="noopener">Scrivi su Google</a>
-      </article>
-      <article class="rv-card">
-        <div class="rv-logo"><img src="data:image/png;base64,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" alt="Booking.com" height="32" /></div>
-        <h2 class="rv-card-title" id="rv-b-title">Booking.com</h2>
-        <p class="rv-card-text" id="rv-b-text">Hai prenotato su Booking.com? Apri «I miei viaggi», scegli il soggiorno a Seregno e lascia la recensione. Trovi lo stesso invito anche nell'email che Booking ti manda dopo il check-out.</p>
-        <a class="rv-btn" id="rv-b-btn" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Apri I miei viaggi</a>
-      </article>
-      <article class="rv-card">
-        <div class="rv-logo"><img src="data:image/png;base64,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" alt="Airbnb" height="32" /></div>
-        <h2 class="rv-card-title" id="rv-a-title">Airbnb</h2>
-        <p class="rv-card-text" id="rv-a-text">Hai prenotato su Airbnb? Apri la sezione Recensioni del tuo profilo: hai 14 giorni dal check-out per scriverla.</p>
-        <a class="rv-btn" id="rv-a-btn" href="https://www.airbnb.it/users/reviews" target="_blank" rel="noopener">Apri Recensioni su Airbnb</a>
-      </article>
-    </div>
-    <p class="rv-note" id="rv-note">Su Booking.com e su Airbnb può recensire solo chi ha prenotato tramite quel sito. Se hai prenotato direttamente con noi, usa Google.</p>
-    <p class="rv-help"><span id="rv-thanks">Qualcosa non è andato come doveva? Scrivici prima: vogliamo saperlo e rimediare.</span> <a href="mailto:info@domusbriantea.com">info@domusbriantea.com</a></p>
-    <div class="rv-social">
-      <h2 class="rv-social-title" id="rv-social">Seguici sui social</h2>
-      <!-- SEGNAPOSTO: sostituire href="#" con gli indirizzi dei profili social di Domus Briantea -->
-      <div class="rv-social-links">
-        <a href="#" target="_blank" rel="noopener" aria-label="Instagram di Domus Briantea"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAOEklEQVR42q2Ye7BeVXnGf++79uW7nHOSnFyAICBSpNZABanENjR4SaSICLFJtV6KtbXO2KnQse10HC/MqDOtFnWqovQitKg1qSBaqVQLTSMSy00koijohIshObmdS75z9rfXet/+sc455ND+1+6ZPfv+ree9PM96viU8a9u+dWvYtmNHQuCxr3zrhNHrHrnU97evaAfN2RZlPMVkVhUdqrI0w3zOBh40eLcaiZV0bbo94GB0q9Ew0hmLsz4TB+2kl1qZByGoSSgPhn69R0bKW1e+87n/etql5xzJY28P23ZsS8fjkeMvnO1B2JYee+zeZeNvvevd/vjU24opO8lbaHAMwVRJLiQRXBTRgIkQTUg4UgRQJZoQ3aEIaCgxF0wUF0BLgpakINCTxzmhe2P7xyd+dP0l66d86/Ygx4FcBOgb31/Izmvi/jd/csPIrkN/3zuYzjySWprghqi7iLiouOSBTIVEwBFcBJcgiJLAXQVHMRVJCI66SA7EVTAUEzVzkUCp/WqE2bH043RW58oLvnjZ3QuJWgS4gPrIlo9d3tu1/4scbTszhUXXIriIOIJrwLTIA7iDKI6SRDFyNueBkoMgH5m/VsG0AAEzWXyWxN2c1KFXMFoN47riDS/50pabF8otvnVrkB070uQbP7G+uv3JnX5kthqWJCiCo6CCFQEbOmku4kAqAhJCzpKAzWfVCZgoiC4CdClIIiSH1AIqSL+LdgrMBCO/l9Akplot7yY7f2zjeTdc+p3tW7cHcd6vB+68qDf25q/t6Tw5PO1YZUmQYCim81mZbbC144RLzqbccBrhlBV4pwR/plFcwBHyTV3S3ibAnNE8Mc2x/3qKmW/tpX1iBpZ3cVXMc+aTSKq8DHFl2Lvswxec8/lLPj8jCAx++c/f190zfc3QmohokVRwLfBkmEB49ybqP7qIcOJy/j+24f4ZDn7mfiY+eT8ExesSNyH3sMfl5fJi6jS/5sV3vuED8vPbblu96ne++sNyYjgeVRBUUlDcDOvXFF96O+XFZy8ZwAZDPCaQhSaWzM4sBRx3ymJSCyX0qiW/c/Rbj/L4734dGwpSBshMt8IKacd0//gfnPcCmXn5+97W373vb222MVCFgAfFPMFtV1NuXgfJsKDEm+6m/cI92KOHsOQ4igMuSloosYJ5MV8yQAQHrCopzlzN6NZ1jG47BzEgCJN3/pS9W29G6nKROOZYv+prfGHvyqI+NLUJbV0rcyK5weMM8meXU2xeB20iHWto33g9dtsDOBVOhapiEhZ7TSQTylWBzHARxQCCIq0z+/2fM/jyg8z800Os+dzrKEZqlr3seax514uZ+PBuwqoepIiKug6j24Fjlxa0zQupohDIVBvMwZoV6J9eAua4Cv76z1Dcfi/WW0kyQ11xFQTPJEIzq1UxFBXPwgyIBKw1wgk9+m+9kLTvGDPX7+YAwkk73oCYs+oP1zN90x7S4QYpC9yTJGtE5upzCq/aNdQRM0S9hJkBfvmFhPERANJNd6O374Z6JcwNQRyXgHjWPyskt8PMEHdD0Py8WyNVgXiClFjx2S10Lz4LAC2VqU/tYvqWsxnbeg7Fii6jm09n8voHKFaNkMzVrUUo1qjaYI4uUBvUhleGbzwL3HFA/nEXKgqxRTxRuKGeUDNUHBlMIbOzhOevpHjVCygufSHh3LUEDDk6jbaRohuozj1pkRzVL60mkBh88cFMJIfOS5+DWkJTIpihFgnB+4WvqJbTTCOFCinCqCLPGc/NPdvA4/sARTTmxnZFRcAj0jTIlguor9pEOO9UpN/J7G0j6ZEDzN74XZrrvoMcmeXYe75B/5rNxH2TDD71bcqixn98EBsMCb2K+uRlaCXgCXFcEbFmOFPo8u4Yhw6DVtA6dBzqIjd+G3FpoeNIsMyHJCgRd4PrrqR+x8uXOg5AyoJi3VpGP3IF1WXrGLz+BuLffZvJrz1EHLRIFEKh0AyhtflvIEjC3FAzCi+YG8zNFBaPTWlPxrAEARgaiC/OEFLPg9Z5gC4wM4N98vcp5sF5m0hfuRfb+SOYc+TcUwm/9RJ01Qj1hWcit7yNY5s+jRwdUJaBVBXYXARJxwXnBE+oRxKOm1CGulNImpmk52PSmpNUqB1fAAhQ5t5EHQqFg8dIl5yPvPNiJBk2MYVt+wSy64coCgQSED9yG8VN76Dc8AtUL3ke7Z+8nPa9X0PrUYgRSGBpifOT+R4UEFKLlJ2eek8r6pRBdBLeOS6DOFQROilnsZOwXkKuupjg4A72lusodj2I1mNo2ScUfYp6lGLvQfyKv8aeOgzmdH5vA2FlH51tUIwiOaX5wnyDQCaeJUIySjdCaqPayv4aihbvunjH8U7Kc/3CVqd5gAYM8dPHkfPOyLZp10OEb94DY8sQb9DUQhwizRDpdNGDB0jX/weoEE4co3jxKUgcIGKo530RoFsuMQnBPCvEcLqgdKhzJBIdqROZrvNxlQo1EAxvhsjJo+hYLz++7ydImXIQboszBsnQCEjAdv9ssRh6+gogIhjuLXhcYu1zVRzcUHckSChCmtxPX070NroEF9qU+y2HlQevU/66NqiOM+LBcmZrywA1z8USQTzhKS0xDlnaI2KZrZCW/OEInnAzFEQShLoaUSnalq7lLHYcahA9zujVlvuyNGRE8anD2NRMfnz+8/EuOcM10PX5dojQc8QbWH/6M4rw2EECEMwoyHKyRJ4sZpH2BDGhGmq1sc4KygQdl/zjx/WgALUjteGdiI8qOvk0/vBPwB196dnY5hfB5ASMKvQc73k+n50mPWcl8vaL8py+fxK591FUSiRFlLQEoOIUHlEfEix5LUoxPXtEZbQeoUxoB6g8654cx5Jqvowdh45A1/Gbb8FFEBW49mraTS/Cpg/CYBKZnYbJw6QzxvHtV6Mnj2eXc/0dhKMHsy+0TIbgx2XQHSETRywRiEg7OywsDOdCxzpYci9EPPqSDHrH8E5CSPjQYLyP3rObdPOtFFteS1g9jvzDB/Fv3EW65xGYa+D5z0Wu2IiOL8uG4/5HkY/eDL0OYkPcFTEHlpY4YGCOgnhs0NGx8ULDcECPjrWGmOAx5WltobVrQzqZWSICaYis7MB1nyYWBeGyV6NFCZdelPdnbem7DyNXXouGIVQlDA0JQDJc0uL/mmzaEljENTv6olv1C+oWzEFNxBRpIzBP/1AgHYEyZUZLJp4HQbVAPvEx7P77kCuuQM48E3rZLNBG/GdP4f/8TfRztyNzwLIKmgQikATaCD3NVh+gXdRAzIw8mTSx8JqKFHN2LCBzQ3xqf9bFuoOffCJ+eC8S6jwfx8xyDwp1je6+A+6+Cz/pZFh1AniNHziEPPokenCA9EagE6BpM7goYIrPDvGzViH9Olu7Jw4RaIAaSe6Kik/NHS2kloQZBMMsIY3DvgeA1+TI1m+Gh3dCbxk+F5GgoI4kwyPIyhEYAhNPIo8/Dq2CK17VyEljeGNIjJl4UbNjEuBwi7/5wqyTIvCdHyEk0IgnBwLiFtXr4VP0HeskkyrCWBf27sIGk5lZ527GztsIzX7oK95zrPeMQHsZ8/lYAau6eV9RQRco47wRduiQNXNM8ckJ0hW/gmz5NTDHjs6g/3YPdCsoElqaQ0IKP6zW6fyIvjp1cuoE/RKd24ffdyOIIAj629eQzv11pJ0AppHQ4MUQmd89DBEdAnMgA5C5fB0aCEM8NLg2EKfxqQns1Regn7qagGQJ+vStyNP7YXmRg6ndqdW9X+4pWL7868we2iLDKBSOt46sGEEfuoF02vmEU38V6YyiV34cu/9f4Hu3w8Q+aBxPIFGhBU+CJZCkEAVpBVrFDTw6QgVr1mKvuAi97JWoO2gg7foeev2X4cQuxCHUiiminY60z1t2h0w+eePK/p6/eVji9GqfDUgSISnSJNxq2PQXyKkXLnHN3gwgxWet3vnSa583twsXoYBud8kX6a77kKv+Ej3W4lIgDVhU1waGy0ePHnnf618gALM7X/vBTvXEe9JEjJKKQuK8FDQJhoKvexNy9puQ/ur/87KHA37oML7jZuTGr6CxACmyk48KQ43QKZpTVn6gc8fHrxF/P/rT13xz9NTZDz5U+KFT0kxImjTQSv4gAsem8e5aWLsB1pyHjJwAWuMLftPzVJVXkCSvFj37Xhvxif2w5wfI3fegT07g3dHcIsOcEIskHYYQx0b2Hn7XJevWbPvBQHz71iDbdqTBg1ddWM3t/vcwO1WkpjJNBFoyyFQizRCfHcBQwWuIBdnSORIVaQVvFUnM3w8QQYcL8gLMRiQJhD5oBxqD1vGk+JCkLSFVo83w/F98Ze/a937bt24Nee1nHuTU7rf8Zq965AthOFPaVIhuBJIKUdBWIQWI80CiZ9GNiswH4lHImZcs6PPvEiWfp/ljA9Lm6lgUp5WkpoUV3aZdtfZ1nRs//vWFdctnloDv3FjIy3bGwffeuqHiJzeEcuYMjrSkgVoutYhGFYmajXDKR2k1D9aKk8CjiMSAte60gswHSKt4ixOZD1CMoYtaUIqSJL1HBqef8faxD33oP33jxkJ27oz/cxF9PpM/e+CW5WvLG94dmqevDN6cTDSYc5g1fCi5TLHI8hINaQN4lcvYpJxFLyAGaDwTwIq8t5bvewlWEOk+bd2xz0697jV/tXrD5dMLmftfV/mPBwkw9dRXV/Wmt7/WBvs3SZNe5G04TVLoeNs2mhj6UCuoam+8DbNTBzwVIenoCZpKkcH0BE07dB1bLqHX92PHZmR27qiEbuWpOCih//257sqdE+tfdetzN/7GvrxWvhQcwH8Df2SvanWIkWcAAAAASUVORK5CYII=" alt="" width="20" height="20" />Instagram</a>
-        <a href="#" target="_blank" rel="noopener" aria-label="Facebook di Domus Briantea"><img src="data:image/png;base64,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" alt="" width="20" height="20" />Facebook</a>
-        <a href="#" target="_blank" rel="noopener" aria-label="TikTok di Domus Briantea"><img src="data:image/png;base64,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" alt="" width="20" height="20" />TikTok</a>
+<main id="rv-main" tabindex="-1">
+  <section class="page-hero rv-hero" aria-labelledby="rv-title">
+    <div class="container">
+      <div class="page-hero-inner">
+        <h1 class="page-hero-title" id="rv-title">Com’è andato il tuo soggiorno?</h1>
+        <p class="page-hero-sub" id="rv-sub">Grazie per aver scelto Domus Briantea. Bastano due minuti: la tua recensione aiuta altri viaggiatori a scegliere e aiuta noi a migliorare.</p>
+        <div class="rv-ask">
+          <p class="rv-ask-text" id="rv-g-text">Chiunque abbia soggiornato da noi può lasciare una recensione su Google, comunque abbia prenotato.</p>
+          <a class="rv-primary rv-out" id="rv-g-btn" data-platform="google" href="https://search.google.com/local/writereview?placeid=ChIJg1NQTUe9hkcRYsDZ_rNUolM" target="_blank" rel="noopener" aria-describedby="rv-g-hint">
+            <span id="rv-g-btn-label">Scrivi la recensione su Google</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <p class="rv-hint" id="rv-g-hint">Si apre in una nuova scheda. Serve un account Google.</p>
+          <div class="rv-done" id="rv-done" role="status" hidden>
+            <p class="rv-done-title" id="rv-done-title">Grazie!</p>
+            <p class="rv-done-text" id="rv-done-text">Se non hai ancora finito, la scheda della recensione è ancora aperta.</p>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <div class="rv-wrap">
+    <div class="container">
+      <section class="rv-section" aria-labelledby="rv-other-title">
+        <h2 class="rv-h2" id="rv-other-title">Hai prenotato su Booking.com o Airbnb?</h2>
+        <p class="rv-lead" id="rv-note">Su Booking.com e su Airbnb può recensire solo chi ha prenotato tramite quel sito. Se hai prenotato direttamente con noi, usa Google.</p>
+        <ul class="rv-list">
+          <li class="rv-row">
+            <img src="data:image/png;base64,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" alt="Booking.com" height="28" />
+            <p class="rv-row-text"><span id="rv-b-text">Hai prenotato su Booking.com? Apri «I miei viaggi», scegli il soggiorno a Seregno e lascia la recensione. Trovi lo stesso invito anche nell'email che Booking ti manda dopo il check-out.</span><span class="rv-row-hint" id="rv-b-hint">Si apre in una nuova scheda e ti chiederà di accedere a Booking.com.</span></p>
+            <a class="rv-secondary rv-out" id="rv-b-btn" data-platform="booking" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener" aria-describedby="rv-b-hint">
+              <span id="rv-b-btn-label">Recensisci su Booking.com</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </li>
+          <li class="rv-row">
+            <img src="data:image/png;base64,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" alt="Airbnb" height="28" />
+            <p class="rv-row-text"><span id="rv-a-text">Hai prenotato su Airbnb? Apri la sezione Recensioni del tuo profilo: hai 14 giorni dal check-out per scriverla.</span><span class="rv-row-hint" id="rv-a-hint">Si apre in una nuova scheda e ti chiederà di accedere ad Airbnb.</span></p>
+            <a class="rv-secondary rv-out" id="rv-a-btn" data-platform="airbnb" href="https://www.airbnb.com/users/reviews" target="_blank" rel="noopener" aria-describedby="rv-a-hint">
+              <span id="rv-a-btn-label">Recensisci su Airbnb</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="rv-fallback" id="rv-fallback">Non trovi il soggiorno o il termine è scaduto? Puoi sempre lasciarla su Google.</p>
+      </section>
+
+      <section class="rv-help" aria-labelledby="rv-help-title">
+        <div>
+          <h2 class="rv-h2" id="rv-help-title">Qualcosa non è andato come doveva?</h2>
+          <p class="rv-help-text" id="rv-thanks">Scrivici anche direttamente: vogliamo saperlo e rimediare.</p>
+        </div>
+        <div class="rv-help-actions">
+          <a class="rv-secondary" href="mailto:info@domusbriantea.com" data-platform="email" id="rv-help-btn"><span id="rv-help-btn-label">Scrivici un'email</span></a>
+          <span class="rv-help-mail">info@domusbriantea.com</span>
+        </div>
+      </section>
     </div>
   </div>
 </main>
 
-<footer id="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand"><span style="font-family:var(--font-serif);font-size:1.6rem;color:white;display:block;margin-bottom:16px;">Domus Briantea</span><p style="font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.7;max-width:260px;">Boutique short stays nel cuore della Brianza.</p></div>
-      <div><p class="footer-col-title">Dimore</p><ul class="footer-links"><li><a href="dimore.html">L'appartamento</a></li></ul></div>
-      <div><p class="footer-col-title">Per chi viaggia</p><ul class="footer-links"><li><a href="per-lavoro.html">Per Lavoro</a></li><li><a href="per-eventi.html">Sport & Eventi</a></li><li><a href="eventi.html">Calendario eventi 2027</a></li><li><a href="per-turismo.html">Turismo</a></li><li><a href="per-cure-mediche.html">Motivi Personali</a></li></ul></div>
-      <div><p class="footer-col-title">Contatti</p><ul class="footer-links"><li><a href="mailto:info@domusbriantea.com">info@domusbriantea.com</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="recensioni.html" class="f-reviews">Lascia una recensione</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><p class="footer-copy">© 2025 Domus Briantea · CIN IT108039B4242NGP8R</p><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a><a href="cookie.html">Cookie</a></div></div>
-    <div class="footer-credits">
+<footer class="rv-footer" id="footer">
+  <div class="container rv-footer-inner">
+    <a class="rv-footer-brand" href="index.html">Domus Briantea</a>
+    <div class="footer-legal"><a href="privacy.html" id="f-privacy">Privacy</a><a href="termini.html" id="f-terms">Termini</a><a href="cookie.html" id="f-cookie">Cookie</a></div>
+    <div class="rv-footer-meta">
+      <p>© <span id="rv-year">2026</span> Domus Briantea · CIN IT108039B4242NGP8R</p>
       <p>Sito realizzato da <a href="https://www.wrdigital.it" target="_blank" rel="noopener">W[r]Digital<sup>®</sup></a></p>
     </div>
   </div>
 </footer>
 <script>
-  const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
-  document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
-  if (window.lucide) lucide.createIcons();
+  (function () {
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    document.getElementById('rv-year').textContent = new Date().getFullYear();
+
+    /* Lingua: bottoni (desktop) e select (mobile) restano allineati */
+    var select = document.getElementById('rv-lang-select');
+    function current() { try { return localStorage.getItem('db_lang') || 'it'; } catch (e) { return 'it'; } }
+    function choose(lang) {
+      if (window.setLang) window.setLang(lang);
+      select.value = lang;
+      document.querySelectorAll('.rv-lang .lang-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+    }
+    document.querySelectorAll('.rv-lang .lang-btn').forEach(function (b) { b.addEventListener('click', function () { choose(b.dataset.lang); }); });
+    select.addEventListener('change', function () { choose(select.value); });
+    document.addEventListener('DOMContentLoaded', function () { choose(current()); });
+
+    /* Clic verso le piattaforme: evento per GTM e ringraziamento al ritorno */
+    var left = false;
+    document.querySelectorAll('[data-platform]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'review_click', review_platform: a.dataset.platform });
+        if (a.classList.contains('rv-out')) left = true;
+      });
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && left) document.getElementById('rv-done').hidden = false;
+    });
+  })();
 </script>
 </body></html>
