@@ -9,15 +9,19 @@ vm.runInContext(fs.readFileSync(path.join(root, 'articles.js'), 'utf8') + ';this
 const tpl = fs.readFileSync(path.join(root, 'article.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// Data ISO con il fuso orario italiano (ora legale da aprile a ottobre), come chiede Google
+const isoDate = ds => { const m = +ds.slice(5, 7); return ds + 'T09:00:00' + (m >= 4 && m <= 10 ? '+02:00' : '+01:00'); };
 const fmtDate = ds => new Date(ds + 'T00:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const out = [];
 for (const a of ctx.A) {
   const file = a.slug + '.html', url = SITE + '/' + file;
   const title = a.title.it, desc = strip(a.excerpt.it).slice(0, 160), img = /^https?:/.test(a.image) ? a.image : SITE + '/' + a.image;
+  // <title> breve per Google (circa 60 caratteri); il titolo lungo resta nell'H1 e nei social
+  const pageTitle = a.seoTitle || (title + ' — Domus Briantea');
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc,
-    image: img, datePublished: a.date, dateModified: a.date, inLanguage: 'it-IT',
+    image: img, datePublished: isoDate(a.date), dateModified: isoDate(a.updated || a.date), inLanguage: 'it-IT',
     mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Domus Briantea', url: SITE },
     publisher: { '@type': 'Organization', name: 'Domus Briantea', url: SITE }
   }, {
@@ -26,7 +30,12 @@ for (const a of ctx.A) {
       { '@type': 'ListItem', position: 2, name: 'Magazine', item: SITE + '/magazine.html' },
       { '@type': 'ListItem', position: 3, name: title, item: url }]
   }];
-  const head = `<title>${esc(title)} — Domus Briantea</title>
+  // Domande frequenti: le stesse domande sono visibili in fondo al testo dell'articolo
+  if (a.faq && a.faq.length) ld.push({
+    '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(([q, r]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } }))
+  });
+  const head = `<title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${url}" />
   <meta property="og:type" content="article" />
