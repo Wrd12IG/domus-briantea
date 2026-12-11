@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3CS2Q9J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lascia una recensione | Domus Briantea</title>
+  <meta name="description" content="Hai soggiornato a Domus Briantea? Lascia una recensione su Google, Booking.com o Airbnb: bastano due minuti." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://domusbriantea.com/recensioni.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Domus Briantea" />
+  <meta property="og:title" content="Com'è andato il tuo soggiorno? | Domus Briantea" />
+  <meta property="og:description" content="Lascia una recensione su Google, Booking.com o Airbnb: bastano due minuti." />
+  <meta property="og:url" content="https://domusbriantea.com/recensioni.html" />
+  <meta property="og:image" content="https://domusbriantea.com/foto/hero-soggiorno.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="i18n.js" defer></script>
+  <style>
+    .rv-wrap { background: var(--ivory); padding: 72px 0 96px; }
+    .rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1040px; margin: 0 auto; }
+    .rv-card { background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: 8px; padding: 36px 30px; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0,0,0,0.05); }
+    .rv-card:first-child { border-top: 3px solid var(--brass); }
+    .rv-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--cream); color: var(--brass); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .rv-card-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
+    .rv-card-text { font-size: 0.92rem; line-height: 1.7; color: var(--mid); margin-bottom: 28px; flex: 1; }
+    .rv-btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 20px; background: var(--sage); color: white; text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.3s; }
+    .rv-btn:hover { background: var(--brass); }
+    .rv-card:first-child .rv-btn { background: var(--brass); }
+    .rv-card:first-child .rv-btn:hover { background: var(--sage); }
+    .rv-stars { color: var(--brass); letter-spacing: 0.3em; font-size: 1.1rem; margin-bottom: 18px; }
+    .rv-note { max-width: 720px; margin: 40px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--mid); }
+    .rv-help { max-width: 720px; margin: 16px auto 0; text-align: center; font-size: 0.85rem; line-height: 1.7; color: var(--charcoal); }
+    .rv-help a { color: var(--brass); }
+    @media (max-width: 860px) { .rv-grid { grid-template-columns: 1fr; max-width: 480px; } }
+  </style>
+</head>
+<body>
+<nav id="nav" role="navigation">
+  <a href="index.html" class="nav-logo">Domus Briantea</a>
+  <ul class="nav-links" id="nav-links"><li><a href="dimore.html">Le Dimore</a></li><li><a href="destinazioni.html">Destinazioni</a></li><li><a href="per-lavoro.html">Per chi viaggia</a></li><li><a href="magazine.html">Magazine</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="index.html#disponibilita" class="nav-cta">Prenota</a></li></ul>
+  <div class="hamburger" id="hamburger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="rv-stars" aria-hidden="true">★★★★★</div>
+      <span class="tag" id="rv-tag">Recensioni</span>
+      <h1 class="page-hero-title" id="rv-title">Com'è andato il tuo soggiorno?</h1>
+      <p class="page-hero-sub" id="rv-sub">Grazie per aver scelto Domus Briantea. Bastano due minuti: la tua recensione aiuta altri viaggiatori a scegliere e aiuta noi a migliorare.</p>
+    </div>
+  </div>
+</div>
+
+<main class="rv-wrap">
+  <div class="container">
+    <div class="rv-grid">
+      <article class="rv-card">
+        <div class="rv-icon"><i data-lucide="star"></i></div>
+        <h2 class="rv-card-title" id="rv-g-title">Google</h2>
+        <p class="rv-card-text" id="rv-g-text">Chiunque abbia soggiornato da noi può lasciare una recensione su Google, comunque abbia prenotato.</p>
+        <a class="rv-btn" id="rv-g-btn" href="https://search.google.com/local/writereview?placeid=ChIJg1NQTUe9hkcRYsDZ_rNUolM" target="_blank" rel="noopener">Scrivi su Google</a>
+      </article>
+      <article class="rv-card">
+        <div class="rv-icon"><i data-lucide="luggage"></i></div>
+        <h2 class="rv-card-title" id="rv-b-title">Booking.com</h2>
+        <p class="rv-card-text" id="rv-b-text">Hai prenotato su Booking.com? Apri «I miei viaggi», scegli il soggiorno a Seregno e lascia la recensione. Trovi lo stesso invito anche nell'email che Booking ti manda dopo il check-out.</p>
+        <a class="rv-btn" id="rv-b-btn" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Apri I miei viaggi</a>
+      </article>
+      <article class="rv-card">
+        <div class="rv-icon"><i data-lucide="house"></i></div>
+        <h2 class="rv-card-title" id="rv-a-title">Airbnb</h2>
+        <p class="rv-card-text" id="rv-a-text">Hai prenotato su Airbnb? Apri la sezione Recensioni del tuo profilo: hai 14 giorni dal check-out per scriverla.</p>
+        <a class="rv-btn" id="rv-a-btn" href="https://www.airbnb.it/users/reviews" target="_blank" rel="noopener">Apri Recensioni su Airbnb</a>
+      </article>
+    </div>
+    <p class="rv-note" id="rv-note">Su Booking.com e su Airbnb può recensire solo chi ha prenotato tramite quel sito. Se hai prenotato direttamente con noi, usa Google.</p>
+    <p class="rv-help"><span id="rv-thanks">Qualcosa non è andato come doveva? Scrivici prima: vogliamo saperlo e rimediare.</span> <a href="mailto:info@domusbriantea.com">info@domusbriantea.com</a></p>
+  </div>
+</main>
+
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span style="font-family:var(--font-serif);font-size:1.6rem;color:white;display:block;margin-bottom:16px;">Domus Briantea</span><p style="font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.7;max-width:260px;">Boutique short stays nel cuore della Brianza.</p></div>
+      <div><p class="footer-col-title">Dimore</p><ul class="footer-links"><li><a href="dimore.html">L'appartamento</a></li></ul></div>
+      <div><p class="footer-col-title">Per chi viaggia</p><ul class="footer-links"><li><a href="per-lavoro.html">Per Lavoro</a></li><li><a href="per-eventi.html">Sport & Eventi</a></li><li><a href="eventi.html">Calendario eventi 2027</a></li><li><a href="per-turismo.html">Turismo</a></li><li><a href="per-cure-mediche.html">Motivi Personali</a></li></ul></div>
+      <div><p class="footer-col-title">Contatti</p><ul class="footer-links"><li><a href="mailto:info@domusbriantea.com">info@domusbriantea.com</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="recensioni.html" class="f-reviews">Lascia una recensione</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Domus Briantea · CIN IT108039B4242NGP8R</p><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a><a href="cookie.html">Cookie</a></div></div>
+    <div class="footer-credits">
+      <p>Sito realizzato da <a href="https://www.wrdigital.it" target="_blank" rel="noopener">W[r]Digital<sup>®</sup></a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+  document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
+  if (window.lucide) lucide.createIcons();
+</script>
+</body></html>
