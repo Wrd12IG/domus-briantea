@@ -831,6 +831,7 @@
       'Nuova richiesta di disponibilità Domus Briantea', '',
       'Nome: ' + f('br-name'), 'Email: ' + f('br-email'), 'Telefono: ' + (f('br-phone') || '—'), '',
       'Check-in: ' + arrivo + ' (orario richiesto: ' + f('br-time') + ')', 'Check-out: ' + partenza,
+      'Prezzo indicativo: ' + (window.dbStayPrice && window.dbStayPrice(arrivo, partenza) ? '€ ' + window.dbStayPrice(arrivo, partenza) + ' (tariffe Booking)' : '—'),
       'Ospiti: ' + f('br-guests'),
       'Dimora: ' + document.getElementById('br-apt').selectedOptions[0].text, '',
       'Note: ' + (f('br-note') || '—')
@@ -874,6 +875,7 @@
 
 
   <!-- ─── CALENDARIO DISPONIBILITÀ ─── -->
+  <script src="prezzi.js"></script>
   <script>
   // ─── SINCRONIZZAZIONE CALENDARIO AIRBNB ────────────────────────────────────
   // Le date occupate arrivano da /api/availability, che legge il calendario
@@ -921,6 +923,22 @@
       return d + ' ' + MONTHS[+m-1].slice(0,3) + ' ' + y;
     }
 
+    // Prezzi per notte da prezzi.js (copiati da Booking). Fuori dai mesi elencati: nessun prezzo.
+    function nightPrice(ds) {
+      const P = window.DB_PREZZI;
+      const m = P && P.mesi && P.mesi[ds.slice(0, 7)];
+      if (!m) return null;
+      const v = m[+ds.slice(8) - 1];
+      return v != null ? v : (P.base || null);
+    }
+    function stayPrice(a, b) {
+      let t = 0, d = new Date(a + 'T00:00:00');
+      const e = new Date(b + 'T00:00:00');
+      while (d < e) { const p = nightPrice(ymd(d)); if (p == null) return null; t += p; d.setDate(d.getDate() + 1); }
+      return t;
+    }
+    window.dbStayPrice = stayPrice;
+
     function hasOccupied(a, b) {
       let d = new Date(a + 'T00:00:00'); d.setDate(d.getDate()+1);
       const e = new Date(b + 'T00:00:00');
@@ -953,7 +971,8 @@
         pt:{a:'Escolha o dia de chegada', b:'Chegada {s} · escolha a partida (toque de novo no mesmo dia para 1 noite)', n1:'noite', nn:'noites', from:'De {s} a {e}', reset:'Alterar datas'}
       })[document.documentElement.lang] || null;
       const TT = T || {a:'Scegli il giorno di arrivo', b:'Arrivo {s} · ora scegli la partenza (tocca di nuovo lo stesso giorno per 1 notte)', n1:'notte', nn:'notti', from:'Dal {s} al {e}', reset:'Cambia date'};
-      const nn = nights + ' ' + (nights === 1 ? TT.n1 : TT.nn);
+      const tot = (selStart && selEnd) ? stayPrice(selStart, selEnd) : null;
+      const nn = nights + ' ' + (nights === 1 ? TT.n1 : TT.nn) + (tot ? ' · €' + tot : '');
       const pt = document.getElementById('cal-prompt-text');
       const rs = document.getElementById('cal-prompt-reset');
       if (pt) {
@@ -1016,6 +1035,8 @@
         const isToday = date.getTime() === today.getTime();
         const btn   = document.createElement('button');
         btn.type='button'; btn.textContent=d; btn.dataset.date=ds;
+        const np = (!isPast && !isOcc) ? nightPrice(ds) : null;
+        if (np) { const sp = document.createElement('span'); sp.className = 'cal-price'; sp.textContent = '€' + np; btn.appendChild(sp); }
         const cls=['cal-day'];
         if (isPast) cls.push('cal-day--past');
         if (isOcc)  cls.push('cal-day--occupied');
