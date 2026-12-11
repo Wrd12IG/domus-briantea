@@ -1715,3 +1715,9 @@ p { text-wrap: pretty; }
 .faq-item summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .faq-item p { margin: 0; padding: 0 4px 24px; max-width: 64ch; color: var(--mid); line-height: 1.75; font-size: 0.95rem; }
 @media (max-width: 768px) { #faq { padding: 64px 0; } .faq-item summary { font-size: 1.02rem; } }
+
+/* Prezzo per notte sotto il giorno nel calendario (dati in prezzi.js) */
+.cal-day { flex-direction: column; gap: 1px; }
+.cal-price { font-size: 0.58rem; font-weight: 400; line-height: 1; color: var(--mid); letter-spacing: 0; }
+.cal-day--start .cal-price, .cal-day--end .cal-price { color: rgba(255,255,255,0.85); }
+@media (max-width: 420px) { .cal-price { font-size: 0.5rem; } }
