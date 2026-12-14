@@ -1,5 +1,5 @@
-// Restituisce i periodi occupati letti dal calendario iCal di Airbnb.
-// Il link iCal (privato) sta nella variabile d'ambiente Vercel AIRBNB_ICAL_URL.
+// Restituisce i periodi occupati letti dai calendari iCal di Airbnb e Booking.com, uniti.
+// I link iCal (privati) stanno nelle variabili d'ambiente Vercel AIRBNB_ICAL_URL e BOOKING_ICAL_URL.
 // Risposta: { ranges: [["YYYY-MM-DD","YYYY-MM-DD"], ...] } — notti occupate, estremi inclusi.
 
 function toISO(v) {
@@ -36,21 +36,39 @@ function parseICS(text) {
   return ranges;
 }
 
+async function fetchRanges(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': 'DomusBriantea-Calendar/1.0' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return parseICS(await r.text());
+}
+
 async function handler(req, res) {
-  const url = process.env.AIRBNB_ICAL_URL;
-  if (!url) {
-    res.status(500).json({ error: 'AIRBNB_ICAL_URL non configurata', ranges: [] });
+  // Sorgenti: Airbnb e Booking.com (link iCal privati nelle variabili d'ambiente Vercel).
+  const sources = [
+    ['airbnb', process.env.AIRBNB_ICAL_URL],
+    ['booking', process.env.BOOKING_ICAL_URL],
+  ].filter(([, url]) => url);
+
+  if (!sources.length) {
+    res.status(500).json({ error: 'Nessun calendario configurato (AIRBNB_ICAL_URL / BOOKING_ICAL_URL)', ranges: [] });
     return;
   }
-  try {
-    const r = await fetch(url, { headers: { 'User-Agent': 'DomusBriantea-Calendar/1.0' } });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const ranges = parseICS(await r.text());
-    res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
-    res.status(200).json({ ranges });
-  } catch (err) {
-    res.status(502).json({ error: String(err.message || err), ranges: [] });
+
+  const results = await Promise.allSettled(sources.map(([, url]) => fetchRanges(url)));
+  const ranges = [];
+  const errors = [];
+  results.forEach((r, i) => {
+    if (r.status === 'fulfilled') ranges.push(...r.value);
+    else errors.push(sources[i][0] + ': ' + String((r.reason && r.reason.message) || r.reason));
+  });
+
+  // Se nessuna sorgente risponde, errore. Se ne manca solo una, si usano comunque le altre.
+  if (errors.length === sources.length) {
+    res.status(502).json({ error: errors.join('; '), ranges: [] });
+    return;
   }
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=900');
+  res.status(200).json(errors.length ? { ranges, warnings: errors } : { ranges });
 }
 
 module.exports = handler;
