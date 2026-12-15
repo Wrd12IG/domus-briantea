@@ -58,9 +58,9 @@
     .net dd { font-size: 1.2rem; font-weight: 500; text-align: right; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
     .net .pw { display: flex; align-items: center; gap: 4px; margin: -10px -12px -10px 0; }
     .net .dots { letter-spacing: .12em; user-select: none; -webkit-user-select: none; }
-    .eye { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: var(--brass); cursor: pointer; border-radius: 4px; }
-    .eye:focus-visible { outline-offset: -4px; }
-    .eye[aria-pressed="true"] .slash { display: none; }
+    .lock { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: var(--brass); cursor: pointer; border-radius: 4px; }
+    .lock:focus-visible { outline-offset: -4px; }
+    .lock[aria-pressed="true"] .shut, .lock[aria-pressed="false"] .open { display: none; }
     .btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 24px; padding: 12px 20px; border: 0; border-radius: 4px; background: var(--brass); color: var(--navy); font: 600 1.0625rem 'Instrument Sans', system-ui, sans-serif; cursor: pointer; transition: background .2s; }
     .btn:hover { background: #E3D8C5; }
     .btn svg { flex: none; }
@@ -129,8 +129,8 @@
       <div id="net" hidden>
         <dl class="net">
           <div><dt data-t="net">Rete</dt><dd id="ssid"></dd></div>
-          <div><dt data-t="pwd">Password</dt><dd class="pw"><span id="pass" class="dots">••••••••••</span><button class="eye" type="button" id="eye" aria-pressed="false">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+          <div><dt data-t="pwd">Password</dt><dd class="pw"><span id="pass" class="dots">••••••••••</span><button class="lock" type="button" id="lock" aria-pressed="false">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M12 15v1.8"/><path class="shut" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path class="open" d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/></svg>
           </button></dd></div>
         </dl>
         <button class="btn" type="button" id="connect">
@@ -210,8 +210,8 @@
     $('lang').value = lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
     if (wifi) $('step3').textContent = t.s3.replace('{n}', wifi.s);
-    $('eye').setAttribute('aria-label', t.eye);
-    $('eye').setAttribute('aria-pressed', shown);
+    $('lock').setAttribute('aria-label', t.eye);
+    $('lock').setAttribute('aria-pressed', shown);
     $('pass').className = shown ? '' : 'dots';
     $('pass').textContent = shown && wifi ? wifi.p : '••••••••••';
     if (copied !== null) $('step1').textContent = copied ? t.ok : t.ko;
@@ -253,7 +253,7 @@
     $('steps').hidden = false; paint();
     track({ event: 'wifi_click' });
   });
-  $('eye').addEventListener('click', function () { shown = !shown; paint(); });
+  $('lock').addEventListener('click', function () { shown = !shown; paint(); });
   document.querySelectorAll('[data-platform]').forEach(function (a) {
     a.addEventListener('click', function () {
       var p = a.dataset.platform;
