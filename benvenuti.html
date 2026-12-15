@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    /* La chiave del Wi-Fi arriva dal QR dopo il #: la leggiamo e la togliamo dall'indirizzo prima che parta il tracciamento. */
+    (function () {
+      var k = location.hash.slice(1);
+      if (k.length < 12) k = '';
+      try { if (k) localStorage.setItem('db_wifi_k', k); else k = localStorage.getItem('db_wifi_k') || ''; } catch (e) {}
+      window.dbWifiKey = k;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    })();
+  </script>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3CS2Q9J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benvenuti | Domus Briantea</title>
+  <meta name="description" content="La pagina per gli ospiti di Domus Briantea: Wi-Fi, recensioni e Instagram." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#09212C" />
+  <link rel="canonical" href="https://domusbriantea.com/benvenuti.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="foto/benvenuti.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" />
+  <style>
+    :root { --navy: #09212C; --navy-2: #12323F; --ivory: #FAF8F4; --brass: #D4C6AE; --ink: #1D2A30; --mid: #5E6669; --line: #DDD6CA; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; background: var(--ivory); color: var(--ink); line-height: 1.5; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .in { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
+
+    .top { position: relative; height: 38svh; min-height: 250px; max-height: 420px; background: var(--navy) url('foto/benvenuti.jpg') center 62% / cover no-repeat; }
+    .top::before { content: ''; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(rgba(9,33,44,.78), rgba(9,33,44,0)); }
+    .bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; color: #fff; }
+    .brand { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; padding: 10px 0; }
+    .brand img { display: block; height: 44px; width: auto; }
+    .lang { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 32px 0 14px; border: 0; border-radius: 22px; font: 500 1rem 'Instrument Sans', system-ui, sans-serif; color: #fff; background: rgba(9,33,44,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+    .lang option { color: var(--ink); background: #fff; }
+
+    .wifi { background: var(--navy); color: #fff; padding: 36px 0 44px; }
+    h1 { font-size: clamp(2.35rem, 11vw, 3.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+    .sub { margin-top: 12px; color: rgba(255,255,255,.78); max-width: 38ch; text-wrap: pretty; }
+    .net { margin-top: 30px; border-top: 1px solid rgba(212,198,174,.35); }
+    .net div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(212,198,174,.35); }
+    .net dt { color: var(--brass); font-size: .95rem; }
+    .net dd { font-size: 1.2rem; font-weight: 500; text-align: right; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 24px; padding: 12px 20px; border: 0; border-radius: 4px; background: var(--brass); color: var(--navy); font: 600 1.0625rem 'Instrument Sans', system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+    .btn:hover { background: #E3D8C5; }
+    .btn svg { flex: none; }
+    .steps { margin-top: 24px; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; position: relative; padding: 0 0 12px 34px; color: rgba(255,255,255,.88); }
+    .steps li::before { content: counter(s); position: absolute; left: 0; color: var(--brass); font-weight: 600; }
+    .steps li.ok { color: #fff; font-weight: 600; }
+    .more { margin-top: 18px; }
+    .more summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: var(--brass); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; list-style: none; }
+    .more summary::-webkit-details-marker { display: none; }
+    .more-in { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: center; margin-top: 12px; font-size: .95rem; color: rgba(255,255,255,.82); }
+    .more svg { display: block; width: 148px; height: 148px; background: #fff; border-radius: 4px; }
+    .nokey { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(212,198,174,.35); color: var(--brass); text-wrap: pretty; }
+
+    .rev { padding: 52px 0 56px; }
+    h2 { font-size: clamp(1.75rem, 7.6vw, 2.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+    .rev .lead { margin-top: 10px; color: var(--mid); text-wrap: pretty; }
+    .list { list-style: none; margin-top: 26px; border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .25s; }
+    .row b { font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
+    .row small { grid-column: 1; text-wrap: pretty; font-size: .95rem; color: var(--mid); }
+    .row svg { grid-area: 1 / 2 / 3 / 3; }
+    @media (hover: hover) { .row:hover { padding-left: 10px; } }
+
+    .ig { position: relative; display: flex; align-items: flex-end; min-height: 340px; color: #fff; text-decoration: none; background: linear-gradient(rgba(9,33,44,.05) 20%, rgba(9,33,44,.86) 82%), url('foto/benvenuti-camera.jpg') center 45% / cover no-repeat; }
+    .ig .in { padding-bottom: 34px; display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: end; }
+    .ig p { grid-column: 1; text-wrap: balance; color: rgba(255,255,255,.86); }
+    .ig svg { grid-area: 1 / 2 / 3 / 3; }
+
+    footer { background: var(--navy); color: rgba(255,255,255,.74); font-size: .875rem; padding: 26px 0 32px; }
+    footer .in { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+    footer p { width: 100%; }
+
+    @media (min-width: 900px) {
+      body { display: grid; grid-template-columns: 1fr minmax(520px, 44%); background: var(--navy); min-height: 100vh; }
+      .top { position: sticky; top: 0; height: 100vh; max-height: none; background-image: url('foto/hero-soggiorno.jpg'); background-position: 38% center; }
+      main { background: var(--ivory); }
+      .wifi { padding-top: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <!-- LOGO: quando arriva, sostituire il testo con <img src="..." alt="Domus Briantea"> -->
+    <a class="brand" href="/">Domus Briantea</a>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it" lang="it">Italiano</option>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="es" lang="es">Español</option>
+      <option value="pt" lang="pt">Português</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <section class="wifi" aria-labelledby="h1">
+    <div class="in">
+      <h1 id="h1" data-t="h1">Benvenuti a casa</h1>
+      <p class="sub" data-t="sub">Per prima cosa, il Wi-Fi.</p>
+
+      <div id="net" hidden>
+        <dl class="net">
+          <div><dt data-t="net">Rete</dt><dd id="ssid"></dd></div>
+          <div><dt data-t="pwd">Password</dt><dd id="pass"></dd></div>
+        </dl>
+        <button class="btn" type="button" id="connect">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a14 14 0 0 1 19 0"/><path d="M5.5 13a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16.4a5 5 0 0 1 6.6 0"/><path d="M12 20h.01"/></svg>
+          <span data-t="btn">Collegati al Wi-Fi</span>
+        </button>
+        <div role="status">
+          <ol class="steps" id="steps" hidden>
+            <li class="ok" id="step1"></li>
+            <li data-t="s2">Apri le impostazioni Wi-Fi del telefono.</li>
+            <li id="step3"></li>
+          </ol>
+        </div>
+        <details class="more">
+          <summary data-t="more">Collega un altro dispositivo</summary>
+          <div class="more-in"><svg id="wqr" role="img" aria-label="QR Wi-Fi"><path fill="#09212C"/></svg><p data-t="moreT">Inquadra questo codice con la fotocamera dell’altro telefono: si collega da solo.</p></div>
+        </details>
+      </div>
+      <p class="nokey" id="nokey" data-t="nokey">Per vedere rete e password, inquadra il codice QR che trovi in casa.</p>
+    </div>
+  </section>
+
+  <section class="rev" aria-labelledby="h2">
+    <div class="in">
+      <h2 id="h2" data-t="h2">Com’è andato il soggiorno?</h2>
+      <p class="lead" data-t="lead">Bastano due minuti. La tua recensione aiuta altri viaggiatori a scegliere e noi a migliorare.</p>
+      <ul class="list">
+        <li><a class="row" data-platform="google" href="https://g.page/r/CWLA2f6zVKJTEBM/review" target="_blank" rel="noopener"><b>Google</b><small data-t="g">Per tutti gli ospiti</small><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a class="row" data-platform="booking" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener"><b>Booking.com</b><small data-t="b">Se hai prenotato su Booking.com</small><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a class="row" data-platform="airbnb" href="https://www.airbnb.com/users/reviews" target="_blank" rel="noopener"><b>Airbnb</b><small data-t="a">Se hai prenotato su Airbnb, entro 14 giorni dal check-out</small><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM: inserire il link del profilo in href e togliere "hidden" -->
+  <a class="ig" id="ig" data-platform="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" hidden>
+    <span class="in">
+      <h2 data-t="ig">Seguici su Instagram</h2>
+      <p data-t="igT">Restiamo in contatto anche dopo il viaggio.</p>
+      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>
+    </span>
+  </a>
+
+  <footer>
+    <div class="in">
+      <a href="/" data-t="site">Vai al sito</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a>
+      <p>Domus Briantea · CIN IT108039B4242NGP8R</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var T = {
+    it: { h1: 'Benvenuti a casa', sub: 'Per prima cosa, il Wi-Fi.', net: 'Rete', pwd: 'Password', btn: 'Collegati al Wi-Fi', ok: 'Password copiata.', ko: 'Tieni premuta la password qui sopra per copiarla.', s2: 'Apri le impostazioni Wi-Fi del telefono.', s3: 'Scegli {n} e incolla la password.', more: 'Collega un altro dispositivo', moreT: 'Inquadra questo codice con la fotocamera dell’altro telefono: si collega da solo.', nokey: 'Per vedere rete e password, inquadra il codice QR che trovi in casa.', h2: 'Com’è andato il soggiorno?', lead: 'Bastano due minuti. La tua recensione aiuta altri viaggiatori a scegliere e noi a migliorare.', g: 'Per tutti gli ospiti', b: 'Se hai prenotato su Booking.com', a: 'Se hai prenotato su Airbnb, entro 14 giorni dal check-out', ig: 'Seguici su Instagram', igT: 'Restiamo in contatto anche dopo il viaggio.', site: 'Vai al sito' },
+    en: { h1: 'Welcome home', sub: 'First things first: the Wi-Fi.', net: 'Network', pwd: 'Password', btn: 'Connect to the Wi-Fi', ok: 'Password copied.', ko: 'Press and hold the password above to copy it.', s2: 'Open your phone’s Wi-Fi settings.', s3: 'Choose {n} and paste the password.', more: 'Connect another device', moreT: 'Point the other phone’s camera at this code and it will connect by itself.', nokey: 'To see the network and password, scan the QR code in the apartment.', h2: 'How was your stay?', lead: 'It only takes two minutes. Your review helps other travellers choose and helps us improve.', g: 'For all guests', b: 'If you booked on Booking.com', a: 'If you booked on Airbnb, within 14 days of check-out', ig: 'Follow us on Instagram', igT: 'Let’s stay in touch after your trip.', site: 'Visit our website' },
+    de: { h1: 'Willkommen zu Hause', sub: 'Das Wichtigste zuerst: das WLAN.', net: 'Netzwerk', pwd: 'Passwort', btn: 'Mit dem WLAN verbinden', ok: 'Passwort kopiert.', ko: 'Halten Sie das Passwort oben gedrückt, um es zu kopieren.', s2: 'Öffnen Sie die WLAN-Einstellungen Ihres Telefons.', s3: 'Wählen Sie {n} und fügen Sie das Passwort ein.', more: 'Weiteres Gerät verbinden', moreT: 'Scannen Sie diesen Code mit der Kamera des anderen Telefons: Es verbindet sich von selbst.', nokey: 'Netzwerk und Passwort sehen Sie, wenn Sie den QR-Code in der Wohnung scannen.', h2: 'Wie war Ihr Aufenthalt?', lead: 'Es dauert nur zwei Minuten. Ihre Bewertung hilft anderen Reisenden bei der Wahl und uns, besser zu werden.', g: 'Für alle Gäste', b: 'Wenn Sie über Booking.com gebucht haben', a: 'Wenn Sie über Airbnb gebucht haben, bis 14 Tage nach dem Check-out', ig: 'Folgen Sie uns auf Instagram', igT: 'Bleiben wir auch nach der Reise in Kontakt.', site: 'Zur Website' },
+    fr: { h1: 'Bienvenue à la maison', sub: 'Pour commencer, le Wi-Fi.', net: 'Réseau', pwd: 'Mot de passe', btn: 'Se connecter au Wi-Fi', ok: 'Mot de passe copié.', ko: 'Appuyez longuement sur le mot de passe ci-dessus pour le copier.', s2: 'Ouvrez les réglages Wi-Fi de votre téléphone.', s3: 'Choisissez {n} et collez le mot de passe.', more: 'Connecter un autre appareil', moreT: 'Scannez ce code avec l’appareil photo de l’autre téléphone : il se connecte tout seul.', nokey: 'Pour voir le réseau et le mot de passe, scannez le QR code dans l’appartement.', h2: 'Comment s’est passé votre séjour ?', lead: 'Deux minutes suffisent. Votre avis aide d’autres voyageurs à choisir et nous aide à progresser.', g: 'Pour tous les voyageurs', b: 'Si vous avez réservé sur Booking.com', a: 'Si vous avez réservé sur Airbnb, dans les 14 jours après le départ', ig: 'Suivez-nous sur Instagram', igT: 'Restons en contact après votre voyage.', site: 'Voir le site' },
+    es: { h1: 'Bienvenidos a casa', sub: 'Lo primero, el wifi.', net: 'Red', pwd: 'Contraseña', btn: 'Conectarse al wifi', ok: 'Contraseña copiada.', ko: 'Mantén pulsada la contraseña de arriba para copiarla.', s2: 'Abre los ajustes de wifi del teléfono.', s3: 'Elige {n} y pega la contraseña.', more: 'Conectar otro dispositivo', moreT: 'Enfoca este código con la cámara del otro teléfono: se conecta solo.', nokey: 'Para ver la red y la contraseña, escanea el código QR que hay en el apartamento.', h2: '¿Qué tal tu estancia?', lead: 'Solo son dos minutos. Tu reseña ayuda a otros viajeros a elegir y a nosotros a mejorar.', g: 'Para todos los huéspedes', b: 'Si reservaste en Booking.com', a: 'Si reservaste en Airbnb, en los 14 días tras la salida', ig: 'Síguenos en Instagram', igT: 'Sigamos en contacto después del viaje.', site: 'Ir a la web' },
+    pt: { h1: 'Bem-vindos a casa', sub: 'Primeiro, o Wi-Fi.', net: 'Rede', pwd: 'Palavra-passe', btn: 'Ligar ao Wi-Fi', ok: 'Palavra-passe copiada.', ko: 'Mantenha premida a palavra-passe acima para a copiar.', s2: 'Abra as definições de Wi-Fi do telemóvel.', s3: 'Escolha {n} e cole a palavra-passe.', more: 'Ligar outro dispositivo', moreT: 'Aponte a câmara do outro telemóvel para este código: liga-se sozinho.', nokey: 'Para ver a rede e a palavra-passe, leia o código QR que está no apartamento.', h2: 'Como foi a sua estadia?', lead: 'São só dois minutos. A sua avaliação ajuda outros viajantes a escolher e ajuda-nos a melhorar.', g: 'Para todos os hóspedes', b: 'Se reservou no Booking.com', a: 'Se reservou no Airbnb, até 14 dias após o check-out', ig: 'Siga-nos no Instagram', igT: 'Vamos manter o contacto depois da viagem.', site: 'Ir para o site' }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = 'it', wifi = null, copied = null;
+
+  /* Lingua: ?lang=xx, poi la scelta già fatta sul sito, poi la lingua del telefono (inglese se non c'è) */
+  function pick() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (T[q]) return q;
+    try { var s = localStorage.getItem('db_lang'); if (T[s]) return s; } catch (e) {}
+    var n = navigator.languages || [navigator.language || 'it'];
+    for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (T[c]) return c; }
+    return 'en';
+  }
+  function paint() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    $('lang').value = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
+    if (wifi) $('step3').textContent = t.s3.replace('{n}', wifi.s);
+    if (copied !== null) $('step1').textContent = copied ? t.ok : t.ko;
+  }
+  function track(p) { window.dataLayer.push(p); }
+
+  lang = pick(); paint();
+  $('lang').addEventListener('change', function () { lang = this.value; try { localStorage.setItem('db_lang', lang); } catch (e) {} paint(); });
+
+  /* Dati Wi-Fi cifrati (AES-GCM): senza la chiave contenuta nel QR non si leggono, nemmeno dal codice della pagina */
+  var DATA = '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';
+  async function unlock() {
+    if (!window.dbWifiKey || !window.crypto || !crypto.subtle) return;
+    try {
+      var raw = Uint8Array.from(atob(DATA), function (c) { return c.charCodeAt(0); });
+      var h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(window.dbWifiKey));
+      var k = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']);
+      wifi = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, k, raw.slice(12))));
+    } catch (e) { return; }
+    $('ssid').textContent = wifi.s; $('pass').textContent = wifi.p;
+    $('wqr').setAttribute('viewBox', '-3 -3 ' + (wifi.n + 6) + ' ' + (wifi.n + 6));
+    $('wqr').firstElementChild.setAttribute('d', wifi.d);
+    $('net').hidden = false; $('nokey').hidden = true; paint();
+  }
+  unlock();
+
+  /* I browser non possono collegare il telefono a una rete: copiamo la password e guidiamo l'ospite */
+  $('connect').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(wifi.p); copied = true; } catch (e) { copied = false; }
+    $('steps').hidden = false; paint();
+    track({ event: 'wifi_click' });
+  });
+  document.querySelectorAll('[data-platform]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var p = a.dataset.platform;
+      track(p === 'instagram' ? { event: 'instagram_click' } : { event: 'review_click', review_platform: p });
+    });
+  });
+})();
+</script>
+</body>
+</html>
