@@ -260,6 +260,15 @@
     $('net').hidden = false; $('nokey').hidden = true; paint();
   }
   unlock();
+  /* QR inquadrato con la pagina già aperta: il browser cambia solo il # senza ricaricare */
+  window.addEventListener('hashchange', function () {
+    var k = location.hash.slice(1);
+    if (k.length < 12) return;
+    window.dbWifiKey = k;
+    try { localStorage.setItem('db_wifi_k', k); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);
+    unlock();
+  });
 
   /* I browser non possono collegare il telefono a una rete: copiamo la password e guidiamo l'ospite */
   $('connect').addEventListener('click', async function () {
