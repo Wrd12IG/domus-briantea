@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/benvenuti.html", "destination": "/benvenuti", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/benvenuti", "destination": "/benvenuti.html" }
+  ]
+}
