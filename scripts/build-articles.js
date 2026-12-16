@@ -45,7 +45,7 @@ for (const a of ctx.A) {
   <meta property="og:image" content="${img}" />
   <meta property="og:locale" content="it_IT" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.ico?v=2" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
   let h = tpl
     .replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, head)
