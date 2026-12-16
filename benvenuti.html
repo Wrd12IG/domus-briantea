@@ -41,12 +41,14 @@
     :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     .in { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
 
-    .top { position: relative; height: 38svh; min-height: 250px; max-height: 420px; background: var(--navy) url('foto/benvenuti.jpg') center 62% / cover no-repeat; }
-    .top::before { content: ''; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(rgba(9,33,44,.78), rgba(9,33,44,0)); }
-    .bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; color: #fff; }
-    .brand { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; padding: 10px 0; }
-    .brand img { display: block; height: 44px; width: auto; }
-    .lang { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 32px 0 14px; border: 0; border-radius: 22px; font: 500 1rem 'Instrument Sans', system-ui, sans-serif; color: #fff; background: rgba(9,33,44,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+    .top { display: flex; flex-direction: column; height: calc(36svh + 68px); min-height: 300px; max-height: 470px; background: var(--navy); }
+    .photo { flex: 1; min-height: 0; background: url('foto/benvenuti.jpg') center 62% / cover no-repeat; }
+    .bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; padding: 0 24px; color: #fff; }
+    .brand { flex: 0 1 250px; min-width: 0; display: flex; align-items: center; min-height: 44px; }
+    .brand img { display: block; width: 100%; height: auto; }
+    .langw { position: relative; flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 8px; font-weight: 500; border-radius: 4px; }
+    .langw:focus-within { outline: 2px solid #fff; }
+    .lang { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
     .lang option { color: var(--ink); background: #fff; }
 
     .wifi { background: var(--navy); color: #fff; padding: 36px 0 44px; }
@@ -108,7 +110,10 @@
 
     @media (min-width: 900px) {
       body { display: grid; grid-template-columns: 1fr minmax(520px, 44%); background: var(--navy); min-height: 100vh; }
-      .top { position: sticky; top: 0; height: 100vh; max-height: none; background-image: url('foto/hero-soggiorno.jpg'); background-position: 38% center; }
+      .top { position: sticky; top: 0; height: 100vh; max-height: none; }
+      .bar { height: 84px; padding: 0 32px; }
+      .brand { flex-basis: 300px; }
+      .photo { background-image: url('foto/hero-soggiorno.jpg'); background-position: 38% center; }
       main { background: var(--ivory); }
       .wifi { padding-top: 64px; }
     }
@@ -118,8 +123,8 @@
 <body>
 <header class="top">
   <div class="bar">
-    <!-- LOGO: quando arriva, sostituire il testo con <img src="..." alt="Domus Briantea"> -->
-    <a class="brand" href="/">Domus Briantea</a>
+    <a class="brand" href="/"><img src="logo-domus-briantea.svg" alt="Domus Briantea" width="1301" height="102" /></a>
+    <div class="langw"><span id="langc" aria-hidden="true">IT</span><svg aria-hidden="true" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
     <select class="lang" id="lang" aria-label="Lingua / Language">
       <option value="it" lang="it">Italiano</option>
       <option value="en" lang="en">English</option>
@@ -127,8 +132,9 @@
       <option value="fr" lang="fr">Français</option>
       <option value="es" lang="es">Español</option>
       <option value="pt" lang="pt">Português</option>
-    </select>
+    </select></div>
   </div>
+  <div class="photo"></div>
 </header>
 
 <main>
@@ -231,6 +237,7 @@
     var t = T[lang];
     document.documentElement.lang = lang;
     $('lang').value = lang;
+    $('langc').textContent = lang.toUpperCase();
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
     if (wifi) $('step3').textContent = t.s3.replace('{n}', wifi.s);
     $('lock').setAttribute('aria-label', t.eye);
