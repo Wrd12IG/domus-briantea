@@ -1,5 +1,242 @@
 const DB_ARTICLES = [
   {
+    "id": "dove-mangiare-seregno",
+    "slug": "dove-mangiare-seregno",
+    "seoTitle": "Dove mangiare a Seregno: colazione, pizza, aperitivo | Domus Briantea",
+    "date": "2026-12-18",
+    "updated": "2026-12-18",
+    "category": {
+      "it": "Turismo",
+      "en": "Tourism",
+      "de": "Tourismus",
+      "fr": "Tourisme",
+      "es": "Turismo",
+      "pt": "Turismo"
+    },
+    "image": "https://images.pexels.com/photos/34052586/pexels-photo-34052586.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "imageAlt": {
+      "it": "Cappuccino e brioche al banco di un bar",
+      "en": "Cappuccino and croissant at a café counter",
+      "de": "Cappuccino und Croissant an einer Bar",
+      "fr": "Cappuccino et croissant au comptoir",
+      "es": "Capuchino y cruasán en la barra de un café",
+      "pt": "Cappuccino e croissant no balcão de um café"
+    },
+    "title": {
+      "it": "Dove mangiare a Seregno: colazione, pranzo, pizza e aperitivo vicino a Domus Briantea",
+      "en": "Where to eat in Seregno: breakfast, lunch, pizza and aperitivo near Domus Briantea",
+      "de": "Essen in Seregno: Frühstück, Mittagessen, Pizza und Aperitivo",
+      "fr": "Où manger à Seregno : petit-déjeuner, déjeuner, pizza et apéritif",
+      "es": "Dónde comer en Seregno: desayuno, almuerzo, pizza y aperitivo",
+      "pt": "Onde comer em Seregno: pequeno-almoço, almoço, pizza e aperitivo"
+    },
+    "excerpt": {
+      "it": "La Pasticceria Pontiggia per la colazione, il Pomiroeu di Giancarlo Morelli, Mangiafuoco, le pizzerie del centro e l'aperitivo ai Vitelloni: indirizzi, siti e minuti a piedi da via Carlini.",
+      "en": "Breakfast at Pasticceria Pontiggia, Giancarlo Morelli's Pomiroeu, Mangiafuoco, pizzerias and aperitivo at the Vitelloni: addresses, websites and walking times.",
+      "de": "Frühstück, Restaurants, Pizzerien und Aperitivo in Seregno: Adressen, Websites und Gehzeiten.",
+      "fr": "Petit-déjeuner, restaurants, pizzerias et apéritif à Seregno : adresses, sites et temps à pied.",
+      "es": "Desayuno, restaurantes, pizzerías y aperitivo en Seregno: direcciones, webs y minutos a pie.",
+      "pt": "Pequeno-almoço, restaurantes, pizzarias e aperitivo em Seregno: moradas, sites e minutos a pé."
+    },
+    "body": {
+      "it": "<p><strong>In breve:</strong> da Domus Briantea, in via Francesco Carlini 37, il centro di Seregno si gira a piedi. In meno di cinque minuti si arriva alla pasticceria per la colazione, all'osteria per l'aperitivo e al ristorante dello chef Giancarlo Morelli; le pizzerie più conosciute stanno tra i 5 e i 15 minuti. Qui trovi i locali che consigliamo ai nostri ospiti, ognuno con indirizzo e sito ufficiale quando c'è.</p><h2>Colazione</h2><p><strong>Pasticceria Pontiggia</strong> (via Giuseppe Verdi 37, 20831 Seregno) è la pasticceria di famiglia aperta da Flavio Pontiggia nel 1976: brioches artigianali, torte, mignon e, a Natale, panettoni fatti in laboratorio. È a circa 5 minuti a piedi. Orari dal sito: lunedì 7:30–12:30; da martedì a venerdì 7:30–19:30; sabato e domenica 7:30–12:30 e 15:00–19:30. Sito: <a href=\"https://pasticceriapontiggia.it/\" target=\"_blank\" rel=\"noopener\">pasticceriapontiggia.it</a>.</p><p><strong>La Rosetta Pasticceria Cioccolateria</strong> (via alla Chiesa 5, 20831 Seregno), a circa 6 minuti, è a due passi dalla basilica di San Giuseppe: utile se esci presto e vuoi un cappuccino in centro.</p><p><strong>Caffetteria Belle Epoque</strong> (via Cavour 41, 20831 Seregno), a circa 8 minuti, è un'altra scelta per la colazione seduti.</p><h2>Pranzo e cena</h2><p><strong>Pomiroeu</strong> (via Giuseppe Garibaldi 37, 20831 Seregno) è il ristorante dello chef <strong>Giancarlo Morelli</strong>, aperto nel 1993 in una corte ottocentesca del centro storico; il nome in dialetto significa «pometo». Cucina creativa, segnalato dalla Guida Michelin: è il posto per una cena importante. È a circa 3 minuti a piedi. Sito: <a href=\"https://www.pomiroeu.com/\" target=\"_blank\" rel=\"noopener\">pomiroeu.com</a>.</p><p><strong>Mangiafuoco Ristorante</strong> (via Giuseppe Parini 56, 20831 Seregno) è una braceria: carne alla brace e carta dei vini. Dal lunedì al venerdì a mezzogiorno c'è il business lunch, comodo per chi è a Seregno per lavoro. È a circa 12 minuti a piedi. Sito e prenotazioni: <a href=\"https://mangiafuocoristorante.it/\" target=\"_blank\" rel=\"noopener\">mangiafuocoristorante.it</a>.</p><h2>Pizzerie in centro</h2><ul><li><strong>Fine Pizza</strong> (via Umberto I 59, 20831 Seregno): la più vicina, a circa 5 minuti a piedi, con impasto senza glutine su richiesta. Sito: <a href=\"https://www.finepizza.it/\" target=\"_blank\" rel=\"noopener\">finepizza.it</a>.</li><li><strong>Bolle</strong> (corso Giacomo Matteotti 44, 20831 Seregno): la «pizzeria in cantina», con sedi a Seregno e Monza, a circa 11 minuti. Sito: <a href=\"https://pizzeriabolle.com/\" target=\"_blank\" rel=\"noopener\">pizzeriabolle.com</a>.</li><li><strong>Pizzeria Napoletana Biagio</strong> (via San Benedetto 33, 20831 Seregno): pizza napoletana, calzoni, panuozzi e fritti; aperta tutti i giorni a pranzo e a cena. A circa 15 minuti. Sito: <a href=\"https://pizzerianapoletanabiagio.it/\" target=\"_blank\" rel=\"noopener\">pizzerianapoletanabiagio.it</a>.</li></ul><h2>Aperitivo</h2><p><strong>Osteria dei Vitelloni</strong> (via Giuseppe Garibaldi 25, 20831 Seregno), a circa 4 minuti, è bistrot, enoteca e cocktail bar nel centro storico: cocktail della casa ispirati ai film di Fellini, oltre 100 etichette di vino e piatti con prodotti del territorio. Apre la sera. Sito: <a href=\"https://osteriadeivitelloni.it/\" target=\"_blank\" rel=\"noopener\">osteriadeivitelloni.it</a>.</p><p><strong>Enoteca Anima e Vino</strong> (piazza Caprera 1, 20831 Seregno), a circa 3 minuti, è un'enoteca con caffetteria sulla piazza dietro via Garibaldi.</p><p>Anche la <strong>Pasticceria Pontiggia</strong> fa l'aperitivo: salatini di sfoglia, pizzette, tartine e cocktail al banco.</p><h2>Indirizzi utili</h2><ul><li><strong>Pasticceria Pontiggia</strong> — Via Giuseppe Verdi 37, 20831 Seregno (MB) — <a href=\"https://pasticceriapontiggia.it/\" target=\"_blank\" rel=\"noopener\">pasticceriapontiggia.it</a></li><li><strong>La Rosetta Pasticceria Cioccolateria</strong> — Via alla Chiesa 5, 20831 Seregno (MB)</li><li><strong>Caffetteria Belle Epoque</strong> — Via Cavour 41, 20831 Seregno (MB)</li><li><strong>Pomiroeu</strong> — Via Giuseppe Garibaldi 37, 20831 Seregno (MB) — <a href=\"https://www.pomiroeu.com/\" target=\"_blank\" rel=\"noopener\">pomiroeu.com</a></li><li><strong>Mangiafuoco Ristorante</strong> — Via Giuseppe Parini 56, 20831 Seregno (MB) — <a href=\"https://mangiafuocoristorante.it/\" target=\"_blank\" rel=\"noopener\">mangiafuocoristorante.it</a></li><li><strong>Fine Pizza</strong> — Via Umberto I 59, 20831 Seregno (MB) — <a href=\"https://www.finepizza.it/\" target=\"_blank\" rel=\"noopener\">finepizza.it</a></li><li><strong>Bolle Pizzeria</strong> — Corso Giacomo Matteotti 44, 20831 Seregno (MB) — <a href=\"https://pizzeriabolle.com/\" target=\"_blank\" rel=\"noopener\">pizzeriabolle.com</a></li><li><strong>Pizzeria Napoletana Biagio</strong> — Via San Benedetto 33, 20831 Seregno (MB) — <a href=\"https://pizzerianapoletanabiagio.it/\" target=\"_blank\" rel=\"noopener\">pizzerianapoletanabiagio.it</a></li><li><strong>Osteria dei Vitelloni</strong> — Via Giuseppe Garibaldi 25, 20831 Seregno (MB) — <a href=\"https://osteriadeivitelloni.it/\" target=\"_blank\" rel=\"noopener\">osteriadeivitelloni.it</a></li><li><strong>Enoteca Anima e Vino</strong> — Piazza Caprera 1, 20831 Seregno (MB)</li><li><strong>Dove dormire: Domus Briantea</strong> — Via Francesco Carlini 37, 20831 Seregno (MB) — <a href=\"https://domusbriantea.com/\">domusbriantea.com</a></li></ul><p>I tempi a piedi sono calcolati da via Francesco Carlini 37. Orari e giorni di chiusura possono cambiare: controlla sempre il sito del locale o chiama prima di andare.</p><h2>Domande frequenti</h2><p><strong>Dove fare colazione a Seregno vicino al centro?</strong><br>Alla Pasticceria Pontiggia in via Giuseppe Verdi 37, aperta dal 1976, a circa 5 minuti a piedi da via Carlini. Il lunedì è aperta solo al mattino. In centro c'è anche La Rosetta, pasticceria e cioccolateria in via alla Chiesa 5.</p><p><strong>Qual è il ristorante più rinomato di Seregno?</strong><br>Il Pomiroeu dello chef Giancarlo Morelli, in via Giuseppe Garibaldi 37: cucina creativa, segnalato dalla Guida Michelin. Conviene prenotare.</p><p><strong>Dove mangiare una pizza nel centro di Seregno?</strong><br>Fine Pizza in via Umberto I 59, a 5 minuti a piedi; Bolle in corso Giacomo Matteotti 44; la Pizzeria Napoletana Biagio in via San Benedetto 33, aperta tutti i giorni a pranzo e a cena.</p><p><strong>Dove fare aperitivo a Seregno?</strong><br>All'Osteria dei Vitelloni in via Giuseppe Garibaldi 25, con cocktail e oltre 100 etichette di vino, oppure all'Enoteca Anima e Vino in piazza Caprera 1. Anche la Pasticceria Pontiggia prepara l'aperitivo con salatini e cocktail.</p>"
+    },
+    "faq": [
+      [
+        "Dove fare colazione a Seregno vicino al centro?",
+        "Alla Pasticceria Pontiggia in via Giuseppe Verdi 37, aperta dal 1976, a circa 5 minuti a piedi da via Carlini. Il lunedì è aperta solo al mattino. In centro c'è anche La Rosetta, pasticceria e cioccolateria in via alla Chiesa 5."
+      ],
+      [
+        "Qual è il ristorante più rinomato di Seregno?",
+        "Il Pomiroeu dello chef Giancarlo Morelli, in via Giuseppe Garibaldi 37: cucina creativa, segnalato dalla Guida Michelin. Conviene prenotare."
+      ],
+      [
+        "Dove mangiare una pizza nel centro di Seregno?",
+        "Fine Pizza in via Umberto I 59, a 5 minuti a piedi; Bolle in corso Giacomo Matteotti 44; la Pizzeria Napoletana Biagio in via San Benedetto 33, aperta tutti i giorni a pranzo e a cena."
+      ],
+      [
+        "Dove fare aperitivo a Seregno?",
+        "All'Osteria dei Vitelloni in via Giuseppe Garibaldi 25, con cocktail e oltre 100 etichette di vino, oppure all'Enoteca Anima e Vino in piazza Caprera 1. Anche la Pasticceria Pontiggia prepara l'aperitivo con salatini e cocktail."
+      ]
+    ],
+    "ld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Dove mangiare a Seregno vicino a Domus Briantea",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Bakery",
+              "name": "Pasticceria Pontiggia",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Giuseppe Verdi 37",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://pasticceriapontiggia.it/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Bakery",
+              "name": "La Rosetta Pasticceria Cioccolateria",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via alla Chiesa 5",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "CafeOrCoffeeShop",
+              "name": "Caffetteria Belle Epoque",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Cavour 41",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Restaurant",
+              "name": "Pomiroeu",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Giuseppe Garibaldi 37",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://www.pomiroeu.com/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Restaurant",
+              "name": "Mangiafuoco Ristorante",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Giuseppe Parini 56",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://mangiafuocoristorante.it/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "Restaurant",
+              "name": "Fine Pizza",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Umberto I 59",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://www.finepizza.it/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "Restaurant",
+              "name": "Bolle Pizzeria",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Corso Giacomo Matteotti 44",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://pizzeriabolle.com/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "Restaurant",
+              "name": "Pizzeria Napoletana Biagio",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via San Benedetto 33",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://pizzerianapoletanabiagio.it/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "BarOrPub",
+              "name": "Osteria dei Vitelloni",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Via Giuseppe Garibaldi 25",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              },
+              "url": "https://osteriadeivitelloni.it/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "BarOrPub",
+              "name": "Enoteca Anima e Vino",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Piazza Caprera 1",
+                "addressLocality": "Seregno",
+                "postalCode": "20831",
+                "addressRegion": "MB",
+                "addressCountry": "IT"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "mercatini-natale-seregno-brianza",
     "slug": "mercatini-natale-seregno-brianza",
     "date": "2026-12-09",
