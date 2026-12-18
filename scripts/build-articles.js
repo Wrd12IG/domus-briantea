@@ -35,6 +35,8 @@ for (const a of ctx.A) {
     '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(([q, r]) => ({
       '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } }))
   });
+  // Dati strutturati aggiuntivi dell'articolo (es. TouristTrip per gli itinerari)
+  if (a.ld) ld.push(...a.ld);
   const head = `<title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${url}" />
@@ -54,7 +56,7 @@ for (const a of ctx.A) {
     .replace('<article id="article-state" style="display: none;">', '<article id="article-state">')
     .replace('<span class="article-cat" id="art-cat"></span>', `<span class="article-cat" id="art-cat">${esc(a.category.it)}</span>`)
     .replace('<h1 class="article-title" id="art-title"></h1>', `<h1 class="article-title" id="art-title">${esc(title)}</h1>`)
-    .replace('<div class="article-meta" id="art-date"></div>', `<div class="article-meta" id="art-date"><time datetime="${a.date}">${fmtDate(a.date)}</time></div>`)
+    .replace('<div class="article-meta" id="art-date"></div>', `<div class="article-meta" id="art-date"><time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated ? ` · Aggiornato il <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</div>`)
     .replace('<img id="art-img" src="" alt="" />', `<img id="art-img" src="${a.image}" alt="${esc(a.imageAlt.it)}" />`)
     .replace('<div class="article-body" id="art-body"></div>', `<div class="article-body" id="art-body">${a.body.it}</div>`)
     .replace("const id = params.get('id');", `const id = '${a.id}';`)

@@ -398,14 +398,102 @@ const DB_ARTICLES = [
   {
     id: 'milano-duomo-day-trip',
     slug: 'milano-day-trip-dalla-brianza',
-    seoTitle: "Milano in un giorno dalla Brianza | Domus Briantea",
+    seoTitle: "Milano in un giorno da Seregno: itinerario | Domus Briantea",
     date: '2025-06-10',
+    updated: '2026-12-18',
     category: { it:'Destinazioni', en:'Destinations', de:'Reiseziele', fr:'Destinations', es:'Destinos', pt:'Destinos' },
     image: 'foto/luoghi/milan_duomo.jpg',
-    imageAlt: { it:'Duomo di Milano al tramonto', en:'Milan Cathedral at sunset', de:'Mailänder Dom bei Sonnenuntergang', fr:'Cathédrale de Milan au coucher du soleil', es:'Catedral de Milán al atardecer', pt:'Catedral de Milão ao pôr do sol' },
-    title: { it:'Milano in un giorno: il day trip perfetto dalla Brianza', en:'Milan in a day: the perfect day trip from Brianza', de:'Mailand an einem Tag: der perfekte Tagesausflug von der Brianza', fr:'Milan en un jour : le day trip parfait depuis la Brianza', es:'Milán en un día: la excursión perfecta desde Brianza', pt:'Milão num dia: a excursão perfeita a partir da Brianza' },
-    excerpt: { it:'25 minuti di treno e sei nel cuore di Milano. Un itinerario intelligente per chi soggiorna in Brianza e vuole esplorare la metropoli.', en:'25 minutes by train and you\'re in the heart of Milan. A smart itinerary for those staying in Brianza who want to explore the city.', de:'25 Minuten mit dem Zug ins Herz von Mailand. Ein cleveres Reiseprogramm.', fr:'25 minutes de train et vous êtes au cœur de Milan.', es:'25 minutos en tren y estás en el corazón de Milán.', pt:'25 minutos de comboio e estás no coração de Milão.' },
-    body: { it:'<p>Milano è a portata di treno dalla Brianza. Chi soggiorna a Domus Briantea può raggiungere la stazione Centrale o Garibaldi in meno di 30 minuti, senza affrontare il traffico e senza pagare il parcheggio in centro.</p><h2>Itinerario consigliato</h2><p><strong>Mattina:</strong> Duomo, Galleria Vittorio Emanuele II, Piazza della Scala. <strong>Pranzo:</strong> Navigli o Brera. <strong>Pomeriggio:</strong> Pinacoteca di Brera o shopping in Via Montenapoleone. <strong>Sera:</strong> Aperitivo in Porta Nuova, poi treno di rientro.</p><h2>Come muoversi</h2><p>Treno da Seregno: linea S11, frequenza ogni 30 minuti, arrivo a Milano Porta Garibaldi. Metro da lì per qualsiasi punto della città.</p>', en:'<p>Milan is a train ride away from Brianza. Guests at Domus Briantea can reach Central or Garibaldi station in under 30 minutes.</p><h2>Suggested itinerary</h2><p><strong>Morning:</strong> Duomo, Galleria, Piazza della Scala. <strong>Lunch:</strong> Navigli or Brera. <strong>Afternoon:</strong> Pinacoteca di Brera or Via Montenapoleone shopping. <strong>Evening:</strong> Aperitivo in Porta Nuova.</p>', de:'<p>Mailand ist eine Zugfahrt von der Brianza entfernt. Gäste der Domus Briantea erreichen den Hauptbahnhof in unter 30 Minuten.</p>', fr:'<p>Milan est à un trajet de train de la Brianza. Les hôtes de Domus Briantea atteignent la gare Centrale en moins de 30 minutes.</p>', es:'<p>Milán está a un trayecto en tren desde Brianza. Los huéspedes de Domus Briantea alcanzan la estación Central en menos de 30 minutos.</p>', pt:'<p>Milão está a um percurso de comboio da Brianza. Os hóspedes da Domus Briantea chegam à estação Central em menos de 30 minutos.</p>' }
+    imageAlt: { it:'Il Duomo di Milano al tramonto', en:'Milan Cathedral at sunset', de:'Mailänder Dom bei Sonnenuntergang', fr:'Cathédrale de Milan au coucher du soleil', es:'Catedral de Milán al atardecer', pt:'Catedral de Milão ao pôr do sol' },
+    title: { it:'Milano in un giorno dalla Brianza: treni da Seregno e itinerario a piedi', en:'Milan in a day from Brianza: trains from Seregno and a walking itinerary', de:'Mailand an einem Tag von der Brianza: Züge ab Seregno und Rundgang zu Fuß', fr:'Milan en un jour depuis la Brianza : trains depuis Seregno et itinéraire à pied', es:'Milán en un día desde Brianza: trenes desde Seregno e itinerario a pie', pt:'Milão num dia a partir da Brianza: comboios de Seregno e roteiro a pé' },
+    excerpt: { it:'Da Seregno a Milano Porta Garibaldi in circa 30 minuti con la S11. Itinerario a piedi da Porta Nuova al Duomo, Navigli la sera, biglietti e orari.', en:'From Seregno to Milano Porta Garibaldi in about 30 minutes on the S11. A walking route from Porta Nuova to the Duomo, the Navigli in the evening, tickets and timetables.', de:'Von Seregno nach Mailand Porta Garibaldi in etwa 30 Minuten mit der S11.', fr:'De Seregno à Milan Porta Garibaldi en 30 minutes environ avec la S11.', es:'De Seregno a Milán Porta Garibaldi en unos 30 minutos con la S11.', pt:'De Seregno a Milão Porta Garibaldi em cerca de 30 minutos com a S11.' },
+    body: {
+      it:'<p><strong>In breve:</strong> da Domus Briantea, in via Francesco Carlini 37 a Seregno, la stazione è a circa 850 metri (10–12 minuti a piedi). Con il treno suburbano <strong>S11</strong> si arriva a <strong>Milano Porta Garibaldi in circa 30 minuti</strong>. Da lì il giro più comodo si fa quasi tutto a piedi: Porta Nuova, Brera, la Scala, la Galleria e il Duomo, poi metro fino ai Navigli per la sera. Niente auto, niente Area C, niente parcheggio in centro.</p>'
+        + '<h2>Come arrivare a Milano da Seregno in treno</h2>'
+        + '<ul><li><strong>S11 Seregno → Milano Porta Garibaldi</strong>: circa 30 minuti, con fermate a Desio, Lissone, Monza e Sesto San Giovanni. Nei giorni feriali passa ogni 30 minuti; nei festivi la frequenza scende a un treno all\'ora.</li>'
+        + '<li><strong>RE80 Seregno → Milano Centrale</strong>: il RegioExpress TILO che arriva da Como e dal Canton Ticino, circa una corsa all\'ora. Comodo se devi prendere un Frecciarossa o andare verso la zona di Centrale.</li>'
+        + '<li><strong>Il rientro</strong>: dopo le 23 le corse per Seregno si diradano. Prima di sederti a cena controlla l\'ultimo treno sull\'app Trenord, che mostra anche ritardi e cancellazioni in tempo reale.</li></ul>'
+        + '<h2>Quale biglietto comprare</h2>'
+        + '<p>Seregno è nella <strong>zona Mi6</strong> del sistema tariffario integrato STIBM di Milano e Monza-Brianza. Con un unico biglietto <strong>Mi1–Mi6</strong> viaggi sul treno e anche su metro, tram e bus di Milano, entro la durata di validità del biglietto. Per una giornata intera di spostamenti conviene il <strong>giornaliero STIBM Mi1–Mi6</strong>: copre andata, ritorno e tutte le corse in città. I biglietti STIBM valgono solo in seconda classe; i prezzi aggiornati sono su trenord.it e sull\'app Trenord.</p>'
+        + '<p>Se invece hai già il biglietto del treno e ti serve solo la metro, il biglietto urbano ATM costa 2,20 € e vale 90 minuti; il giornaliero urbano costa 7,60 €.</p>'
+        + '<h2>Itinerario a piedi: da Porta Garibaldi al Duomo</h2>'
+        + '<p>Sono circa 2,5 km in piano, una mattinata con calma e qualche sosta.</p>'
+        + '<ul><li><strong>Porta Nuova e piazza Gae Aulenti</strong>: appena fuori dalla stazione, tra i grattacieli e il Bosco Verticale, il volto contemporaneo di Milano.</li>'
+        + '<li><strong>Corso Como e corso Garibaldi</strong>: si scende verso il centro tra negozi e caffè fino al quartiere di Brera.</li>'
+        + '<li><strong>Brera</strong>: vie lastricate, botteghe e la <strong>Pinacoteca di Brera</strong> in via Brera 28, con Raffaello, Mantegna, Caravaggio e Hayez. È chiusa il lunedì; la prenotazione si fa su brerabooking.org.</li>'
+        + '<li><strong>Teatro alla Scala</strong>: la piazza con il monumento a Leonardo e il teatro d\'opera più famoso del mondo.</li>'
+        + '<li><strong>Galleria Vittorio Emanuele II</strong>: il passaggio coperto in ferro e vetro che collega la Scala al Duomo.</li>'
+        + '<li><strong>Duomo di Milano</strong>: l\'interno e, soprattutto, le <strong>terrazze</strong> tra le guglie. I biglietti si comprano sul sito ufficiale del Duomo; per entrare servono spalle e gambe coperte.</li></ul>'
+        + '<h2>Il pomeriggio: tre alternative</h2>'
+        + '<ul><li><strong>L\'Ultima Cena di Leonardo</strong> al Cenacolo Vinciano, in piazza Santa Maria delle Grazie: prenotazione sempre obbligatoria e biglietto nominativo, chiuso il lunedì. I posti finiscono settimane prima, quindi prenota appena hai le date del soggiorno.</li>'
+        + '<li><strong>Castello Sforzesco e Parco Sempione</strong>: a 10–15 minuti a piedi dalla Scala. I cortili del castello sono a ingresso libero, i musei (con la Pietà Rondanini di Michelangelo) a pagamento.</li>'
+        + '<li><strong>Shopping nel Quadrilatero della moda</strong>: via Montenapoleone, via della Spiga e dintorni, a pochi passi dalla Galleria.</li></ul>'
+        + '<h2>La sera: aperitivo sui Navigli</h2>'
+        + '<p>Dal Duomo ai Navigli si va in metro (M1 fino a Cadorna, poi M2 fino a Porta Genova) oppure a piedi in circa 25 minuti lungo via Torino e corso di Porta Ticinese, passando per le Colonne di San Lorenzo. Lungo il Naviglio Grande, tra il Vicolo dei Lavandai e i locali sull\'acqua, si fa l\'aperitivo milanese. Per tornare, la M2 da Porta Genova porta direttamente a Porta Garibaldi, dove riprendi la S11 per Seregno.</p>'
+        + '<h2>Consigli pratici</h2>'
+        + '<ul><li><strong>Evita il lunedì</strong> se vuoi vedere musei: Cenacolo, Pinacoteca di Brera e musei del Castello sono chiusi.</li>'
+        + '<li><strong>Prima domenica del mese</strong>: nei musei statali come Brera e il Cenacolo l\'ingresso è gratuito, ma va comunque prenotato.</li>'
+        + '<li><strong>Se piove</strong>: Galleria, Duomo, Pinacoteca e il Museo del Novecento in piazza del Duomo sono tutti al coperto e vicini tra loro.</li>'
+        + '<li><strong>In auto non conviene</strong>: nei giorni feriali il centro è dentro l\'Area C a pagamento e i parcheggi sono cari. Il treno è più rapido e senza stress.</li>'
+        + '<li><strong>Grandi eventi</strong>: durante <a href="fuorisalone-2027-milano-design-week.html">Fuorisalone</a> e <a href="milano-fashion-week-donna-2027.html">Fashion Week</a> la città è piena; dormire in Brianza e muoversi in treno ti fa risparmiare.</li></ul>'
+        + '<h2>Perché partire dalla Brianza</h2>'
+        + '<p>Dormire a Seregno significa avere Milano a mezz\'ora e la sera rientrare in una zona tranquilla, con parcheggio gratuito in strada e prezzi lontani da quelli degli hotel milanesi. Domus Briantea è un bilocale per massimo 4 ospiti con cucina attrezzata, Wi-Fi gratuito, lavatrice e asciugatrice. Se non vuoi usare il treno, su richiesta organizziamo un transfer con il nostro servizio NCC. Gli altri giorni puoi dedicarli a <a href="monza-villa-reale-parco.html">Monza e la Villa Reale</a>, al <a href="lago-di-como-guida-completa.html">lago di Como</a> o al <a href="lago-di-lecco-weekend.html">lago di Lecco</a>.</p>'
+        + '<p><strong>Hai già le date?</strong> <a href="index.html#disponibilita">Controlla se il bilocale è libero</a>: rispondiamo entro 2 ore. Per altre idee c\'è la pagina <a href="per-turismo.html">Turismo in Brianza</a> e il <a href="eventi.html">calendario eventi 2027</a>.</p>'
+        + '<h2>Domande frequenti</h2>'
+        + '<p><strong>Quanto ci vuole da Seregno a Milano in treno?</strong><br>Circa 30 minuti con la S11 fino a Milano Porta Garibaldi. C\'è anche il RegioExpress RE80, circa una volta all\'ora, che arriva a Milano Centrale.</p>'
+        + '<p><strong>Ogni quanto passa il treno da Seregno per Milano?</strong><br>La S11 passa ogni 30 minuti nei giorni feriali e una volta all\'ora nei festivi. Gli orari aggiornati sono sull\'app Trenord.</p>'
+        + '<p><strong>Che biglietto serve per andare da Seregno a Milano e usare la metro?</strong><br>Un biglietto integrato STIBM Mi1–Mi6, perché Seregno è in zona Mi6: vale sul treno e su metro, tram e bus di Milano entro la sua validità. Per tutto il giorno conviene il giornaliero Mi1–Mi6.</p>'
+        + '<p><strong>Quanto dista la stazione di Seregno da Domus Briantea?</strong><br>Circa 850 metri, 10–12 minuti a piedi da via Francesco Carlini 37.</p>'
+        + '<p><strong>Si riesce a vedere l\'Ultima Cena in giornata?</strong><br>Sì, ma solo con prenotazione obbligatoria fatta in anticipo: il Cenacolo Vinciano è chiuso il lunedì e i posti si esauriscono settimane prima.</p>'
+        + '<p><strong>Conviene andare a Milano in auto dalla Brianza?</strong><br>Di solito no: nei giorni feriali il centro è in Area C a pagamento e i parcheggi costano. In treno da Seregno si arriva in mezz\'ora.</p>',
+      en:'<p><strong>In short:</strong> Domus Briantea, at Via Francesco Carlini 37 in Seregno, is about 850 metres (a 10–12 minute walk) from the station. The <strong>S11</strong> suburban train reaches <strong>Milano Porta Garibaldi in about 30 minutes</strong>. From there the easiest route is almost all on foot: Porta Nuova, Brera, La Scala, the Galleria and the Duomo, then the metro to the Navigli for the evening. No car, no Area C charge, no parking in the centre.</p>'
+        + '<h2>Getting to Milan from Seregno by train</h2>'
+        + '<ul><li><strong>S11 Seregno → Milano Porta Garibaldi</strong>: about 30 minutes, stopping at Desio, Lissone, Monza and Sesto San Giovanni. Every 30 minutes on weekdays, hourly on public holidays.</li>'
+        + '<li><strong>RE80 Seregno → Milano Centrale</strong>: the TILO RegioExpress from Como and Ticino, roughly once an hour.</li>'
+        + '<li><strong>Coming back</strong>: after 11 pm trains to Seregno thin out, so check the last one on the Trenord app before dinner.</li></ul>'
+        + '<h2>Which ticket to buy</h2>'
+        + '<p>Seregno is in <strong>zone Mi6</strong> of the STIBM integrated fare system. One <strong>Mi1–Mi6</strong> ticket covers the train plus Milan\'s metro, trams and buses within its validity. For a full day, the <strong>STIBM Mi1–Mi6 daily ticket</strong> is the best choice. STIBM tickets are valid in second class only; current prices are on trenord.it. A Milan-only ATM ticket costs €2.20 and lasts 90 minutes; the urban day ticket is €7.60.</p>'
+        + '<h2>Walking route: Porta Garibaldi to the Duomo</h2>'
+        + '<ul><li><strong>Porta Nuova and Piazza Gae Aulenti</strong>, with the Bosco Verticale towers.</li>'
+        + '<li><strong>Corso Como and Corso Garibaldi</strong> down to Brera.</li>'
+        + '<li><strong>Brera</strong> and the <strong>Pinacoteca di Brera</strong> (closed on Mondays, book on brerabooking.org).</li>'
+        + '<li><strong>La Scala</strong>, then the <strong>Galleria Vittorio Emanuele II</strong>.</li>'
+        + '<li><strong>Milan Cathedral</strong> and its rooftop terraces; shoulders and knees must be covered.</li></ul>'
+        + '<h2>Afternoon options</h2>'
+        + '<ul><li><strong>Leonardo\'s Last Supper</strong>: booking always required, closed on Mondays, book weeks ahead.</li>'
+        + '<li><strong>Sforza Castle and Parco Sempione</strong>: the courtyards are free.</li>'
+        + '<li><strong>Shopping</strong> on Via Montenapoleone and Via della Spiga.</li></ul>'
+        + '<h2>Evening on the Navigli</h2>'
+        + '<p>Take the metro (M1 to Cadorna, then M2 to Porta Genova) or walk 25 minutes via Corso di Porta Ticinese and the Colonne di San Lorenzo. The M2 from Porta Genova runs straight back to Porta Garibaldi for the S11 to Seregno.</p>'
+        + '<p><strong>Got your dates?</strong> <a href="index.html#disponibilita">Check availability</a>: we reply within 2 hours. On request we can also arrange a private driver (NCC) transfer.</p>'
+        + '<h2>FAQ</h2>'
+        + '<p><strong>How long is the train from Seregno to Milan?</strong><br>About 30 minutes on the S11 to Porta Garibaldi.</p>'
+        + '<p><strong>Which ticket covers the train and the metro?</strong><br>An STIBM Mi1–Mi6 ticket, or the Mi1–Mi6 daily ticket for a full day.</p>'
+        + '<p><strong>How far is Seregno station from Domus Briantea?</strong><br>About 850 metres, a 10–12 minute walk.</p>',
+      de:'<p>Von Domus Briantea in Seregno sind es rund 850 Meter bis zum Bahnhof. Die S11 erreicht Mailand Porta Garibaldi in etwa 30 Minuten, werktags alle 30 Minuten. Von dort geht es zu Fuß über Brera und die Scala zum Dom.</p>',
+      fr:'<p>Domus Briantea, à Seregno, est à environ 850 mètres de la gare. La S11 rejoint Milan Porta Garibaldi en 30 minutes environ, toutes les 30 minutes en semaine. Ensuite, à pied par Brera et la Scala jusqu\'au Duomo.</p>',
+      es:'<p>Domus Briantea, en Seregno, está a unos 850 metros de la estación. La S11 llega a Milán Porta Garibaldi en unos 30 minutos, cada 30 minutos los días laborables. Desde allí, a pie por Brera y la Scala hasta el Duomo.</p>',
+      pt:'<p>A Domus Briantea, em Seregno, fica a cerca de 850 metros da estação. A S11 chega a Milão Porta Garibaldi em cerca de 30 minutos, a cada 30 minutos nos dias úteis. Daí, a pé por Brera e pelo Scala até ao Duomo.</p>'
+    },
+    faq: [
+      ['Quanto ci vuole da Seregno a Milano in treno?', 'Circa 30 minuti con la S11 fino a Milano Porta Garibaldi. C\'è anche il RegioExpress RE80, circa una volta all\'ora, che arriva a Milano Centrale.'],
+      ['Ogni quanto passa il treno da Seregno per Milano?', 'La S11 passa ogni 30 minuti nei giorni feriali e una volta all\'ora nei festivi. Gli orari aggiornati sono sull\'app Trenord.'],
+      ['Che biglietto serve per andare da Seregno a Milano e usare la metro?', 'Un biglietto integrato STIBM Mi1–Mi6, perché Seregno è in zona Mi6: vale sul treno e su metro, tram e bus di Milano entro la sua validità. Per tutto il giorno conviene il giornaliero Mi1–Mi6.'],
+      ['Quanto dista la stazione di Seregno da Domus Briantea?', 'Circa 850 metri, 10–12 minuti a piedi da via Francesco Carlini 37.'],
+      ['Si riesce a vedere l\'Ultima Cena in giornata?', 'Sì, ma solo con prenotazione obbligatoria fatta in anticipo: il Cenacolo Vinciano è chiuso il lunedì e i posti si esauriscono settimane prima.'],
+      ['Conviene andare a Milano in auto dalla Brianza?', 'Di solito no: nei giorni feriali il centro è in Area C a pagamento e i parcheggi costano. In treno da Seregno si arriva in mezz\'ora.']
+    ],
+    ld: [{
+      '@context': 'https://schema.org', '@type': 'TouristTrip',
+      name: 'Milano in un giorno da Seregno', inLanguage: 'it-IT',
+      description: 'Gita in giornata a Milano partendo da Seregno in treno S11: Porta Nuova, Brera, Scala, Galleria, Duomo e Navigli.',
+      touristType: ['Coppie', 'Famiglie', 'Viaggiatori in Brianza'],
+      provider: { '@type': 'LodgingBusiness', name: 'Domus Briantea', url: 'https://domusbriantea.com/', telephone: '+39 331 1219005',
+        address: { '@type': 'PostalAddress', streetAddress: 'Via Francesco Carlini 37', postalCode: '20831', addressLocality: 'Seregno', addressRegion: 'MB', addressCountry: 'IT' } },
+      itinerary: { '@type': 'ItemList', itemListElement: [
+        'Stazione di Seregno', 'Milano Porta Garibaldi', 'Piazza Gae Aulenti', 'Brera e Pinacoteca di Brera', 'Teatro alla Scala',
+        'Galleria Vittorio Emanuele II', 'Duomo di Milano', 'Navigli'
+      ].map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: n } })) }
+    }]
   },
   {
     id: 'lecco-lago-weekend',
