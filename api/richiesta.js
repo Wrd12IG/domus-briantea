@@ -220,7 +220,7 @@ function readConfirm(c) {
     const checkout = oneLine(c.checkout, 10);
     if (!DATE_RE.test(checkin) || !DATE_RE.test(checkout)) return null;
     const nights = Math.round((Date.parse(checkout) - Date.parse(checkin)) / 86400000);
-    if (!(nights >= 1 && nights <= 365)) return null;
+    if (!(nights >= 2 && nights <= 365)) return null;   // soggiorno minimo 2 notti
     const guests = parseInt(c.guests, 10);
     const time = oneLine(c.time, 20);
     Object.assign(out, {

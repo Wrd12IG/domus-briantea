@@ -7,12 +7,12 @@
   const inCi = $('checkin'), inCo = $('checkout'), val = $('hero-dates-val'), hint = $('hp-hint');
 
   const T = {
-    it: { ph: 'Scegli arrivo e partenza', n: ['notte', 'notti'], occ: 'Occupato', h1: 'Scegli il giorno di arrivo', h2: 'Ora il giorno di partenza', clear: 'Cancella', done: 'Fatto' },
-    en: { ph: 'Choose check-in and check-out', n: ['night', 'nights'], occ: 'Booked', h1: 'Choose your arrival day', h2: 'Now your departure day', clear: 'Clear', done: 'Done' },
-    de: { ph: 'Anreise und Abreise wählen', n: ['Nacht', 'Nächte'], occ: 'Belegt', h1: 'Anreisetag wählen', h2: 'Jetzt den Abreisetag', clear: 'Löschen', done: 'Fertig' },
-    fr: { ph: 'Choisissez arrivée et départ', n: ['nuit', 'nuits'], occ: 'Occupé', h1: "Choisissez le jour d'arrivée", h2: 'Puis le jour de départ', clear: 'Effacer', done: 'OK' },
-    es: { ph: 'Elige llegada y salida', n: ['noche', 'noches'], occ: 'Ocupado', h1: 'Elige el día de llegada', h2: 'Ahora el día de salida', clear: 'Borrar', done: 'Listo' },
-    pt: { ph: 'Escolha chegada e partida', n: ['noite', 'noites'], occ: 'Ocupado', h1: 'Escolha o dia de chegada', h2: 'Agora o dia de partida', clear: 'Limpar', done: 'Pronto' }
+    it: { ph: 'Scegli arrivo e partenza', n: ['notte', 'notti'], occ: 'Occupato', h1: 'Scegli il giorno di arrivo', h2: 'Ora il giorno di partenza', min: 'Minimo 2 notti', clear: 'Cancella', done: 'Fatto' },
+    en: { ph: 'Choose check-in and check-out', n: ['night', 'nights'], occ: 'Booked', h1: 'Choose your arrival day', h2: 'Now your departure day', min: 'Minimum 2 nights', clear: 'Clear', done: 'Done' },
+    de: { ph: 'Anreise und Abreise wählen', n: ['Nacht', 'Nächte'], occ: 'Belegt', h1: 'Anreisetag wählen', h2: 'Jetzt den Abreisetag', min: 'Mindestens 2 Nächte', clear: 'Löschen', done: 'Fertig' },
+    fr: { ph: 'Choisissez arrivée et départ', n: ['nuit', 'nuits'], occ: 'Occupé', h1: "Choisissez le jour d'arrivée", h2: 'Puis le jour de départ', min: '2 nuits minimum', clear: 'Effacer', done: 'OK' },
+    es: { ph: 'Elige llegada y salida', n: ['noche', 'noches'], occ: 'Ocupado', h1: 'Elige el día de llegada', h2: 'Ahora el día de salida', min: 'Mínimo 2 noches', clear: 'Borrar', done: 'Listo' },
+    pt: { ph: 'Escolha chegada e partida', n: ['noite', 'noites'], occ: 'Ocupado', h1: 'Escolha o dia de chegada', h2: 'Agora o dia de partida', min: 'Mínimo 2 noites', clear: 'Limpar', done: 'Pronto' }
   };
   const lang = () => (document.documentElement.lang || 'it').slice(0, 2);
   const L = () => T[lang()] || T.it;
@@ -26,7 +26,9 @@
   const hasOcc = (a, b) => !!(window.dbCal && window.dbCal.hasOcc(a, b));
   const todayStr = ymd(new Date());
 
-  let start = null, end = null;
+  let start = null, end = null, tooShort = false;
+  const MIN = () => (window.dbCal && window.dbCal.minNights) || 2;
+  const fits = ds => !(window.dbCal && window.dbCal.fitsMin) || window.dbCal.fitsMin(ds);
   const view = new Date(); view.setDate(1); view.setHours(0, 0, 0, 0);
 
   function short(ds) {
@@ -45,7 +47,7 @@
       val.textContent = t.ph;
       btn.classList.remove('has-value');
     }
-    hint.textContent = start && !end ? t.h2 : (!start ? t.h1 : '');
+    hint.textContent = (tooShort ? t.min + ' · ' : '') + (start && !end ? t.h2 : (!start ? t.h1 : ''));
     $('hp-clear').textContent = t.clear;
     $('hp-done').textContent = t.done;
     $('hp-legend-txt').textContent = t.occ;
@@ -100,10 +102,11 @@
   }
 
   function pick(ds) {
-    if (!start || end) { start = ds; end = null; }
-    else if (ds === start) { end = addDays(start, 1); }          // stesso giorno due volte = 1 notte
-    else if (ds < start) { start = ds; }
-    else if (hasOcc(start, ds)) { if (!isOcc(ds)) { start = ds; } }
+    tooShort = false;
+    const setArrival = () => { end = null; tooShort = !fits(ds); start = tooShort ? null : ds; };
+    if (!start || end || ds < start) setArrival();
+    else if (hasOcc(start, ds)) { if (!isOcc(ds)) setArrival(); }
+    else if (nights(start, ds) < MIN()) { tooShort = true; }     // sotto il soggiorno minimo: si sceglie un'altra partenza
     else { end = ds; }
     commit();
     render();
@@ -138,7 +141,7 @@
   box.addEventListener('pointerleave', () => paintHover(null));
   $('hp-prev').addEventListener('click', () => { view.setMonth(view.getMonth() - 1); render(); });
   $('hp-next').addEventListener('click', () => { view.setMonth(view.getMonth() + 1); render(); });
-  $('hp-clear').addEventListener('click', () => { start = end = null; commit(); render(); });
+  $('hp-clear').addEventListener('click', () => { start = end = null; tooShort = false; commit(); render(); });
   $('hp-done').addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
   document.addEventListener('pointerdown', e => {
